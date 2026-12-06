@@ -1,0 +1,126 @@
+---
+import { SITE_CONFIG } from "../config/site";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE_CONFIG.title,
+  description = SITE_CONFIG.description,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.siteUrl).toString();
+const ogImageUrl = new URL(SITE_CONFIG.ogImage, SITE_CONFIG.siteUrl).toString();
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_CONFIG.siteUrl}/#profilepage`,
+      url: SITE_CONFIG.siteUrl,
+      name: title,
+      description,
+      dateModified: "2026-12-07",
+      mainEntity: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_CONFIG.siteUrl}/#person`,
+      name: SITE_CONFIG.name,
+      alternateName: SITE_CONFIG.handle,
+      url: SITE_CONFIG.siteUrl,
+      email: `mailto:${SITE_CONFIG.email}`,
+      image: ogImageUrl,
+      homeLocation: {
+        "@type": "Place",
+        name: SITE_CONFIG.location,
+      },
+      sameAs: [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl],
+      knowsAbout: [
+        "Institutional Trading Platforms",
+        "Equities and Derivatives OMS/EMS",
+        "FIX Protocol",
+        "Sub-Millisecond Trading UI Performance",
+        "Options Pricing and Greeks Engines",
+        "Bank Treasury FX and Fixed Income Systems",
+        "Multi-Agent AI Product Delivery and QA",
+        "Rust and WebAssembly Financial Software",
+        "Linux Systems and Embedded Tooling",
+      ],
+      description:
+        "Product leader and systems builder specializing in institutional equities/options execution systems, bank treasury platforms, multi-agent AI delivery, and sub-millisecond Rust/WebAssembly trading software.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Options Greeks Engine",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web, Linux",
+      license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      url: `${SITE_CONFIG.siteUrl}/apps/greeks/`,
+      codeRepository: `${SITE_CONFIG.githubUrl}/options-greeks-engine`,
+      author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+      description:
+        "Client-side Rust and WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek analytics terminal.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "Options Payoff Studio",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web, Linux",
+      license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      url: `${SITE_CONFIG.siteUrl}/apps/payoff/`,
+      codeRepository: `${SITE_CONFIG.githubUrl}/options-payoff-studio`,
+      author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+      description:
+        "Zero-allocation Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and margin calculator.",
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090B10" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_CONFIG.name} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="bg-[#090B10] text-[#ECF0F8] antialiased selection:bg-amber-500/30 selection:text-amber-100">
+    <slot />
+  </body>
+</html>

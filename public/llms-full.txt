@@ -1,0 +1,69 @@
+# Umer Farooq Baig — Full Profile, Verified Metrics & Software Catalog
+
+- Name: Umer Farooq Baig
+- Handle: small2cats
+- Location: Karachi, Pakistan (Available globally / remote)
+- Email: umer.f@outlook.com
+- LinkedIn: https://www.linkedin.com/in/ufb
+- GitHub: https://github.com/small2cats
+- Website: https://small2cats.github.io
+
+## Who Umer Is & What He Works On
+
+Umer Farooq Baig shapes high-stakes institutional financial and trading systems—bridging product ownership, market microstructure, systems architecture, and evidence-gated AI delivery. Outside his day job, he builds GNU-licensed open-source software in Rust, WebAssembly, Kotlin/Compose, Python, C, Linux kernel modules, and KDE QML/GLSL.
+
+### Core Strengths & Domain Expertise
+- Institutional Equities & Options Trading Platforms (OMS/EMS, FIX Protocol, Level 1/2 Market Depth, Time & Sales, Multi-Expiry Options Chains, Spread Builders, Risk & Position Blotters)
+- UI & Market-Data Rendering Performance Investigation (diagnosed native WPF rendering bottlenecks to reach 2.4 ms avg / 5.0 ms p99 live tick-to-screen latency on fast-moving symbols)
+- AI-Augmented Software Delivery & Verification (designed and run a 16-agent delivery & QA organization, custom 14-tool Jira/Confluence MCP server, and a 170+ script headless UI QA harness certifying 2,947 acceptance criteria)
+- Treasury & Capital Markets Digitization (FX trading portals, government securities fixed-income platforms, ALM regulatory blotters, SmartStream Corona reconciliation, Finastra/Bloomberg/Refinitiv integrations)
+- Quantitative Options Software in Rust, C ABI FFI, and WebAssembly
+
+## Verified Highlights & Career Track Record
+
+1. **Multi-Window Institutional Equities & Options EMS (2024–Present)**
+   - Sole requirements authority across a 6-app institutional trading ecosystem spanning 33+ main windows and dozens of sub-windows (2,900+ Jira items, 66 epics, 600+ stories, ~1,500 closed).
+   - Built an options Greeks engine specification & reference POC matching reference calculations digit-for-digit (500-leg chain priced in 0.5s).
+   - Cut feature defect ratio by 60% over 5 months during Phase 1 startup execution across an 8-person team before transition.
+   - Researched severe native WPF rendering stalls under market-open bursts, enabling a pipeline yielding **2.4 ms average** and **5.0 ms p99** tick-to-screen display latency. (Project halted prior to commercial launch when investor exited.)
+
+2. **Bank Treasury & Capital Markets Platforms (HBL & UBL, 2019–2024)**
+   - Delivered **30+ treasury projects** across FX, Fixed Income, Equities, Derivatives, Sales, and ALM at Habib Bank Limited (HBL).
+   - **HBL Infinity**: Pakistan's first digital corporate/institutional FX trading portal (PK & UAE, billions in annual FX volume across spot, forwards, and swaps).
+   - **HBL Symphony**: Pakistan's first online government securities platform (click-and-trade T-Bills/PIBs/Floaters, direct SBP auction bidding).
+   - Delivered a web-based ALM blotter reducing regulatory breach risk to zero and Refinitiv DataScope automation saving 35% manual reporting hours.
+   - Cut HBL Islamic digital car-finance turnaround by 99% (weeks to same-day); stabilized SmartStream Corona reconciliation at UBL within 1 month.
+
+## Live Interactive Software & Verified Benchmarks
+
+- **Options Greeks Engine (`v1.0.2`, GPLv3)**: https://small2cats.github.io/apps/greeks/ | Repo: https://github.com/small2cats/options-greeks-engine
+  - Single BSM IV + 11 Greeks: **833.0 ns** p50 (1.12M/s, 0 B alloc)
+  - 500-contract parallel chain: **136.93 µs** p50 (3.48M/s)
+  - Warm option tick stream: **692.0 ns** p50 (1.34M ticks/s, 0 B alloc)
+  - 1,000-contract underlying sticky reprice: **185.40 µs** p50 (5.05M/s, 0 B alloc)
+- **Options Payoff Studio (`v1.1.0`, GPLv3)**: https://small2cats.github.io/apps/payoff/ | Repo: https://github.com/small2cats/options-payoff-studio
+  - Zero-alloc 2-leg straddle sweep: **47.0 ns** p50 (20.79M/s, 0 B alloc)
+  - 4-leg Iron Condor sweep: **68.0 ns** p50 (14.37M/s, 0 B alloc)
+  - 16-leg COB sweep: **199.0 ns** p50 (5.13M/s, 0 B alloc)
+  - 1,000-leg book sweep: **17.3 µs** p50 (53.9k/s, 0 B alloc)
+
+## Selected Open-Source Repositories (`github.com/small2cats`, GNU Licensed)
+
+- `options-greeks-engine` (GPLv3): Rust + C ABI + WebAssembly options Greeks and IV engine.
+- `options-payoff-studio` (GPLv3): Zero-alloc multi-leg payoff & risk engine + live WASM terminal.
+- `watch-companion` (GPLv3): Rootless multi-watch Android companion app with Health Connect & multi-provider AI insights.
+- `xiaomi-watchface-toolkit` (GPLv3): Reverse-engineered binary compiler fixer and OLED watchface pipeline for Xiaomi wearables.
+- `mt8163-headunit-toolkit` (GPLv2/GPLv3): ARM Linux kernel module (`fix_bootmode.ko`) fixing ACC sleep bootloops and I2C CD3313 hardware DSP control (`cd3313_ctl`).
+- `sunshine-multiseat-guard` (GPLv3): Dynamic AMD CCX/L3 cache pinning and udev input isolation for 4K 144Hz Linux game streaming.
+- `voiceprint-gate` (GPLv3): Real-time Rust LADSPA voiceprint speaker gate for PipeWire.
+- `solarshift-live` (GPLv3): KDE Plasma 6 GLSL live dynamic wallpaper engine.
+- `zong-pill` (GPLv3): Minimal Android quick-settings carrier usage pill.
+- `agy-sync-distill` (GPLv3): Cross-session AI memory distillation & SQLite FTS5 cold-history search.
+
+## Collaboration & Contact
+
+Open to full-time product & platform leadership roles, consulting/advisory on complex systems, OMS/EMS/FIX specs, AI-augmented engineering workflows, and licensing or building bespoke trading and software tools.
+
+- Email: umer.f@outlook.com
+- LinkedIn: https://www.linkedin.com/in/ufb
+- GitHub: https://github.com/small2cats

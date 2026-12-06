@@ -1,0 +1,20 @@
+# Umer Farooq Baig
+
+> Personal portfolio, live WebAssembly trading labs, and systems engineering showcase of Umer Farooq Baig (`small2cats`).
+
+Umer Farooq Baig is a Karachi-based product leader and hands-on systems builder with 7+ years delivering institutional equities, options, OMS/EMS, FIX protocol, and bank treasury platforms—and building ultra-fast Rust/WASM options tools, multi-agent AI delivery workflows, Linux utilities, and open-source hardware fixes after hours.
+
+He is open to global product leadership roles, technical/product advisory and consulting (both financial systems and broader complex software), and custom trading or developer tooling engagements.
+
+## Key Sections & Interactive Software
+
+- [Main Portfolio](https://small2cats.github.io/): Narrative overview, 2.4 ms tick-to-screen desktop EMS case study, AI delivery architecture, institutional track record, open-source projects, and contact details.
+- [Live Options Greeks Engine (WASM)](https://small2cats.github.io/apps/greeks/): Client-side Rust/WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek computation terminal (833 ns single BSM IV + 11 Greeks, 0 B alloc).
+- [Live Options Payoff Studio (WASM)](https://small2cats.github.io/apps/payoff/): Client-side Rust/WebAssembly multi-leg options strategy analyzer, margin calculator, and scenario matrix (47 ns zero-alloc 2-leg sweep, 68 ns 4-leg Iron Condor).
+- [Full Profile & Technical Details](https://small2cats.github.io/llms-full.txt): Detailed career history, metrics, benchmarks, and repository links.
+
+## Contact & Profiles
+
+- Email: `umer.f@outlook.com`
+- GitHub: https://github.com/small2cats
+- LinkedIn: https://www.linkedin.com/in/ufb
