@@ -1,12 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { Navbar } from "../components/Navbar";
+import { HeroArchitectureDeck } from "../components/HeroArchitectureDeck";
 import { TickLatencyRace } from "../components/TickLatencyRace";
 import { EmsShowcaseGallery } from "../components/EmsShowcaseGallery";
 import { LiveTradingDesk } from "../components/LiveTradingDesk";
 import { AiPipelineVisual } from "../components/AiPipelineVisual";
-import { PowerliftingAnimation } from "../components/PowerliftingAnimation";
-import { SantroBlueprintVisual } from "../components/SantroBlueprintVisual";
+import { OffTheClockShowcase } from "../components/OffTheClockShowcase";
 import { ContactSection } from "../components/ContactSection";
 import { SITE_CONFIG } from "../config/site";
 ---
@@ -15,7 +15,7 @@ import { SITE_CONFIG } from "../config/site";
   <Navbar client:load />
 
   <main id="top" class="relative">
-    <!-- ACT I: HERO -->
+    <!-- ACT I: HERO (<50ms Visual Impression + F-Pattern Proof Strip) -->
     <section class="relative overflow-hidden border-b border-white/[0.08] obsidian-grid">
       <div
         aria-hidden="true"
@@ -26,59 +26,77 @@ import { SITE_CONFIG } from "../config/site";
         class="pointer-events-none absolute -bottom-32 right-0 h-[420px] w-[520px] rounded-full bg-amber-500/10 blur-[140px]"
       ></div>
 
-      <div class="relative mx-auto flex min-h-[calc(100svh-68px)] max-w-6xl flex-col justify-center px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
-        <div class="max-w-3xl space-y-6">
-          <div class="inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-emerald-500/30 bg-[#10141E]/90 px-3.5 py-2 text-xs font-medium leading-snug text-[#ECF0F8] sm:rounded-full sm:py-1.5">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse-dot"></span>
-            <span class="font-mono">
-              Karachi, PK · Open to Global Roles, Advisory &amp; Custom Builds
-            </span>
+      <div class="relative mx-auto flex min-h-[calc(100svh-68px)] max-w-6xl flex-col justify-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div class="flex flex-col gap-5 lg:col-span-7">
+            <div class="inline-flex w-fit max-w-full items-center gap-2.5 rounded-2xl border border-emerald-500/30 bg-[#10141E]/90 px-3.5 py-2 text-xs font-medium leading-snug text-[#ECF0F8] sm:rounded-full sm:py-1.5">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse-dot"></span>
+              <span class="font-mono">
+                Karachi, PK · Global Roles, Advisory &amp; Custom Software
+              </span>
+            </div>
+
+            <h1 class="font-display text-[clamp(2rem,4.4vw,3.65rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#ECF0F8]">
+              High-stakes trading platforms,{" "}
+              <span class="bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 bg-clip-text text-transparent">
+                sub-millisecond systems &amp; AI delivery.
+              </span>
+            </h1>
+
+            <p class="max-w-xl text-base leading-relaxed text-[#9BA4B8] sm:text-lg">
+              I&apos;m <strong class="font-semibold text-[#ECF0F8]">Umer Farooq Baig</strong>. Over 7+ years I&apos;ve defined institutional equities, options, and bank treasury platforms—and shipped open-source tools whenever real-world friction got in the way.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#live-lab"
+                class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(245,158,11,0.22)] transition hover:bg-amber-400"
+              >
+                Try Live Trading Lab &darr;
+              </a>
+              <a
+                href="#systems"
+                class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/15 bg-[#10141E] px-5 py-3 text-sm font-semibold text-[#ECF0F8] transition hover:border-white/30 hover:bg-[#161C2A]"
+              >
+                Trading Architecture
+              </a>
+              <a
+                href="#contact"
+                class="inline-flex min-h-[46px] items-center justify-center rounded-xl px-4 py-3 text-sm font-medium text-[#9BA4B8] transition hover:text-amber-400"
+              >
+                Get in Touch &rarr;
+              </a>
+            </div>
           </div>
 
-          <h1 class="font-display text-[clamp(2.1rem,4.8vw,3.9rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#ECF0F8]">
-            I turn complex, high-stakes software problems into{" "}
-            <span class="bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 bg-clip-text text-transparent">
-              fast, reliable products.
-            </span>
-          </h1>
-
-          <p class="max-w-2xl text-base leading-relaxed text-[#9BA4B8] sm:text-lg">
-            I&apos;m <strong class="font-semibold text-[#ECF0F8]">Umer Farooq Baig</strong>. Over the last 7+ years I&apos;ve shaped institutional equities, options, and bank treasury platforms—and after hours I chase microsecond bottlenecks, build multi-agent AI workflows, and ship open-source tools for whatever bugs me in real life.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#live-lab"
-              class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(245,158,11,0.22)] transition hover:bg-amber-400"
-            >
-              Try Live Trading Lab &darr;
-            </a>
-            <a
-              href="#systems"
-              class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/15 bg-[#10141E] px-5 py-3 text-sm font-semibold text-[#ECF0F8] transition hover:border-white/30 hover:bg-[#161C2A]"
-            >
-              See the 2.4ms EMS Story
-            </a>
-            <a
-              href="#contact"
-              class="inline-flex min-h-[46px] items-center justify-center rounded-xl px-4 py-3 text-sm font-medium text-[#9BA4B8] transition hover:text-amber-400"
-            >
-              Get in Touch &rarr;
-            </a>
+          <div class="lg:col-span-5">
+            <HeroArchitectureDeck client:load />
           </div>
         </div>
 
-        <!-- 4-Stat Proof Strip -->
-        <div class="mt-10 grid grid-cols-1 gap-3 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- 4-Stat F-Pattern Proof Strip -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#track-record" class="hairline-card group rounded-2xl p-4 sm:p-5">
+            <div class="font-mono text-xl font-bold text-amber-400 tabular-nums sm:text-2xl">
+              ~9,000 ACs
+            </div>
+            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-amber-300">
+              Algo, Order &amp; Risk Specs
+            </div>
+            <p class="mt-1 text-xs text-[#9BA4B8]">
+              26 backend engine FRs authored in ~2 months.
+            </p>
+          </a>
+
           <a href="#systems" class="hairline-card group rounded-2xl p-4 sm:p-5">
             <div class="font-mono text-xl font-bold text-emerald-400 tabular-nums sm:text-2xl">
               2.4 ms <span class="text-sm font-medium text-[#9BA4B8]">avg</span>
             </div>
             <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-emerald-300">
-              5.0 ms p99 Desktop EMS
+              5.0 ms p99 UI Tick-to-Screen
             </div>
-            <p class="mt-1 text-xs leading-relaxed text-[#9BA4B8]">
-              Live market-open tick-to-screen across 33+ trading windows.
+            <p class="mt-1 text-xs text-[#9BA4B8]">
+              Zero dropped frames during market-open floods.
             </p>
           </a>
 
@@ -87,22 +105,10 @@ import { SITE_CONFIG } from "../config/site";
               833 ns <span class="text-sm font-medium text-[#9BA4B8]">/ 47 ns</span>
             </div>
             <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-sky-300">
-              Rust + WASM Trading Core
+              Zero-Alloc Rust + WASM
             </div>
-            <p class="mt-1 text-xs leading-relaxed text-[#9BA4B8]">
-              Zero-alloc options Greeks &amp; multi-leg payoff running live below.
-            </p>
-          </a>
-
-          <a href="#track-record" class="hairline-card group rounded-2xl p-4 sm:p-5">
-            <div class="font-mono text-xl font-bold text-amber-400 tabular-nums sm:text-2xl">
-              16 Agents
-            </div>
-            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-amber-300">
-              2,947 Criteria Certified
-            </div>
-            <p class="mt-1 text-xs leading-relaxed text-[#9BA4B8]">
-              AI delivery org, 14-tool MCP &amp; 170+ headless live-UI QA scripts.
+            <p class="mt-1 text-xs text-[#9BA4B8]">
+              Options Greeks &amp; payoff running live below.
             </p>
           </a>
 
@@ -111,31 +117,28 @@ import { SITE_CONFIG } from "../config/site";
               Billions FX
             </div>
             <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-emerald-300">
-              HBL Infinity &amp; Symphony
+              HBL Infinity&reg; &amp; Symphony&reg;
             </div>
-            <p class="mt-1 text-xs leading-relaxed text-[#9BA4B8]">
-              30+ treasury initiatives across FX, fixed income &amp; ALM blotters.
+            <p class="mt-1 text-xs text-[#9BA4B8]">
+              30+ FX, fixed-income &amp; treasury ALM builds.
             </p>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ACT II: FLAGSHIP DEEP DIVE (2.4 MS EMS) -->
+    <!-- ACT II: INSTITUTIONAL TRADING SYSTEMS -->
     <section id="systems" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
-        <div class="max-w-3xl space-y-4">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
+        <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            01 · Flagship Performance Story
+            01 · Institutional Equities &amp; Options Platform
           </span>
           <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            Chasing 2.4 Milliseconds
+            Engine Specs to 2.4 ms Tick-to-Screen
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            For nearly two years I helped define and build an institutional equities and options execution platform—33 main windows and dozens more sub-windows across Level 2 market depth, multi-expiry options chains, spread builders, blotters, and real-time P&amp;L. Early on, native WPF rendering choked badly during market-open tick floods.
-          </p>
-          <p class="text-base leading-relaxed text-[#9BA4B8]">
-            I spent an unreasonable amount of time digging into what was actually stalling the UI pipeline; a fellow developer built a proof-of-concept from those findings, and by the time we matured it, live tick-to-screen time averaged <strong class="font-mono text-emerald-400">2.4 ms</strong> with a <strong class="font-mono text-emerald-400">5.0 ms p99</strong> on fast-moving symbols. The investor pulled out before launch so it never shipped to production—but that speed is still one of my proudest wins.
+            Defined full specifications for an Algo Engine, Order Engine, and Risk Engine across 26 backend feature requests (~9,000 acceptance criteria in ~2 months)—and investigated native UI dispatch stalls under market-open tick bursts to drive render latency from ~44 ms down to <strong class="font-mono text-emerald-400">2.4 ms avg / 5.0 ms p99</strong>.
           </p>
         </div>
 
@@ -147,16 +150,16 @@ import { SITE_CONFIG } from "../config/site";
 
     <!-- ACT III: LIVE IN-BROWSER TRADING LAB -->
     <section id="live-lab" class="scroll-mt-24 border-b border-white/[0.08] bg-[#0B0E14]/70 py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
-            02 · Interactive Trading Software
+            02 · Interactive Quantitative Software
           </span>
           <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            Don&apos;t Take My Word for It—Test It Live
+            Test Both Engines Live
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Screenshots show layout; running software proves craft. Both terminals below execute 100% client-side in Rust compiled to WebAssembly and sync over <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-sky-300">BroadcastChannel</code> right inside your browser.
+            Running 100% client-side in Rust + WebAssembly with two-way live sync—modify a strategy in either terminal and your setup persists across full-screen views and return visits.
           </p>
         </div>
 
@@ -166,16 +169,16 @@ import { SITE_CONFIG } from "../config/site";
 
     <!-- ACT IV: AI-AUGMENTED DELIVERY & INSTITUTIONAL SCALE -->
     <section id="track-record" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl space-y-10 px-4 sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-            03 · AI Delivery &amp; Institutional Scale
+            03 · AI Delivery &amp; Treasury Scale
           </span>
           <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            High Velocity With Zero Hand-Waving
+            High Velocity, Hard Verification
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Good engineering collapses without tight requirements and honest verification. Alongside institutional banking platforms across FX, fixed income, and retail lending, I built an agentic delivery and automated UI testing loop that holds every release to hard evidence.
+            Pairing an evidence-gated 16-agent delivery pipeline with seven years shipping national-scale FX, fixed-income, and banking platforms.
           </p>
         </div>
 
@@ -188,8 +191,8 @@ import { SITE_CONFIG } from "../config/site";
               <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
                 HBL Infinity&reg; Digital FX
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#9BA4B8]">
-                Launched Pakistan&apos;s first digital corporate and institutional FX trading portal across Pakistan and the UAE—delivering live two-way spot, forwards, and swaps across billions in annual volume.
+              <p class="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
+                Pakistan&apos;s first digital corporate and institutional FX portal across PK and the UAE—live two-way spot, forwards, and swaps across billions in annual volume.
               </p>
             </div>
             <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono text-xs text-[#9BA4B8]">
@@ -211,8 +214,8 @@ import { SITE_CONFIG } from "../config/site";
               <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
                 HBL Symphony&reg; &amp; ALM Blotter
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#9BA4B8]">
-                Delivered Pakistan&apos;s first online government-securities trading and central-bank auction platform, plus an in-house ALM blotter that drove regulatory breach risk to zero and cut manual reporting hours by 35%.
+              <p class="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
+                Pakistan&apos;s first online government-securities and central-bank auction platform, plus an ALM blotter eliminating regulatory breach risk and saving 35% reporting hours.
               </p>
             </div>
             <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono text-xs text-[#9BA4B8]">
@@ -232,10 +235,10 @@ import { SITE_CONFIG } from "../config/site";
             <div>
               <span class="font-mono text-xs text-amber-400">30+ BANKING &amp; OMS INITIATIVES</span>
               <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
-                Turnaround &amp; Reconciliation Speed
+                99% Faster Turnaround &amp; Recon
               </h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-[#9BA4B8]">
-                Cut digital Islamic car-finance turnaround by 99% (weeks to same-day), stabilized SmartStream Corona reconciliation at UBL inside one month, and shipped an options Greeks POC pricing 500-leg chains in 0.5s.
+              <p class="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
+                Cut digital car-finance approval time from weeks to same-day (-99%), stabilized SmartStream Corona reconciliation at UBL inside a month, and delivered a 500-leg Greeks POC.
               </p>
             </div>
             <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono text-xs text-amber-400">
@@ -248,7 +251,7 @@ import { SITE_CONFIG } from "../config/site";
 
     <!-- ACT V: AFTER-HOURS OPEN SOURCE -->
     <section id="open-source" class="scroll-mt-24 border-b border-white/[0.08] bg-[#0B0E14]/70 py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="max-w-2xl space-y-3">
             <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
@@ -258,7 +261,7 @@ import { SITE_CONFIG } from "../config/site";
               Built Because Something Bugged Me
             </h2>
             <p class="text-base leading-relaxed text-[#9BA4B8]">
-              Fourteen GNU-licensed repositories tackling real hardware, audio, trading, and Linux frustrations—with signed releases and CI checks.
+              Fifteen GNU-licensed repositories with signed releases and CI—fixing real hardware, audio, trading, and Linux headaches.
             </p>
           </div>
           <a
@@ -267,16 +270,16 @@ import { SITE_CONFIG } from "../config/site";
             rel="noopener noreferrer"
             class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#10141E] px-4 py-2.5 font-mono text-xs font-semibold text-[#ECF0F8] transition hover:border-emerald-400/50 hover:text-emerald-300"
           >
-            Explore All 14 Repos &nearr;
+            Explore All 15 Repos &nearr;
           </a>
         </div>
 
         <div class="grid gap-5 md:grid-cols-2">
           <!-- Card 1: Watch Companion & Watchface Toolkit -->
           <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-emerald-400">KOTLIN · REVERSE ENGINEERING · AGPL/GPLv3</span>
+                <span class="font-mono text-xs text-emerald-400">KOTLIN · REVERSE ENG · AGPL/GPLv3</span>
                 <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
                   v0.3.2
                 </span>
@@ -285,7 +288,7 @@ import { SITE_CONFIG } from "../config/site";
                 Watch Companion &amp; Xiaomi Watchface Suite
               </h3>
               <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                Wanted rootless Health Connect sync, AI coaching across Gemini/Claude/ChatGPT, and custom OLED watchfaces on a Redmi Watch 5 Lite without cloud lock-in—so I built the Android companion, fixed binary watchface compilation quirks, and patched Gadgetbridge SPP support.
+                Rootless Health Connect sync, Gemini/Claude/ChatGPT coaching, a binary watchface compiler fixer, and Gadgetbridge Bluetooth SPP patches—zero cloud lock-in.
               </p>
             </div>
 
@@ -334,7 +337,7 @@ import { SITE_CONFIG } from "../config/site";
 
           <!-- Card 2: SolarShift + Daily Linux / Android -->
           <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
-            <div class="space-y-3">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs text-sky-400">KDE PLASMA 6 · GLSL · ANDROID</span>
                 <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
@@ -345,7 +348,7 @@ import { SITE_CONFIG } from "../config/site";
                 SolarShift Live, Zong Pill &amp; AI Memory
               </h3>
               <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                A KDE Plasma 6 GLSL wallpaper engine shifting lighting by local solar elevation, a minimal Android quick-settings carrier usage pill, and a local SQLite FTS5 tool that distills cross-session AI history cleanly.
+                A KDE Plasma 6 GLSL wallpaper engine driven by local solar elevation, a minimal Android quick-settings carrier usage pill, and local SQLite FTS5 AI memory distillation.
               </p>
             </div>
 
@@ -392,9 +395,9 @@ import { SITE_CONFIG } from "../config/site";
             </div>
           </article>
 
-          <!-- Card 3: MT8163 Car Headunit Kernel & DSP -->
-          <article class="hairline-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div class="space-y-3">
+          <!-- Card 3: MT8163 Car Headunit Kernel & DSP (with crisp technical architecture visual) -->
+          <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs text-amber-400">ARM LINUX KERNEL · I2C HARDWARE DSP</span>
                 <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
@@ -405,10 +408,29 @@ import { SITE_CONFIG } from "../config/site";
                 Car Headunit Kernel &amp; Clean-Gain DSP
               </h3>
               <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                My aftermarket MT8163 car headunit bootlooped whenever ignition slept and hissed loudly through the amplifier. I wrote a custom ARM Linux kernel module (<code class="font-mono text-xs text-amber-300">fix_bootmode.ko</code>) to clear stuck ACC boot flags, built <code class="font-mono text-xs text-amber-300">cd3313_ctl</code> over I2C to fix gain staging, and customized <code class="font-mono text-xs text-amber-300">StradaOS</code>.
+                Custom ARM kernel module (<code class="font-mono text-xs text-amber-300">fix_bootmode.ko</code>) stopping ACC ignition bootloops, <code class="font-mono text-xs text-amber-300">cd3313_ctl</code> I2C hardware gain control cutting amp hiss, and a tailored <code class="font-mono text-xs text-amber-300">StradaOS</code> cockpit.
               </p>
             </div>
-            <div class="mt-4 flex flex-wrap gap-3 border-t border-white/[0.06] pt-3 font-mono text-xs">
+
+            <div class="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-[11px] sm:grid-cols-3">
+              <div class="rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <div class="text-[10px] text-amber-400">KERNEL MODULE</div>
+                <div class="mt-1 font-bold text-[#ECF0F8]">fix_bootmode.ko</div>
+                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Clears stuck PMIC ACC flag</div>
+              </div>
+              <div class="rounded-lg border border-sky-500/25 bg-[#10141E] p-2.5">
+                <div class="text-[10px] text-sky-400">I2C BUS 0x44</div>
+                <div class="mt-1 font-bold text-[#ECF0F8]">cd3313_ctl</div>
+                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">-18 dB clean preamp stage</div>
+              </div>
+              <div class="rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <div class="text-[10px] text-emerald-400">COCKPIT UI</div>
+                <div class="mt-1 font-bold text-[#ECF0F8]">StradaOS</div>
+                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">60fps GPS HUD &amp; unlocker</div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
               <a
                 href={`${SITE_CONFIG.githubUrl}/mt8163-headunit-toolkit`}
                 target="_blank"
@@ -428,9 +450,9 @@ import { SITE_CONFIG } from "../config/site";
             </div>
           </article>
 
-          <!-- Card 4: Multi-Seat Linux Gaming & Voiceprint Gate -->
-          <article class="hairline-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div class="space-y-3">
+          <!-- Card 4: Multi-Seat Linux Gaming & Voiceprint Gate (with crisp pipeline visual) -->
+          <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-mono text-xs text-emerald-400">RUST LADSPA · C LD_PRELOAD · PIPEWIRE</span>
                 <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
@@ -441,10 +463,29 @@ import { SITE_CONFIG } from "../config/site";
                 Multi-Seat Linux Gaming &amp; Voiceprint Gate
               </h3>
               <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                Isolated multi-seat Sunshine/Moonlight 4K 144Hz streaming on Arch Linux using dynamic AMD CCX/L3 cache pinning and udev device locks—plus a real-time Rust LADSPA speaker-recognition gate for PipeWire mics and an Android Wi-Fi P2P helper (<code class="font-mono text-xs text-emerald-300">tv-p2p-quiet</code>).
+                Dynamic AMD CCX/L3 cache pinning and udev device locks for tear-free 4K 144Hz Sunshine/Moonlight streaming, a real-time Rust LADSPA speaker gate for PipeWire, and an Android Wi-Fi P2P helper.
               </p>
             </div>
-            <div class="mt-4 flex flex-wrap gap-3 border-t border-white/[0.06] pt-3 font-mono text-xs">
+
+            <div class="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-[11px] sm:grid-cols-3">
+              <div class="rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <div class="text-[10px] text-emerald-400">CCX + UDEV LOCK</div>
+                <div class="mt-1 font-bold text-[#ECF0F8]">libsunshine.so</div>
+                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Isolated 4K 144Hz seat</div>
+              </div>
+              <div class="rounded-lg border border-sky-500/25 bg-[#10141E] p-2.5">
+                <div class="text-[10px] text-sky-400">PIPEWIRE DSP</div>
+                <div class="mt-1 font-bold text-[#ECF0F8]">libvp_gate.so</div>
+                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Real-time speaker gate</div>
+              </div>
+              <div class="rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <div class="text-[10px] text-amber-400">ANDROID P2P</div>
+                <div class="mt-1 font-bold text-[#ECF0F8]">tv-p2p-quiet</div>
+                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Zero-roam Wi-Fi guard</div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
               <a
                 href={`${SITE_CONFIG.githubUrl}/sunshine-multiseat-guard`}
                 target="_blank"
@@ -477,74 +518,35 @@ import { SITE_CONFIG } from "../config/site";
 
     <!-- ACT VI: OFF THE CLOCK -->
     <section id="human" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
             05 · Off the Clock
           </span>
           <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            How I Spend My Time When Terminals Close
+            Same Curiosity After Terminals Close
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            I like understanding how things actually work—whether that&apos;s an options pricing curve, a cylinder head, or a barbell rep.
+            Barbell physics in the home rack, a 2005 hatchback kept alive for 16 years with custom kernel patches, live GPU shaders, and multi-seat Linux gaming.
           </p>
         </div>
 
-        <div class="grid gap-5 md:grid-cols-2">
-          <!-- Cars & 2005 Hyundai Santro -->
-          <div class="hairline-card rounded-2xl p-5 sm:p-6">
-            <SantroBlueprintVisual client:visible />
-          </div>
-
-          <!-- Powerlifting Animated Vector -->
-          <div class="hairline-card flex flex-col justify-between gap-4 rounded-2xl p-5 sm:p-6">
-            <PowerliftingAnimation client:visible />
-            <p class="text-sm leading-relaxed text-[#9BA4B8]">
-              Lifting in the home rack keeps everything grounded—progress is measured in gravity, patience, and honest numbers that don&apos;t care about slide decks.
-            </p>
-          </div>
-
-          <!-- Linux & Phoenix Gaming -->
-          <div class="hairline-card rounded-2xl p-5 sm:p-6">
-            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              LINUX, OPEN SOURCE &amp; GAMING
-            </span>
-            <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
-              Tinkering on Arch &amp; Unwinding on Phoenix
-            </h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#9BA4B8]">
-              I run Linux daily because I like software I can inspect and fix myself. When work wraps up, I unwind on <em>Phoenix</em>—my gaming rig wired up for isolated multi-seat 4K 144Hz Moonlight streaming so work sessions and couch gaming never step on each other.
-            </p>
-          </div>
-
-          <!-- AI Problem Solving -->
-          <div class="hairline-card rounded-2xl p-5 sm:p-6">
-            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-              AI FOR EVERYDAY FRICTION
-            </span>
-            <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
-              Pointing AI at Real-Life Annoyances
-            </h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-[#9BA4B8]">
-              Outside of big trading architectures, I love solving small, stubborn everyday problems with AI—from custom Android health companions and wearable tooling to automating tedious errands so software quietly gives time back.
-            </p>
-          </div>
-        </div>
+        <OffTheClockShowcase client:visible />
       </div>
     </section>
 
     <!-- ACT VII: WORK TOGETHER & CONTACT -->
     <section id="contact" class="scroll-mt-24 bg-[#0B0E14]/70 py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-            06 · Work Together &amp; Contact
+            06 · Work Together
           </span>
           <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
             Open to the Right Problems
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Trading systems are home turf, though I&apos;m genuinely open to hard product, AI, and engineering challenges across any domain where clarity and execution matter.
+            Trading systems are home turf—and I&apos;m equally energized by hard product, AI, and systems challenges in any domain where clarity and speed matter.
           </p>
         </div>
 
@@ -556,7 +558,7 @@ import { SITE_CONFIG } from "../config/site";
   <footer class="border-t border-white/[0.08] bg-[#090B10] py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#647087] sm:flex-row sm:items-center sm:px-6">
       <div class="font-mono">
-        &copy; 2026 {SITE_CONFIG.name} · GPLv3 · Built with Astro, Rust/WASM &amp; Remotion
+        &copy; 2026 {SITE_CONFIG.name} · GPLv3 · Astro, Rust/WASM, WebGL &amp; Remotion
       </div>
       <div class="flex flex-wrap items-center gap-4 font-mono">
         <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#ECF0F8]">

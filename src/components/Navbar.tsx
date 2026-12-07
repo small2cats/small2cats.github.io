@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "../config/site";
 
 const NAV_LINKS = [
-  { href: "#systems", label: "2.4ms EMS" },
+  { href: "#systems", label: "Trading Systems" },
   { href: "#live-lab", label: "Live Lab" },
   { href: "#track-record", label: "AI & Scale" },
   { href: "#open-source", label: "Open Source" },

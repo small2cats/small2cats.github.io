@@ -1,17 +1,17 @@
 # Umer Farooq Baig
 
-> Personal portfolio, live WebAssembly trading labs, and systems engineering showcase of Umer Farooq Baig (`small2cats`).
+> Personal portfolio, live WebAssembly trading terminals, and systems showcase of Umer Farooq Baig (`small2cats`).
 
-Umer Farooq Baig is a Karachi-based product leader and hands-on systems builder with 7+ years delivering institutional equities, options, OMS/EMS, FIX protocol, and bank treasury platforms—and building ultra-fast Rust/WASM options tools, multi-agent AI delivery workflows, Linux utilities, and open-source hardware fixes after hours.
+Umer Farooq Baig is a Karachi-based product leader and systems builder with 7+ years delivering institutional equities, options, OMS/EMS, FIX protocol, and bank treasury platforms—and shipping zero-allocation Rust/WASM trading software, multi-agent AI delivery pipelines, Linux kernel/DSP fixes, and open-source tools after hours.
 
-He is open to global product leadership roles, technical/product advisory and consulting (both financial systems and broader complex software), and custom trading or developer tooling engagements.
+He is open to global product & platform leadership roles, technical/product advisory and consulting, and custom trading or developer tooling engagements.
 
 ## Key Sections & Interactive Software
 
-- [Main Portfolio](https://small2cats.github.io/): Narrative overview, 2.4 ms tick-to-screen desktop EMS case study, AI delivery architecture, institutional track record, open-source projects, and contact details.
-- [Live Options Greeks Engine (WASM)](https://small2cats.github.io/apps/greeks/): Client-side Rust/WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek computation terminal (833 ns single BSM IV + 11 Greeks, 0 B alloc).
-- [Live Options Payoff Studio (WASM)](https://small2cats.github.io/apps/payoff/): Client-side Rust/WebAssembly multi-leg options strategy analyzer, margin calculator, and scenario matrix (47 ns zero-alloc 2-leg sweep, 68 ns 4-leg Iron Condor).
-- [Full Profile & Technical Details](https://small2cats.github.io/llms-full.txt): Detailed career history, metrics, benchmarks, and repository links.
+- [Main Portfolio](https://small2cats.github.io/): Institutional trading architecture (~9,000 acceptance criteria + Algo/Order/Risk engine specs across 26 backend FRs in ~2 months; 2.4 ms avg / 5.0 ms p99 UI tick-to-screen pipeline), AI delivery loop, treasury track record, open-source lab, and contact details.
+- [Live Options Greeks Engine (WASM v1.0.3)](https://small2cats.github.io/apps/greeks/): Client-side Rust/WebAssembly options pricing, IV solver, Gatheral SVI surface, and 11-Greek terminal (833 ns single BSM IV + 11 Greeks, 0 B alloc) synced two-way with Payoff Studio.
+- [Live Options Payoff Studio (WASM v1.1.1)](https://small2cats.github.io/apps/payoff/): Client-side Rust/WebAssembly multi-leg options payoff analyzer, scenario matrix, venue router, and margin calculator (47 ns zero-alloc 2-leg sweep, 68 ns 4-leg Iron Condor).
+- [Full Profile & Technical Details](https://small2cats.github.io/llms-full.txt): Career history, verified benchmarks, and GNU open-source repository catalog.
 
 ## Contact & Profiles
 

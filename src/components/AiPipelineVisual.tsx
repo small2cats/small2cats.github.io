@@ -14,63 +14,63 @@ const STAGES: Stage[] = [
   {
     id: "specs",
     step: "01",
-    title: "Specs & Jira Architecture",
-    metric: "2,900+ Items · 66 Epics",
+    title: "Engine & Product Specs",
+    metric: "~9,000 ACs · 26 Backend FRs",
     summary:
-      "Distilled complex equity, options, risk, and admin edge cases across 50+ trading windows into crisp, testable acceptance specs.",
+      "Authored ~9,000 acceptance criteria plus full Algo Engine, Order Engine, and Risk Engine specs across 26 backend feature requests in ~2 months.",
     icon: <FileCode2 className="h-4 w-4 text-sky-400" />,
   },
   {
     id: "agents",
     step: "02",
-    title: "16-Agent AI Org",
+    title: "16-Agent Delivery Org",
     metric: "~20% Overnight Unattended",
     summary:
-      "Orchestrated specialized agents for story drafting, adversarial edge-case audits, code review, and cost-tiered model routing.",
+      "Specialized agents for story drafting, adversarial edge-case audits, code review, and cost-tiered model routing.",
     icon: <Bot className="h-4 w-4 text-emerald-400" />,
   },
   {
     id: "mcp",
     step: "03",
-    title: "Custom Jira/Confluence MCP",
+    title: "Jira & Confluence MCP",
     metric: "14 Zero-Dep Tools",
     summary:
-      "Built a clean MCP bridge tying documentation, tickets, and code-level tracing together with zero manual copy-paste drift.",
+      "Custom MCP server linking engine specs, tickets, and code-level tracing with zero manual copy-paste drift.",
     icon: <ServerCog className="h-4 w-4 text-amber-400" />,
   },
   {
     id: "qa",
     step: "04",
-    title: "Evidence-Gated Headless QA",
-    metric: "170+ Scripts · 2,947 Criteria",
+    title: "Headless UI Verification",
+    metric: "170+ Live Scripts · -60% Defects",
     summary:
-      "Engineered an off-screen live WPF test harness verifying 2,947 criteria one by one—cutting feature defect rate by 60%.",
+      "Off-screen live UI harness holding every release to hard pass/fail evidence—cutting feature defect rate by 60%.",
     icon: <ShieldCheck className="h-4 w-4 text-emerald-400" />,
   },
 ];
 
 export const AiPipelineVisual: React.FC = () => {
-  const [selectedId, setSelectedId] = useState<string>("agents");
-  const active = STAGES.find((s) => s.id === selectedId) ?? STAGES[1];
+  const [selectedId, setSelectedId] = useState<string>("specs");
+  const active = STAGES.find((s) => s.id === selectedId) ?? STAGES[0];
 
   return (
     <div className="hairline-card rounded-2xl p-5 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            AI-Augmented Delivery System
+            AI-Augmented Engineering Loop
           </span>
           <h3 className="mt-1 font-display text-xl font-bold text-[#ECF0F8] sm:text-2xl">
-            How One Person Ran a 16-Agent Delivery & Verification Org
+            From Engine Specs to Hard-Gated Releases
           </h3>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-          <CheckCircle2 className="h-3.5 w-3.5" /> 2,947 Criteria Certified
+          <CheckCircle2 className="h-3.5 w-3.5" /> ~9,000 ACs · -60% Defects
         </span>
       </div>
 
       {/* Responsive 4-Node Flow Grid */}
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {STAGES.map((stage, idx) => {
           const isSelected = stage.id === selectedId;
           return (
@@ -105,14 +105,14 @@ export const AiPipelineVisual: React.FC = () => {
         })}
       </div>
 
-      {/* Inspectable Stage Detail */}
+      {/* Concise Stage Detail */}
       <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
         <div className="flex items-start gap-3">
           <div className="mt-0.5 shrink-0">{active.icon}</div>
           <p className="text-sm leading-relaxed text-[#9BA4B8]">{active.summary}</p>
         </div>
         <div className="shrink-0 font-mono text-xs text-amber-400 tabular-nums">
-          -60% Defect Rate · 13 Certified Windows
+          Algo · Order · Risk Engines
         </div>
       </div>
     </div>

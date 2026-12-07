@@ -15,12 +15,17 @@ const LinkedInIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" 
 );
 
 const TOPICS = [
-  "Role / Leadership",
-  "Consulting / Advisory",
-  "Trading Software",
-  "Custom Build / AI",
+  "Product / Platform Role",
+  "OMS / EMS / AI Advisory",
+  "Custom Rust / WASM Build",
   "Just Saying Hi",
 ] as const;
+
+const LANES = [
+  { code: "01", label: "Product & Platform Leadership", accent: "text-emerald-400" },
+  { code: "02", label: "Trading Architecture & AI Delivery Advisory", accent: "text-sky-400" },
+  { code: "03", label: "Custom Quantitative & Workflow Software", accent: "text-amber-400" },
+];
 
 export const ContactSection: React.FC = () => {
   const [topic, setTopic] = useState<string>(TOPICS[0]);
@@ -34,7 +39,7 @@ export const ContactSection: React.FC = () => {
       setCopiedEmail(true);
       window.setTimeout(() => setCopiedEmail(false), 2400);
     } catch {
-      // Clipboard blocked in restricted context; mailto fallback remains clickable
+      // Fallback mailto remains active
     }
   };
 
@@ -43,7 +48,7 @@ export const ContactSection: React.FC = () => {
   )}&body=${encodeURIComponent(
     message.trim()
       ? message.trim()
-      : `Hi Umer,\n\nI saw your work on ${topic.toLowerCase()} and wanted to connect.`
+      : `Hi Umer,\n\nReaching out regarding ${topic.toLowerCase()}.`
   )}`;
 
   const copyFormattedMessage = async () => {
@@ -60,165 +65,141 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Subtle 3-Lane Ways to Work Together */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <div className="hairline-card rounded-2xl p-5">
-          <span className="font-mono text-xs text-emerald-400">01 · PRODUCT & PLATFORM ROLES</span>
-          <h3 className="mt-2 font-display text-lg font-bold text-[#ECF0F8]">
-            Lead High-Stakes Products
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
-            Taking complex platforms from ambiguous requirements to verified production—across trading, fintech, AI systems, or any software with deep technical teeth.
-          </p>
-        </div>
-
-        <div className="hairline-card rounded-2xl p-5">
-          <span className="font-mono text-xs text-sky-400">02 · ADVISORY & CONSULTING</span>
-          <h3 className="mt-2 font-display text-lg font-bold text-[#ECF0F8]">
-            Architecture & AI Delivery
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
-            Untangling OMS/EMS/FIX specs, diagnosing stubborn UI or workflow bottlenecks, or setting up evidence-gated multi-agent AI engineering pipelines.
-          </p>
-        </div>
-
-        <div className="hairline-card rounded-2xl p-5">
-          <span className="font-mono text-xs text-amber-400">03 · CUSTOM TOOLS & LICENSING</span>
-          <h3 className="mt-2 font-display text-lg font-bold text-[#ECF0F8]">
-            Build or License Software
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
-            Integrating or customizing fast Rust/WASM options pricing & payoff components, or building lean, dependable tools tailored to your workflow.
-          </p>
-        </div>
-      </div>
-
-      {/* Zero-Friction Contact Card */}
-      <div className="hairline-card rounded-2xl p-5 sm:p-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-5">
+    <div className="hairline-card rounded-2xl p-5 sm:p-8">
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+          <div className="space-y-4">
             <div>
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-                Pull Up a Chair
+                Direct Line
               </span>
               <h3 className="mt-1 font-display text-2xl font-bold text-[#ECF0F8]">
                 Let&apos;s Talk
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
-                Whether you&apos;re hiring, kicking off a consulting engagement, exploring custom software, or just want to trade notes on Linux, old cars, or powerlifting—reach out anytime.
-              </p>
             </div>
 
-            {/* 1-Click Email Actions */}
-            <div className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20 sm:text-sm"
+            <div className="space-y-2">
+              {LANES.map((lane) => (
+                <div
+                  key={lane.code}
+                  className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-[#090B10] px-3.5 py-2.5 text-xs"
                 >
-                  <span className="truncate">{SITE_CONFIG.email}</span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-xs">
-                    {copiedEmail ? (
-                      <>
-                        <Check className="h-4 w-4 text-emerald-400" /> Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" /> Copy
-                      </>
-                    )}
-                  </span>
-                </button>
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/25"
-                >
-                  <Mail className="h-4 w-4" /> Email
-                </a>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={SITE_CONFIG.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-sky-400/40 hover:text-sky-300"
-                >
-                  <LinkedInIcon className="h-4 w-4 text-sky-400" /> LinkedIn
-                </a>
-                <a
-                  href={SITE_CONFIG.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-emerald-400/40 hover:text-emerald-300"
-                >
-                  <GitHubIcon className="h-4 w-4 text-emerald-400" /> GitHub
-                </a>
-              </div>
+                  <span className={`font-mono font-bold ${lane.accent}`}>{lane.code}</span>
+                  <span className="font-medium text-[#ECF0F8]">{lane.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* Quick Note Composer */}
-          <div className="space-y-4 rounded-xl border border-white/[0.08] bg-[#090B10] p-4 sm:p-5 lg:col-span-7">
-            <div>
-              <span className="font-mono text-xs text-[#9BA4B8]">Quick Note Builder</span>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {TOPICS.map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTopic(t)}
-                    className={`min-h-[36px] rounded-lg px-3 py-1 font-mono text-xs transition ${
-                      topic === t
-                        ? "bg-amber-500 text-slate-950 font-semibold"
-                        : "border border-white/[0.08] bg-[#10141E] text-[#9BA4B8] hover:text-[#ECF0F8]"
-                    }`}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="quick-note" className="sr-only">
-                Optional message
-              </label>
-              <textarea
-                id="quick-note"
-                rows={3}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Write a quick note (what you're building, a role, or just saying hello)..."
-                className="w-full rounded-xl border border-white/[0.08] bg-[#10141E] px-3.5 py-2.5 text-sm text-[#ECF0F8] placeholder-[#647087] focus:border-amber-400/60 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href={mailtoHref}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
-              >
-                <Send className="h-4 w-4" /> Open in Mail App
-              </a>
+          {/* 1-Click Email & Social Actions */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={copyFormattedMessage}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#10141E] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/25"
+                onClick={copyEmail}
+                title="Copy email address to clipboard"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20 sm:text-sm"
               >
-                {copiedNote ? (
-                  <>
-                    <Check className="h-4 w-4 text-emerald-400" /> Copied Note + Email
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" /> Copy Note + Email
-                  </>
-                )}
+                <span className="truncate">{SITE_CONFIG.email}</span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs">
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-400" /> Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" /> Copy
+                    </>
+                  )}
+                </span>
               </button>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/25"
+              >
+                <Mail className="h-4 w-4" /> Email
+              </a>
             </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-sky-400/40 hover:text-sky-300"
+              >
+                <LinkedInIcon className="h-4 w-4 text-sky-400" /> LinkedIn
+              </a>
+              <a
+                href={SITE_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-emerald-400/40 hover:text-emerald-300"
+              >
+                <GitHubIcon className="h-4 w-4 text-emerald-400" /> GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Quick Note Composer */}
+        <div className="flex flex-col justify-between gap-4 rounded-xl border border-white/[0.08] bg-[#090B10] p-4 sm:p-5 lg:col-span-7">
+          <div>
+            <span className="font-mono text-xs text-[#9BA4B8]">Topic</span>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {TOPICS.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTopic(t)}
+                  className={`min-h-[36px] rounded-lg px-3 py-1 font-mono text-xs transition ${
+                    topic === t
+                      ? "bg-amber-500 font-semibold text-slate-950"
+                      : "border border-white/[0.08] bg-[#10141E] text-[#9BA4B8] hover:text-[#ECF0F8]"
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="quick-note" className="sr-only">
+              Message
+            </label>
+            <textarea
+              id="quick-note"
+              rows={4}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="What you're building, a role, or a quick hello..."
+              className="w-full rounded-xl border border-white/[0.08] bg-[#10141E] px-3.5 py-2.5 text-sm text-[#ECF0F8] placeholder-[#647087] focus:border-amber-400/60 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={mailtoHref}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
+            >
+              <Send className="h-4 w-4" /> Open in Mail App
+            </a>
+            <button
+              type="button"
+              onClick={copyFormattedMessage}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#10141E] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/25"
+            >
+              {copiedNote ? (
+                <>
+                  <Check className="h-4 w-4 text-emerald-400" /> Copied Note + Email
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4" /> Copy Note + Email
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>

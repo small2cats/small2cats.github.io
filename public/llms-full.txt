@@ -10,25 +10,25 @@
 
 ## Who Umer Is & What He Works On
 
-Umer Farooq Baig shapes high-stakes institutional financial and trading systems—bridging product ownership, market microstructure, systems architecture, and evidence-gated AI delivery. Outside his day job, he builds GNU-licensed open-source software in Rust, WebAssembly, Kotlin/Compose, Python, C, Linux kernel modules, and KDE QML/GLSL.
+Umer Farooq Baig shapes high-stakes institutional financial and trading systems—bridging product ownership, market microstructure, backend engine specifications, and evidence-gated AI delivery. Outside his day job, he ships GNU-licensed open-source software in Rust, WebAssembly, Kotlin/Compose, Python, C, ARM Linux kernel modules, and GLSL shaders.
 
 ### Core Strengths & Domain Expertise
-- Institutional Equities & Options Trading Platforms (OMS/EMS, FIX Protocol, Level 1/2 Market Depth, Time & Sales, Multi-Expiry Options Chains, Spread Builders, Risk & Position Blotters)
-- UI & Market-Data Rendering Performance Investigation (diagnosed native WPF rendering bottlenecks to reach 2.4 ms avg / 5.0 ms p99 live tick-to-screen latency on fast-moving symbols)
-- AI-Augmented Software Delivery & Verification (designed and run a 16-agent delivery & QA organization, custom 14-tool Jira/Confluence MCP server, and a 170+ script headless UI QA harness certifying 2,947 acceptance criteria)
+- Institutional Equities & Options Platforms (OMS/EMS, Algo Engine, Order Engine, Risk Engine, FIX Protocol, Level 1/2 Market Depth, Time & Sales, Multi-Expiry Options Chains, Spread Builders, Exposure & Settlement Ledgers)
+- UI & Market-Data Rendering Performance Investigation (diagnosed native UI dispatch bottlenecks under market-open tick floods to reach 2.4 ms avg / 5.0 ms p99 live tick-to-screen latency)
+- AI-Augmented Software Delivery & Verification (authored ~9,000 acceptance criteria + full Algo/Order/Risk engine specifications across 26 backend feature requests in ~2 months; orchestrated a 16-agent delivery & QA organization, a 14-tool custom Jira/Confluence MCP server, and 170+ headless live-UI verification scripts cutting feature defects by 60%)
 - Treasury & Capital Markets Digitization (FX trading portals, government securities fixed-income platforms, ALM regulatory blotters, SmartStream Corona reconciliation, Finastra/Bloomberg/Refinitiv integrations)
 - Quantitative Options Software in Rust, C ABI FFI, and WebAssembly
 
 ## Verified Highlights & Career Track Record
 
-1. **Multi-Window Institutional Equities & Options EMS (2024–Present)**
-   - Sole requirements authority across a 6-app institutional trading ecosystem spanning 33+ main windows and dozens of sub-windows (2,900+ Jira items, 66 epics, 600+ stories, ~1,500 closed).
-   - Built an options Greeks engine specification & reference POC matching reference calculations digit-for-digit (500-leg chain priced in 0.5s).
-   - Cut feature defect ratio by 60% over 5 months during Phase 1 startup execution across an 8-person team before transition.
-   - Researched severe native WPF rendering stalls under market-open bursts, enabling a pipeline yielding **2.4 ms average** and **5.0 ms p99** tick-to-screen display latency. (Project halted prior to commercial launch when investor exited.)
+1. **Institutional Equities & Options Execution Platform (2024–Present)**
+   - Authored **~9,000 acceptance criteria** plus full end-to-end specifications for an **Algo Engine, Order Engine, and Risk Engine** across **26 backend feature requests** within ~2 months.
+   - Designed and ran a 16-agent AI delivery and verification workflow paired with a custom 14-tool Jira/Confluence MCP server and 170+ automated headless UI scripts, cutting feature defect ratio by 60%.
+   - Built an options Greeks engine specification & reference POC pricing 500-leg chains in 0.5s with digit-for-digit model parity.
+   - Researched native desktop UI rendering stalls under market-open tick bursts, enabling a pipeline yielding **2.4 ms average** and **5.0 ms p99** tick-to-screen display latency.
 
 2. **Bank Treasury & Capital Markets Platforms (HBL & UBL, 2019–2024)**
-   - Delivered **30+ treasury projects** across FX, Fixed Income, Equities, Derivatives, Sales, and ALM at Habib Bank Limited (HBL).
+   - Delivered **30+ treasury initiatives** across FX, Fixed Income, Equities, Derivatives, Sales, and ALM at Habib Bank Limited (HBL).
    - **HBL Infinity**: Pakistan's first digital corporate/institutional FX trading portal (PK & UAE, billions in annual FX volume across spot, forwards, and swaps).
    - **HBL Symphony**: Pakistan's first online government securities platform (click-and-trade T-Bills/PIBs/Floaters, direct SBP auction bidding).
    - Delivered a web-based ALM blotter reducing regulatory breach risk to zero and Refinitiv DataScope automation saving 35% manual reporting hours.
@@ -36,12 +36,12 @@ Umer Farooq Baig shapes high-stakes institutional financial and trading systems�
 
 ## Live Interactive Software & Verified Benchmarks
 
-- **Options Greeks Engine (`v1.0.2`, GPLv3)**: https://small2cats.github.io/apps/greeks/ | Repo: https://github.com/small2cats/options-greeks-engine
+- **Options Greeks Engine (`v1.0.3`, GPLv3)**: https://small2cats.github.io/apps/greeks/ | Repo: https://github.com/small2cats/options-greeks-engine
   - Single BSM IV + 11 Greeks: **833.0 ns** p50 (1.12M/s, 0 B alloc)
   - 500-contract parallel chain: **136.93 µs** p50 (3.48M/s)
   - Warm option tick stream: **692.0 ns** p50 (1.34M ticks/s, 0 B alloc)
   - 1,000-contract underlying sticky reprice: **185.40 µs** p50 (5.05M/s, 0 B alloc)
-- **Options Payoff Studio (`v1.1.0`, GPLv3)**: https://small2cats.github.io/apps/payoff/ | Repo: https://github.com/small2cats/options-payoff-studio
+- **Options Payoff Studio (`v1.1.1`, GPLv3)**: https://small2cats.github.io/apps/payoff/ | Repo: https://github.com/small2cats/options-payoff-studio
   - Zero-alloc 2-leg straddle sweep: **47.0 ns** p50 (20.79M/s, 0 B alloc)
   - 4-leg Iron Condor sweep: **68.0 ns** p50 (14.37M/s, 0 B alloc)
   - 16-leg COB sweep: **199.0 ns** p50 (5.13M/s, 0 B alloc)
