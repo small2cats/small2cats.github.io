@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "../config/site";
 const NAV_LINKS = [
   { href: "#systems", label: "Trading Systems" },
   { href: "#live-lab", label: "Live Lab" },
-  { href: "#track-record", label: "AI & Scale" },
+  { href: "#experience", label: "Experience" },
   { href: "#open-source", label: "Open Source" },
   { href: "#human", label: "Off the Clock" },
 ];

@@ -98,13 +98,13 @@ export const ContactSection: React.FC = () => {
                 type="button"
                 onClick={copyEmail}
                 title="Copy email address to clipboard"
-                className="inline-flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-2.5 font-mono text-xs font-semibold text-amber-300 transition hover:bg-amber-500/20 sm:text-sm"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-between gap-2 rounded-xl bg-amber-500 px-4 py-2.5 font-mono text-xs font-semibold text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.18)] transition hover:bg-amber-400 sm:text-sm"
               >
                 <span className="truncate">{SITE_CONFIG.email}</span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold">
                   {copiedEmail ? (
                     <>
-                      <Check className="h-4 w-4 text-emerald-400" /> Copied
+                      <Check className="h-4 w-4 text-slate-950" /> Copied!
                     </>
                   ) : (
                     <>
@@ -115,9 +115,9 @@ export const ContactSection: React.FC = () => {
               </button>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/25"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/30"
               >
-                <Mail className="h-4 w-4" /> Email
+                <Mail className="h-4 w-4" /> Mail App
               </a>
             </div>
 
@@ -126,7 +126,7 @@ export const ContactSection: React.FC = () => {
                 href={SITE_CONFIG.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-sky-400/40 hover:text-sky-300"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-sky-400/25 bg-[#090B10] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-sky-400/50 hover:text-sky-300"
               >
                 <LinkedInIcon className="h-4 w-4 text-sky-400" /> LinkedIn
               </a>
@@ -178,28 +178,50 @@ export const ContactSection: React.FC = () => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href={mailtoHref}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
-            >
-              <Send className="h-4 w-4" /> Open in Mail App
-            </a>
-            <button
-              type="button"
-              onClick={copyFormattedMessage}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#10141E] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/25"
-            >
-              {copiedNote ? (
-                <>
-                  <Check className="h-4 w-4 text-emerald-400" /> Copied Note + Email
-                </>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" /> Copy Note + Email
-                </>
-              )}
-            </button>
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={copyFormattedMessage}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(245,158,11,0.18)] transition hover:bg-amber-400"
+              >
+                {copiedNote ? (
+                  <>
+                    <Check className="h-4 w-4 text-slate-950" /> Copied Note + Email
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" /> Copy Note + Email
+                  </>
+                )}
+              </button>
+              <a
+                href={mailtoHref}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#10141E] px-4 py-2.5 text-sm font-medium text-[#ECF0F8] transition hover:border-white/30"
+              >
+                <Send className="h-4 w-4" /> Open in Mail App
+              </a>
+            </div>
+            <p className="text-xs leading-relaxed text-[#9BA4B8]">
+              Using webmail? Click{" "}
+              <button
+                type="button"
+                onClick={copyFormattedMessage}
+                className="font-medium text-amber-300 underline decoration-amber-400/40 underline-offset-2 hover:text-amber-200"
+              >
+                Copy Note + Email
+              </button>
+              , or message me directly on{" "}
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-sky-400 hover:underline"
+              >
+                LinkedIn ↗
+              </a>
+              .
+            </p>
           </div>
         </div>
       </div>

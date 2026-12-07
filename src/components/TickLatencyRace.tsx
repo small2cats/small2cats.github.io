@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Flame, Gauge, Pause, Play } from "lucide-react";
+import { useInView } from "./useInView";
 
 interface Packet {
   id: number;
@@ -17,6 +18,8 @@ export const TickLatencyRace: React.FC = () => {
   const [optP99Ms, setOptP99Ms] = useState<number>(4.9);
   const [drops, setDrops] = useState<number>(19);
 
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(containerRef, { threshold: 0.05 });
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef<{
     packets: Packet[];
@@ -28,6 +31,8 @@ export const TickLatencyRace: React.FC = () => {
     lastSpawn: 0,
   });
 
+  const active = !paused && inView;
+
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
@@ -35,9 +40,9 @@ export const TickLatencyRace: React.FC = () => {
     }
   }, []);
 
-  // Update realistic telemetry readouts
+  // Update realistic telemetry readouts only while active & visible
   useEffect(() => {
-    if (paused) return;
+    if (!active) return;
     const timer = window.setInterval(() => {
       if (floodMode) {
         setNaiveMs(Number((41 + Math.random() * 14).toFixed(1)));
@@ -52,7 +57,7 @@ export const TickLatencyRace: React.FC = () => {
       }
     }, 650);
     return () => window.clearInterval(timer);
-  }, [floodMode, paused]);
+  }, [floodMode, active]);
 
   // Lightweight 60fps canvas animation showing queue pileup vs sub-3ms flow
   useEffect(() => {
@@ -84,7 +89,7 @@ export const TickLatencyRace: React.FC = () => {
 
       // Spawn packets
       const spawnInterval = floodMode ? 95 : 260;
-      if (!paused && ts - stateRef.current.lastSpawn > spawnInterval) {
+      if (active && ts - stateRef.current.lastSpawn > spawnInterval) {
         stateRef.current.lastSpawn = ts;
         stateRef.current.packets.push({
           id: stateRef.current.nextId++,
@@ -138,7 +143,7 @@ export const TickLatencyRace: React.FC = () => {
       // Update & draw packets
       const nextPackets: Packet[] = [];
       for (const p of stateRef.current.packets) {
-        if (!paused) {
+        if (active) {
           if (p.lane === "naive" && p.stalled && p.x > gateX - 42 && p.x < gateX - 6) {
             p.x += p.speed * 0.22; // UI thread dispatch bottleneck
           } else {
@@ -163,21 +168,21 @@ export const TickLatencyRace: React.FC = () => {
       stateRef.current.packets = nextPackets.slice(-90);
       ctx.restore();
 
-      if (!paused) {
+      if (active) {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     };
 
-    rafId = window.requestAnimationFrame(drawFrame);
+    drawFrame(performance.now());
     return () => window.cancelAnimationFrame(rafId);
-  }, [floodMode, paused]);
+  }, [floodMode, active]);
 
   return (
-    <div className="hairline-card rounded-2xl p-4 sm:p-6">
+    <div ref={containerRef} className="hairline-card rounded-2xl p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
         <div>
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Interactive Bottleneck Comparison
+            Production Telemetry Model (Simulated)
           </span>
           <h3 className="mt-1 font-display text-lg font-bold text-[#ECF0F8]">
             Feel the Difference Between 44 ms and 2.4 ms

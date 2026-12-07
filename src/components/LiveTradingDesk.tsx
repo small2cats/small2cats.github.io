@@ -39,9 +39,28 @@ export const LiveTradingDesk: React.FC = () => {
   const payoffMobileRef = useRef<HTMLIFrameElement | null>(null);
 
   const [hydrated, setHydrated] = useState(false);
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
+  );
   const [greeksView, setGreeksView] = useState<GreeksView>("chain");
   const [payoffWidget, setPayoffWidget] = useState<PayoffWidget>("payoff-chart");
   const [mobileTab, setMobileTab] = useState<string>("payoff");
+  const [mountedMobileApps, setMountedMobileApps] = useState<{ payoff: boolean; greeks: boolean }>({
+    payoff: true,
+    greeks: false,
+  });
+  const latestMobileParamRef = useRef<{ payoff: PayoffWidget; greeks: GreeksView }>({
+    payoff: "payoff-chart",
+    greeks: "chain",
+  });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -80,6 +99,14 @@ export const LiveTradingDesk: React.FC = () => {
     setHydrated(true);
     const target = MOBILE_TABS.find((t) => t.id === tabId);
     if (!target) return;
+    if (target.app === "payoff") {
+      latestMobileParamRef.current.payoff = target.param as PayoffWidget;
+    } else {
+      latestMobileParamRef.current.greeks = target.param as GreeksView;
+    }
+    setMountedMobileApps((prev) =>
+      prev[target.app] ? prev : { ...prev, [target.app]: true }
+    );
     const ref = target.app === "greeks" ? greeksMobileRef : payoffMobileRef;
     ref.current?.contentWindow?.postMessage(
       { type: "host:set-widget", widget: target.param },
@@ -155,7 +182,7 @@ export const LiveTradingDesk: React.FC = () => {
           </div>
 
           <div className="relative h-[530px] w-full bg-[#07090D]">
-            {hydrated ? (
+            {hydrated && isDesktop ? (
               <iframe
                 ref={greeksDesktopRef}
                 title="Live Options Greeks Engine Terminal"
@@ -218,7 +245,7 @@ export const LiveTradingDesk: React.FC = () => {
           </div>
 
           <div className="relative h-[530px] w-full bg-[#07090D]">
-            {hydrated ? (
+            {hydrated && isDesktop ? (
               <iframe
                 ref={payoffDesktopRef}
                 title="Live Options Payoff Studio Terminal"
@@ -275,42 +302,42 @@ export const LiveTradingDesk: React.FC = () => {
         </div>
 
         <div className="relative h-[490px] w-full bg-[#07090D] sm:h-[530px]">
-          {hydrated ? (
+          {hydrated && !isDesktop ? (
             <>
-              <iframe
-                ref={payoffMobileRef}
-                title="Interactive Options Payoff Studio"
-                src={`${SITE_CONFIG.apps.payoff}?widget=payoff-chart&embed=1`}
-                onLoad={() => {
-                  if (currentMobile.app === "payoff") {
+              {mountedMobileApps.payoff && (
+                <iframe
+                  ref={payoffMobileRef}
+                  title="Interactive Options Payoff Studio"
+                  src={`${SITE_CONFIG.apps.payoff}?widget=payoff-chart&embed=1`}
+                  onLoad={() => {
                     payoffMobileRef.current?.contentWindow?.postMessage(
-                      { type: "host:set-widget", widget: currentMobile.param },
+                      { type: "host:set-widget", widget: latestMobileParamRef.current.payoff },
                       "*"
                     );
+                  }}
+                  className={
+                    currentMobile.app === "payoff" ? "block h-full w-full border-0" : "hidden"
                   }
-                }}
-                className={
-                  currentMobile.app === "payoff" ? "block h-full w-full border-0" : "hidden"
-                }
-                loading="lazy"
-              />
-              <iframe
-                ref={greeksMobileRef}
-                title="Interactive Options Greeks Engine"
-                src={`${SITE_CONFIG.apps.greeks}?widget=chain&embed=1`}
-                onLoad={() => {
-                  if (currentMobile.app === "greeks") {
+                  loading="lazy"
+                />
+              )}
+              {mountedMobileApps.greeks && (
+                <iframe
+                  ref={greeksMobileRef}
+                  title="Interactive Options Greeks Engine"
+                  src={`${SITE_CONFIG.apps.greeks}?widget=chain&embed=1`}
+                  onLoad={() => {
                     greeksMobileRef.current?.contentWindow?.postMessage(
-                      { type: "host:set-widget", widget: currentMobile.param },
+                      { type: "host:set-widget", widget: latestMobileParamRef.current.greeks },
                       "*"
                     );
+                  }}
+                  className={
+                    currentMobile.app === "greeks" ? "block h-full w-full border-0" : "hidden"
                   }
-                }}
-                className={
-                  currentMobile.app === "greeks" ? "block h-full w-full border-0" : "hidden"
-                }
-                loading="lazy"
-              />
+                  loading="lazy"
+                />
+              )}
             </>
           ) : (
             <div className="flex h-full flex-col items-center justify-center p-5 text-center">

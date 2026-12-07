@@ -32,19 +32,16 @@ import { SITE_CONFIG } from "../config/site";
             <div class="inline-flex w-fit max-w-full items-center gap-2.5 rounded-2xl border border-emerald-500/30 bg-[#10141E]/90 px-3.5 py-2 text-xs font-medium leading-snug text-[#ECF0F8] sm:rounded-full sm:py-1.5">
               <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse-dot"></span>
               <span class="font-mono">
-                Karachi, PK · Global Roles, Advisory &amp; Custom Software
+                Technical Product Leader &middot; Equities, Options &amp; Treasury &middot; Remote / Global
               </span>
             </div>
 
             <h1 class="font-display text-[clamp(2rem,4.4vw,3.65rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#ECF0F8]">
-              High-stakes trading platforms,{" "}
-              <span class="bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 bg-clip-text text-transparent">
-                sub-millisecond systems &amp; AI delivery.
-              </span>
+              I design <span class="text-emerald-400">institutional trading platforms</span>&mdash;and build the engines behind them.
             </h1>
 
             <p class="max-w-xl text-base leading-relaxed text-[#9BA4B8] sm:text-lg">
-              I&apos;m <strong class="font-semibold text-[#ECF0F8]">Umer Farooq Baig</strong>. Over 7+ years I&apos;ve defined institutional equities, options, and bank treasury platforms—and shipped open-source tools whenever real-world friction got in the way.
+              I&apos;m <strong class="font-semibold text-[#ECF0F8]">Umer Farooq Baig</strong>&mdash;a product leader and systems builder with 7+ years defining equities/options OMS &amp; EMS platforms, FIX execution workflows, and national-scale bank treasury portals. I bridge market microstructure, backend engine specs, and zero-allocation Rust/WebAssembly prototypes.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
@@ -52,19 +49,13 @@ import { SITE_CONFIG } from "../config/site";
                 href="#live-lab"
                 class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(245,158,11,0.22)] transition hover:bg-amber-400"
               >
-                Try Live Trading Lab &darr;
+                Explore Live WASM Desk &darr;
               </a>
               <a
-                href="#systems"
+                href="#experience"
                 class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/15 bg-[#10141E] px-5 py-3 text-sm font-semibold text-[#ECF0F8] transition hover:border-white/30 hover:bg-[#161C2A]"
               >
-                Trading Architecture
-              </a>
-              <a
-                href="#contact"
-                class="inline-flex min-h-[46px] items-center justify-center rounded-xl px-4 py-3 text-sm font-medium text-[#9BA4B8] transition hover:text-amber-400"
-              >
-                Get in Touch &rarr;
+                View Track Record
               </a>
             </div>
           </div>
@@ -76,27 +67,27 @@ import { SITE_CONFIG } from "../config/site";
 
         <!-- 4-Stat F-Pattern Proof Strip -->
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <a href="#track-record" class="hairline-card group rounded-2xl p-4 sm:p-5">
-            <div class="font-mono text-xl font-bold text-amber-400 tabular-nums sm:text-2xl">
-              ~9,000 ACs
-            </div>
-            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-amber-300">
-              Algo, Order &amp; Risk Specs
-            </div>
-            <p class="mt-1 text-xs text-[#9BA4B8]">
-              26 backend engine FRs authored in ~2 months.
-            </p>
-          </a>
-
           <a href="#systems" class="hairline-card group rounded-2xl p-4 sm:p-5">
             <div class="font-mono text-xl font-bold text-emerald-400 tabular-nums sm:text-2xl">
               2.4 ms <span class="text-sm font-medium text-[#9BA4B8]">avg</span>
             </div>
             <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-emerald-300">
-              5.0 ms p99 UI Tick-to-Screen
+              Tick-to-Screen UI Pipeline
             </div>
             <p class="mt-1 text-xs text-[#9BA4B8]">
-              Zero dropped frames during market-open floods.
+              Cut market-open render latency from ~44 ms to 5.0 ms p99 with zero dropped frames.
+            </p>
+          </a>
+
+          <a href="#track-record" class="hairline-card group rounded-2xl p-4 sm:p-5">
+            <div class="font-mono text-xl font-bold text-amber-400 tabular-nums sm:text-2xl">
+              -60% <span class="text-sm font-medium text-[#9BA4B8]">defects</span>
+            </div>
+            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-amber-300">
+              AI-Verified Engine Delivery
+            </div>
+            <p class="mt-1 text-xs text-[#9BA4B8]">
+              26 Algo, Order &amp; Risk FRs (~9,000 ACs) shipped with 170+ headless UI checks.
             </p>
           </a>
 
@@ -108,19 +99,19 @@ import { SITE_CONFIG } from "../config/site";
               Zero-Alloc Rust + WASM
             </div>
             <p class="mt-1 text-xs text-[#9BA4B8]">
-              Options Greeks &amp; payoff running live below.
+              Live options Greeks &amp; multi-leg payoff terminals running client-side below.
             </p>
           </a>
 
-          <a href="#track-record" class="hairline-card group rounded-2xl p-4 sm:p-5">
+          <a href="#experience" class="hairline-card group rounded-2xl p-4 sm:p-5">
             <div class="font-mono text-xl font-bold text-[#ECF0F8] tabular-nums sm:text-2xl">
-              Billions FX
+              Billions <span class="text-sm font-medium text-[#9BA4B8]">FX vol</span>
             </div>
             <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-emerald-300">
               HBL Infinity&reg; &amp; Symphony&reg;
             </div>
             <p class="mt-1 text-xs text-[#9BA4B8]">
-              30+ FX, fixed-income &amp; treasury ALM builds.
+              30+ institutional FX, fixed-income, and regulatory ALM platforms shipped.
             </p>
           </a>
         </div>
@@ -138,13 +129,13 @@ import { SITE_CONFIG } from "../config/site";
             Engine Specs to 2.4 ms Tick-to-Screen
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Defined full specifications for an Algo Engine, Order Engine, and Risk Engine across 26 backend feature requests (~9,000 acceptance criteria in ~2 months)—and investigated native UI dispatch stalls under market-open tick bursts to drive render latency from ~44 ms down to <strong class="font-mono text-emerald-400">2.4 ms avg / 5.0 ms p99</strong>.
+            Owning execution architecture from Algo, Order, and Risk engine specifications down to market-open UI dispatch diagnostics&mdash;driving live tick-to-screen rendering from ~44 ms down to <strong class="font-mono text-emerald-400">2.4 ms avg / 5.0 ms p99</strong>.
           </p>
         </div>
 
-        <TickLatencyRace client:visible />
-
         <EmsShowcaseGallery client:visible />
+
+        <TickLatencyRace client:visible />
       </div>
     </section>
 
@@ -167,84 +158,203 @@ import { SITE_CONFIG } from "../config/site";
       </div>
     </section>
 
-    <!-- ACT IV: AI-AUGMENTED DELIVERY & INSTITUTIONAL SCALE -->
-    <section id="track-record" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
+    <!-- ACT IV: CAREER TRACK RECORD & AI-AUGMENTED DELIVERY -->
+    <section id="experience" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
       <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-            03 · AI Delivery &amp; Treasury Scale
+            03 · Career Track Record
           </span>
           <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            High Velocity, Hard Verification
+            Seven Years Shipping Institutional Finance
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Pairing an evidence-gated 16-agent delivery pipeline with seven years shipping national-scale FX, fixed-income, and banking platforms.
+            From national-scale bank treasury portals to low-latency equities and options execution platforms—owning the spec, diagnosing the bottlenecks, and verifying the release.
           </p>
         </div>
 
-        <AiPipelineVisual client:visible />
+        <!-- Static Chronological Timeline (Zero Client Hydration) -->
+        <div class="hairline-card overflow-hidden rounded-2xl">
+          <div class="divide-y divide-white/[0.08]">
+            <!-- Role 1: 2024 — Present -->
+            <article class="grid gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
+              <div class="md:col-span-3">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400 tabular-nums">
+                  2024 &mdash; Present
+                </div>
+                <div class="mt-1 font-mono text-xs text-[#647087]">Global / Remote</div>
+              </div>
+              <div class="space-y-3 md:col-span-9">
+                <h3 class="font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
+                  Product Owner{" "}
+                  <span class="font-normal text-[#9BA4B8]">
+                    &middot; Institutional Equities &amp; Options Execution Platform
+                  </span>
+                </h3>
+                <p class="text-sm leading-relaxed text-[#9BA4B8]">
+                  Defining core execution, risk, and market-data architecture for a multi-asset equities and options OMS/EMS platform.
+                </p>
+                <ul class="space-y-2 text-sm leading-relaxed text-[#9BA4B8]">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                    <span>
+                      Authored full backend specifications for the <strong class="font-semibold text-[#ECF0F8]">Algo Engine, Order Engine, and Risk Engine</strong> across 26 backend feature requests (~9,000 acceptance criteria) in ~2 months.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                    <span>
+                      Diagnosed native desktop UI dispatch stalls under market-open tick bursts, enabling a render pipeline averaging <strong class="font-mono text-emerald-400">2.4 ms</strong> (<strong class="font-mono text-emerald-400">5.0 ms p99</strong>) down from ~44 ms with zero dropped frames.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                    <span>
+                      Architected a <strong class="font-semibold text-[#ECF0F8]">16-agent AI delivery &amp; QA loop</strong> with a custom 14-tool Jira/Confluence MCP server and 170+ automated headless UI scripts, reducing feature defect rates by <strong class="font-mono text-amber-400">60%</strong> (~20% overnight unattended).
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                    <span>
+                      Delivered an options Greeks engine specification and reference POC pricing <strong class="font-semibold text-[#ECF0F8]">500-leg chains in 0.5s</strong> with digit-for-digit model parity.
+                    </span>
+                  </li>
+                </ul>
+                <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-[#9BA4B8]">
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">OMS / EMS</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">FIX Protocol</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Options &amp; Equities</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Algo / Risk Specs</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">AI Delivery &amp; MCP</span>
+                </div>
+              </div>
+            </article>
 
-        <div class="grid gap-4 md:grid-cols-3">
-          <article class="hairline-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div>
-              <span class="font-mono text-xs text-emerald-400">HABIB BANK LIMITED · PK &amp; UAE</span>
-              <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
-                HBL Infinity&reg; Digital FX
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
-                Pakistan&apos;s first digital corporate and institutional FX portal across PK and the UAE—live two-way spot, forwards, and swaps across billions in annual volume.
-              </p>
-            </div>
-            <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono text-xs text-[#9BA4B8]">
-              <span>Refinitiv ETS · FX Portal</span>
-              <a
-                href="https://www.hbl.com/business/treasury-and-global-markets/hbl-infinity"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-emerald-400 hover:underline"
-              >
-                Product Info &nearr;
-              </a>
-            </div>
-          </article>
+            <!-- Role 2: 2024 -->
+            <article class="grid gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
+              <div class="md:col-span-3">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400 tabular-nums">
+                  2024
+                </div>
+                <div class="mt-1 font-mono text-xs text-[#647087]">Karachi, PK</div>
+              </div>
+              <div class="space-y-3 md:col-span-9">
+                <h3 class="font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
+                  Project Manager{" "}
+                  <span class="font-normal text-[#9BA4B8]">
+                    &middot; United Bank Limited (UBL) &mdash; Treasury Technology
+                  </span>
+                </h3>
+                <p class="text-sm leading-relaxed text-[#9BA4B8]">
+                  Treasury operations, fixed-income &amp; IPS account digitization, and institutional reconciliation delivery.
+                </p>
+                <ul class="space-y-2 text-sm leading-relaxed text-[#9BA4B8]">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
+                    <span>
+                      Stabilized <strong class="font-semibold text-[#ECF0F8]">SmartStream Corona</strong> institutional reconciliation operations within <strong class="font-semibold text-[#ECF0F8]">1 month</strong> of taking ownership while advancing fixed-income and IPS account digitization workflows.
+                    </span>
+                  </li>
+                </ul>
+                <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-[#9BA4B8]">
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">SmartStream Corona</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Fixed Income &amp; IPS</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Treasury Reconciliation</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Banking Ops</span>
+                </div>
+              </div>
+            </article>
 
-          <article class="hairline-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div>
-              <span class="font-mono text-xs text-sky-400">FIXED INCOME &amp; TREASURY ALM</span>
-              <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
-                HBL Symphony&reg; &amp; ALM Blotter
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
-                Pakistan&apos;s first online government-securities and central-bank auction platform, plus an ALM blotter eliminating regulatory breach risk and saving 35% reporting hours.
-              </p>
-            </div>
-            <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono text-xs text-[#9BA4B8]">
-              <span>T-Bills · PIBs · DataScope</span>
-              <a
-                href="https://www.hbl.com/business/treasury-and-global-markets/hbl-symphony"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-sky-400 hover:underline"
-              >
-                Product Info &nearr;
-              </a>
-            </div>
-          </article>
+            <!-- Role 3: 2019 — 2024 -->
+            <article class="grid gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
+              <div class="md:col-span-3">
+                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400 tabular-nums">
+                  2019 &mdash; 2024
+                </div>
+                <div class="mt-1 font-mono text-xs text-[#647087]">Pakistan &amp; UAE</div>
+              </div>
+              <div class="space-y-3 md:col-span-9">
+                <h3 class="font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
+                  Project Manager &amp; Product Manager{" "}
+                  <span class="font-normal text-[#9BA4B8]">
+                    &middot; Habib Bank Limited (HBL) &mdash; Treasury &amp; Global Markets
+                  </span>
+                </h3>
+                <p class="text-sm leading-relaxed text-[#9BA4B8]">
+                  Led product and project delivery across <strong class="font-semibold text-[#ECF0F8]">30+ treasury and capital markets initiatives</strong> spanning FX, Fixed Income, Equities, Derivatives, Sales, and ALM across Pakistan and the UAE.
+                </p>
+                <ul class="space-y-2 text-sm leading-relaxed text-[#9BA4B8]">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                    <span>
+                      Shipped{" "}
+                      <a
+                        href="https://www.hbl.com/business/treasury-and-global-markets/hbl-infinity"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-semibold text-emerald-400 hover:underline"
+                      >
+                        HBL Infinity&reg; &nearr;
+                      </a>
+                      , Pakistan&apos;s first digital corporate and institutional FX portal (PK &amp; UAE, Refinitiv ETS), handling billions in annual volume across live two-way spot, forwards, and swaps.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                    <span>
+                      Shipped{" "}
+                      <a
+                        href="https://www.hbl.com/business/treasury-and-global-markets/hbl-symphony"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-semibold text-sky-400 hover:underline"
+                      >
+                        HBL Symphony&reg; &nearr;
+                      </a>
+                      , Pakistan&apos;s first online government-securities platform enabling click-and-trade T-Bills/PIBs/Floaters and direct SBP central-bank auction bidding.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                    <span>
+                      Delivered a web-based <strong class="font-semibold text-[#ECF0F8]">ALM blotter</strong> eliminating regulatory breach risk and automated <strong class="font-semibold text-[#ECF0F8]">Refinitiv DataScope</strong> workflows to cut manual reporting hours by <strong class="font-semibold text-[#ECF0F8]">35%</strong>.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                    <span>
+                      Cut <strong class="font-semibold text-[#ECF0F8]">HBL Islamic digital car-finance</strong> approval turnaround by <strong class="font-semibold text-[#ECF0F8]">99%</strong> (weeks to same-day); recognized with a <strong class="font-semibold text-[#ECF0F8]">Spot Award</strong>.
+                    </span>
+                  </li>
+                </ul>
+                <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-[#9BA4B8]">
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">FX &amp; Fixed Income</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Refinitiv ETS / DataScope</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Finastra</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Bloomberg</span>
+                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Treasury ALM</span>
+                </div>
+              </div>
+            </article>
+          </div>
 
-          <article class="hairline-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div>
-              <span class="font-mono text-xs text-amber-400">30+ BANKING &amp; OMS INITIATIVES</span>
-              <h3 class="mt-2 font-display text-xl font-bold text-[#ECF0F8]">
-                99% Faster Turnaround &amp; Recon
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#9BA4B8]">
-                Cut digital car-finance approval time from weeks to same-day (-99%), stabilized SmartStream Corona reconciliation at UBL inside a month, and delivered a 500-leg Greeks POC.
-              </p>
-            </div>
-            <div class="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-3 font-mono text-xs text-amber-400">
-              <span>Finastra · Bloomberg · Spot Award</span>
-            </div>
-          </article>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0E14] px-5 py-3.5 sm:px-7">
+            <span class="font-mono text-xs text-[#9BA4B8]">
+              Karachi, PK (UTC+5 &middot; Global Remote)
+            </span>
+            <a
+              href={SITE_CONFIG.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs font-semibold text-amber-400 hover:underline"
+            >
+              Full History on LinkedIn &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div id="track-record" class="scroll-mt-24">
+          <AiPipelineVisual client:visible />
         </div>
       </div>
     </section>
@@ -558,7 +668,7 @@ import { SITE_CONFIG } from "../config/site";
   <footer class="border-t border-white/[0.08] bg-[#090B10] py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#647087] sm:flex-row sm:items-center sm:px-6">
       <div class="font-mono">
-        &copy; 2026 {SITE_CONFIG.name} · GPLv3 · Astro, Rust/WASM, WebGL &amp; Remotion
+        &copy; 2026 {SITE_CONFIG.name} &middot; Karachi, PK (UTC+5 &middot; Global Remote) &middot; GPLv3 &middot; Astro, Rust/WASM, WebGL &amp; Remotion
       </div>
       <div class="flex flex-wrap items-center gap-4 font-mono">
         <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#ECF0F8]">

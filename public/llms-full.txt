@@ -10,7 +10,7 @@
 
 ## Who Umer Is & What He Works On
 
-Umer Farooq Baig shapes high-stakes institutional financial and trading systems—bridging product ownership, market microstructure, backend engine specifications, and evidence-gated AI delivery. Outside his day job, he ships GNU-licensed open-source software in Rust, WebAssembly, Kotlin/Compose, Python, C, ARM Linux kernel modules, and GLSL shaders.
+Umer Farooq Baig is a Technical Product Leader and systems builder with 7+ years shipping institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, HBL Symphony)—bridging product ownership, market microstructure, backend engine specifications, and evidence-gated AI delivery. Outside his day job, he ships GNU-licensed open-source software in Rust, WebAssembly, Kotlin/Compose, Python, C, ARM Linux kernel modules, and GLSL shaders.
 
 ### Core Strengths & Domain Expertise
 - Institutional Equities & Options Platforms (OMS/EMS, Algo Engine, Order Engine, Risk Engine, FIX Protocol, Level 1/2 Market Depth, Time & Sales, Multi-Expiry Options Chains, Spread Builders, Exposure & Settlement Ledgers)
@@ -21,18 +21,21 @@ Umer Farooq Baig shapes high-stakes institutional financial and trading systems�
 
 ## Verified Highlights & Career Track Record
 
-1. **Institutional Equities & Options Execution Platform (2024–Present)**
-   - Authored **~9,000 acceptance criteria** plus full end-to-end specifications for an **Algo Engine, Order Engine, and Risk Engine** across **26 backend feature requests** within ~2 months.
-   - Designed and ran a 16-agent AI delivery and verification workflow paired with a custom 14-tool Jira/Confluence MCP server and 170+ automated headless UI scripts, cutting feature defect ratio by 60%.
-   - Built an options Greeks engine specification & reference POC pricing 500-leg chains in 0.5s with digit-for-digit model parity.
-   - Researched native desktop UI rendering stalls under market-open tick bursts, enabling a pipeline yielding **2.4 ms average** and **5.0 ms p99** tick-to-screen display latency.
+1. **Product Owner — Institutional Equities & Options Execution Platform (2024–Present)**
+   - Authored full backend specifications for an **Algo Engine, Order Engine, and Risk Engine** across **26 backend feature requests** (~9,000 acceptance criteria) in ~2 months.
+   - Diagnosed native desktop UI rendering stalls under market-open tick bursts, enabling a pipeline yielding **2.4 ms average** and **5.0 ms p99** tick-to-screen display latency with zero dropped frames.
+   - Architected a **16-agent AI delivery and verification workflow** paired with a custom 14-tool Jira/Confluence MCP server and 170+ automated headless UI scripts, cutting feature defect ratio by **60%** (~20% overnight unattended).
+   - Delivered an options Greeks engine specification & reference POC pricing **500-leg chains in 0.5s** with digit-for-digit model parity.
 
-2. **Bank Treasury & Capital Markets Platforms (HBL & UBL, 2019–2024)**
-   - Delivered **30+ treasury initiatives** across FX, Fixed Income, Equities, Derivatives, Sales, and ALM at Habib Bank Limited (HBL).
-   - **HBL Infinity**: Pakistan's first digital corporate/institutional FX trading portal (PK & UAE, billions in annual FX volume across spot, forwards, and swaps).
-   - **HBL Symphony**: Pakistan's first online government securities platform (click-and-trade T-Bills/PIBs/Floaters, direct SBP auction bidding).
+2. **Project Manager — United Bank Limited (UBL) — Treasury Technology (2024)**
+   - Stabilized **SmartStream Corona** institutional reconciliation operations within **1 month** of taking ownership while driving fixed-income and IPS account digitization workflows.
+
+3. **Project Manager & Product Manager — Habib Bank Limited (HBL) — Treasury & Global Markets (2019–2024)**
+   - Led delivery across **30+ treasury initiatives** spanning FX, Fixed Income, Equities, Derivatives, Sales, and ALM across Pakistan and the UAE.
+   - **HBL Infinity®**: Pakistan's first digital corporate/institutional FX trading portal (PK & UAE, Refinitiv ETS, billions in annual FX volume across spot, forwards, and swaps).
+   - **HBL Symphony®**: Pakistan's first online government securities platform (click-and-trade T-Bills/PIBs/Floaters, direct SBP auction bidding).
    - Delivered a web-based ALM blotter reducing regulatory breach risk to zero and Refinitiv DataScope automation saving 35% manual reporting hours.
-   - Cut HBL Islamic digital car-finance turnaround by 99% (weeks to same-day); stabilized SmartStream Corona reconciliation at UBL within 1 month.
+   - Cut HBL Islamic digital car-finance approval turnaround by **99%** (weeks to same-day); recognized with a Spot Award.
 
 ## Live Interactive Software & Verified Benchmarks
 

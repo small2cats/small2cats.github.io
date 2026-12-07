@@ -43,9 +43,11 @@ const CHAPTERS: Chapter[] = [
 
 export const EmsShowcaseGallery: React.FC = () => {
   const [activeChapterId, setActiveChapterId] = useState<string>("depth");
-  const [videoPlaying, setVideoPlaying] = useState<boolean>(true);
+  const [videoPlaying, setVideoPlaying] = useState<boolean>(false);
   const [progressPct, setProgressPct] = useState<number>(0);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const userPausedRef = useRef<boolean>(false);
 
   const activeChapter =
     CHAPTERS.find((c) => c.id === activeChapterId) ?? CHAPTERS[0];
@@ -64,13 +66,37 @@ export const EmsShowcaseGallery: React.FC = () => {
     return () => el.removeEventListener("timeupdate", onTime);
   }, []);
 
+  useEffect(() => {
+    const container = containerRef.current;
+    const el = videoRef.current;
+    if (!container || !el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (entry.isIntersecting) {
+          if (!prefersReduced && !userPausedRef.current && el.paused) {
+            void el.play().catch(() => {});
+          }
+        } else if (!el.paused) {
+          el.pause();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
   const seekChapter = (chapter: Chapter) => {
     setActiveChapterId(chapter.id);
+    userPausedRef.current = false;
     const el = videoRef.current;
     if (!el) return;
     el.currentTime = chapter.startSec;
     if (el.paused) {
-      void el.play();
+      void el.play().catch(() => {});
       setVideoPlaying(true);
     }
   };
@@ -79,16 +105,18 @@ export const EmsShowcaseGallery: React.FC = () => {
     const el = videoRef.current;
     if (!el) return;
     if (el.paused) {
-      void el.play();
+      userPausedRef.current = false;
+      void el.play().catch(() => {});
       setVideoPlaying(true);
     } else {
+      userPausedRef.current = true;
       el.pause();
       setVideoPlaying(false);
     }
   };
 
   return (
-    <div className="hairline-card overflow-hidden rounded-2xl">
+    <div ref={containerRef} className="hairline-card overflow-hidden rounded-2xl">
       {/* Chapter Scrub Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0B0E14] px-3 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -131,11 +159,10 @@ export const EmsShowcaseGallery: React.FC = () => {
             ref={videoRef}
             src="/media/ems-showcase.mp4"
             poster="/media/ems-poster.webp"
-            autoPlay
             loop
             muted
             playsInline
-            preload="metadata"
+            preload="none"
             className="h-full w-full object-contain"
             onPlay={() => setVideoPlaying(true)}
             onPause={() => setVideoPlaying(false)}
