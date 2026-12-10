@@ -6,8 +6,8 @@ const NAV_LINKS = [
   { href: "#systems", label: "Trading Systems" },
   { href: "#live-lab", label: "Live Lab" },
   { href: "#experience", label: "Experience" },
-  { href: "#open-source", label: "Open Source" },
-  { href: "#human", label: "Off the Clock" },
+  { href: "#open-source", label: "AI Builds" },
+  { href: "#human", label: "Beyond Work" },
 ];
 
 const GitHubIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" }) => (
@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
             aria-label="GitHub profile"
             className="hidden h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-[#10141E] text-[#9BA4B8] transition hover:border-white/20 hover:text-[#ECF0F8] sm:inline-flex"
           >
-            <GitHubIcon className="h-4 w-4" />
+            <GitHubIcon className="h-4 w-4"/>
           </a>
           <a
             href={SITE_CONFIG.linkedinUrl}
@@ -78,7 +78,7 @@ export const Navbar: React.FC = () => {
             aria-label="LinkedIn profile"
             className="hidden h-10 w-10 items-center justify-center rounded-lg border border-white/[0.08] bg-[#10141E] text-[#9BA4B8] transition hover:border-white/20 hover:text-[#ECF0F8] sm:inline-flex"
           >
-            <LinkedInIcon className="h-4 w-4" />
+            <LinkedInIcon className="h-4 w-4"/>
           </a>
           <a
             href="#contact"
@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
             aria-expanded={open}
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.08] bg-[#10141E] text-[#ECF0F8] lg:hidden"
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? <X className="h-5 w-5"/> : <Menu className="h-5 w-5"/>}
           </button>
         </div>
       </div>
@@ -118,7 +118,7 @@ export const Navbar: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#10141E] px-3 text-sm text-[#ECF0F8]"
               >
-                <GitHubIcon className="h-4 w-4" /> GitHub
+                <GitHubIcon className="h-4 w-4"/> GitHub
               </a>
               <a
                 href={SITE_CONFIG.linkedinUrl}
@@ -126,7 +126,7 @@ export const Navbar: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#10141E] px-3 text-sm text-[#ECF0F8]"
               >
-                <LinkedInIcon className="h-4 w-4" /> LinkedIn
+                <LinkedInIcon className="h-4 w-4"/> LinkedIn
               </a>
             </div>
           </nav>

@@ -24,7 +24,7 @@ const structuredData = {
       url: SITE_CONFIG.siteUrl,
       name: title,
       description,
-      dateModified: "2026-12-07",
+      dateModified: "2026-12-10",
       mainEntity: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
     },
     {
@@ -32,7 +32,7 @@ const structuredData = {
       "@id": `${SITE_CONFIG.siteUrl}/#person`,
       name: SITE_CONFIG.name,
       alternateName: SITE_CONFIG.handle,
-      jobTitle: "Technical Product Leader",
+      jobTitle: "Product Leader & Trading Systems Architect",
       url: SITE_CONFIG.siteUrl,
       email: `mailto:${SITE_CONFIG.email}`,
       image: ogImageUrl,
@@ -40,20 +40,24 @@ const structuredData = {
         "@type": "Place",
         name: SITE_CONFIG.location,
       },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Institute of Business Administration (IBA), Karachi",
+      },
       sameAs: [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl],
       knowsAbout: [
+        "Accounting and Finance",
         "Institutional Trading Platforms",
         "Equities and Derivatives OMS/EMS",
         "FIX Protocol",
-        "Sub-Millisecond Trading UI Performance",
-        "Options Pricing and Greeks Engines",
+        "High-Frequency Trading UI Performance (SkiaSharp)",
+        "Options Pricing and Greeks Engine Specifications",
         "Bank Treasury FX and Fixed Income Systems",
         "Multi-Agent AI Product Delivery and QA",
-        "Rust and WebAssembly Financial Software",
-        "Linux Systems and Embedded Tooling",
+        "AI-Orchestrated Software Architecture",
       ],
       description:
-        "Technical Product Leader and systems builder with 7+ years shipping institutional equities/options OMS/EMS execution systems, bank treasury platforms (HBL Infinity, HBL Symphony), evidence-gated multi-agent AI delivery, and zero-allocation Rust/WebAssembly trading engines.",
+        "Product Leader trained in Accounting & Finance (IBA Karachi) with 7+ years architecting institutional equities/options OMS/EMS platforms, bank treasury portals (HBL Infinity, HBL Symphony), multi-agent AI delivery workflows, and spec-driven Rust/WebAssembly trading prototypes.",
     },
     {
       "@type": "SoftwareApplication",
@@ -65,7 +69,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/options-greeks-engine`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Client-side Rust and WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek analytics terminal.",
+        "Spec-driven, AI-orchestrated client-side Rust and WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek analytics terminal.",
     },
     {
       "@type": "SoftwareApplication",
@@ -77,7 +81,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/options-payoff-studio`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Zero-allocation Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and margin calculator.",
+        "Spec-driven, AI-orchestrated zero-allocation Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and margin calculator.",
     },
   ],
 };

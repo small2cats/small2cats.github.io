@@ -1,29 +1,30 @@
-# Umer Farooq Baig — Full Profile, Verified Metrics & Software Catalog
+# Umer Farooq Baig — Full Profile, Verified Metrics & AI-Architected Software Catalog
 
 - Name: Umer Farooq Baig
 - Handle: small2cats
+- Education: Bachelor's in Accounting & Finance, Institute of Business Administration (IBA), Karachi
 - Location: Karachi, Pakistan (Available globally / remote)
 - Email: umer.f@outlook.com
-- LinkedIn: https://www.linkedin.com/in/ufb
-- GitHub: https://github.com/small2cats
-- Website: https://small2cats.github.io
+- LinkedIn: [https://www.linkedin.com/in/ufb](https://www.linkedin.com/in/ufb)
+- GitHub: [https://github.com/small2cats](https://github.com/small2cats)
+- Website: [https://small2cats.github.io](https://small2cats.github.io)
 
 ## Who Umer Is & What He Works On
 
-Umer Farooq Baig is a Technical Product Leader and systems builder with 7+ years shipping institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, HBL Symphony)—bridging product ownership, market microstructure, backend engine specifications, and evidence-gated AI delivery. Outside his day job, he ships GNU-licensed open-source software in Rust, WebAssembly, Kotlin/Compose, Python, C, ARM Linux kernel modules, and GLSL shaders.
+Umer Farooq Baig is a Product Leader and Trading Systems Architect with a Bachelor's degree in Accounting & Finance from IBA Karachi and 7+ years shipping institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, HBL Symphony). Rather than working as a traditional hand-coder, he combines financial/microstructure rigor with high-leverage AI orchestration—defining engine specifications, risk math, and verification harnesses, then directing AI agents to build and ship verified software, prototypes, and GNU-licensed open-source tools.
 
 ### Core Strengths & Domain Expertise
 - Institutional Equities & Options Platforms (OMS/EMS, Algo Engine, Order Engine, Risk Engine, FIX Protocol, Level 1/2 Market Depth, Time & Sales, Multi-Expiry Options Chains, Spread Builders, Exposure & Settlement Ledgers)
-- UI & Market-Data Rendering Performance Investigation (diagnosed native UI dispatch bottlenecks under market-open tick floods to reach 2.4 ms avg / 5.0 ms p99 live tick-to-screen latency)
-- AI-Augmented Software Delivery & Verification (authored ~9,000 acceptance criteria + full Algo/Order/Risk engine specifications across 26 backend feature requests in ~2 months; orchestrated a 16-agent delivery & QA organization, a 14-tool custom Jira/Confluence MCP server, and 170+ headless live-UI verification scripts cutting feature defects by 60%)
+- High-Frequency UI Performance Architecture (diagnosed WPF/commercial UI grid CPU/GPU exhaustion and L2 market-data queue backlogs; researched Skia and championed SkiaSharp adoption to achieve 2.4 ms avg / 5 ms p95 live data-to-screen rendering)
+- AI-Orchestrated Software Delivery & Verification (authored ~9,000 acceptance criteria + full Algo/Order/Risk engine specifications across 26 backend feature requests in ~2 months; architected a 16-agent delivery & QA organization, a 14-tool custom Jira/Confluence MCP server, and 170+ headless live-UI verification scripts cutting feature defects by 60%)
 - Treasury & Capital Markets Digitization (FX trading portals, government securities fixed-income platforms, ALM regulatory blotters, SmartStream Corona reconciliation, Finastra/Bloomberg/Refinitiv integrations)
-- Quantitative Options Software in Rust, C ABI FFI, and WebAssembly
+- Spec-Driven Quantitative Options Prototypes (Rust, C ABI FFI, and WebAssembly built via AI orchestration from first-principles financial math and parity specs)
 
 ## Verified Highlights & Career Track Record
 
 1. **Product Owner — Institutional Equities & Options Execution Platform (2024–Present)**
    - Authored full backend specifications for an **Algo Engine, Order Engine, and Risk Engine** across **26 backend feature requests** (~9,000 acceptance criteria) in ~2 months.
-   - Diagnosed native desktop UI rendering stalls under market-open tick bursts, enabling a pipeline yielding **2.4 ms average** and **5.0 ms p99** tick-to-screen display latency with zero dropped frames.
+   - Diagnosed severe CPU/GPU exhaustion and L2 market-data queue backlogs across standard WPF and commercial desktop UI grids (DevExpress, ComponentOne, Avalonia, Telerik); researched **Skia** and convinced engineering to adopt **SkiaSharp**, achieving **2.4 ms average** and **5 ms p95** live data-to-screen latency with zero backlog.
    - Architected a **16-agent AI delivery and verification workflow** paired with a custom 14-tool Jira/Confluence MCP server and 170+ automated headless UI scripts, cutting feature defect ratio by **60%** (~20% overnight unattended).
    - Delivered an options Greeks engine specification & reference POC pricing **500-leg chains in 0.5s** with digit-for-digit model parity.
 
@@ -37,25 +38,25 @@ Umer Farooq Baig is a Technical Product Leader and systems builder with 7+ years
    - Delivered a web-based ALM blotter reducing regulatory breach risk to zero and Refinitiv DataScope automation saving 35% manual reporting hours.
    - Cut HBL Islamic digital car-finance approval turnaround by **99%** (weeks to same-day); recognized with a Spot Award.
 
-## Live Interactive Software & Verified Benchmarks
+## Live Interactive Software & Verified Benchmarks (Spec-Driven & AI-Orchestrated)
 
-- **Options Greeks Engine (`v1.0.3`, GPLv3)**: https://small2cats.github.io/apps/greeks/ | Repo: https://github.com/small2cats/options-greeks-engine
+- **Options Greeks Engine (`v1.0.3`, GPLv3)**: [https://small2cats.github.io/apps/greeks/](https://small2cats.github.io/apps/greeks/) | Repo: [https://github.com/small2cats/options-greeks-engine](https://github.com/small2cats/options-greeks-engine)
   - Single BSM IV + 11 Greeks: **833.0 ns** p50 (1.12M/s, 0 B alloc)
   - 500-contract parallel chain: **136.93 µs** p50 (3.48M/s)
   - Warm option tick stream: **692.0 ns** p50 (1.34M ticks/s, 0 B alloc)
   - 1,000-contract underlying sticky reprice: **185.40 µs** p50 (5.05M/s, 0 B alloc)
-- **Options Payoff Studio (`v1.1.1`, GPLv3)**: https://small2cats.github.io/apps/payoff/ | Repo: https://github.com/small2cats/options-payoff-studio
+- **Options Payoff Studio (`v1.1.1`, GPLv3)**: [https://small2cats.github.io/apps/payoff/](https://small2cats.github.io/apps/payoff/) | Repo: [https://github.com/small2cats/options-payoff-studio](https://github.com/small2cats/options-payoff-studio)
   - Zero-alloc 2-leg straddle sweep: **47.0 ns** p50 (20.79M/s, 0 B alloc)
   - 4-leg Iron Condor sweep: **68.0 ns** p50 (14.37M/s, 0 B alloc)
   - 16-leg COB sweep: **199.0 ns** p50 (5.13M/s, 0 B alloc)
   - 1,000-leg book sweep: **17.3 µs** p50 (53.9k/s, 0 B alloc)
 
-## Selected Open-Source Repositories (`github.com/small2cats`, GNU Licensed)
+## Selected AI-Architected Open-Source Repositories (`[github.com/small2cats](https://github.com/small2cats)`, GNU Licensed)
 
 - `options-greeks-engine` (GPLv3): Rust + C ABI + WebAssembly options Greeks and IV engine.
 - `options-payoff-studio` (GPLv3): Zero-alloc multi-leg payoff & risk engine + live WASM terminal.
 - `watch-companion` (GPLv3): Rootless multi-watch Android companion app with Health Connect & multi-provider AI insights.
-- `xiaomi-watchface-toolkit` (GPLv3): Reverse-engineered binary compiler fixer and OLED watchface pipeline for Xiaomi wearables.
+- `xiaomi-watchface-toolkit` (GPLv3): Binary compiler fixer and OLED watchface pipeline for Xiaomi wearables.
 - `mt8163-headunit-toolkit` (GPLv2/GPLv3): ARM Linux kernel module (`fix_bootmode.ko`) fixing ACC sleep bootloops and I2C CD3313 hardware DSP control (`cd3313_ctl`).
 - `sunshine-multiseat-guard` (GPLv3): Dynamic AMD CCX/L3 cache pinning and udev input isolation for 4K 144Hz Linux game streaming.
 - `voiceprint-gate` (GPLv3): Real-time Rust LADSPA voiceprint speaker gate for PipeWire.
@@ -65,8 +66,8 @@ Umer Farooq Baig is a Technical Product Leader and systems builder with 7+ years
 
 ## Collaboration & Contact
 
-Open to full-time product & platform leadership roles, consulting/advisory on complex systems, OMS/EMS/FIX specs, AI-augmented engineering workflows, and licensing or building bespoke trading and software tools.
+Open to full-time product & platform leadership roles, fintech/treasury consulting, OMS/EMS/FIX specifications, and AI-first engineering delivery workflows.
 
 - Email: umer.f@outlook.com
-- LinkedIn: https://www.linkedin.com/in/ufb
-- GitHub: https://github.com/small2cats
+- LinkedIn: [https://www.linkedin.com/in/ufb](https://www.linkedin.com/in/ufb)
+- GitHub: [https://github.com/small2cats](https://github.com/small2cats)

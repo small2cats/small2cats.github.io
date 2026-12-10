@@ -6,9 +6,9 @@ export const SITE_CONFIG = {
   location: "Karachi, Pakistan",
   githubUrl: "https://github.com/small2cats",
   linkedinUrl: "https://www.linkedin.com/in/ufb",
-  title: "Umer Farooq Baig — Technical Product Leader | Trading Platforms, Rust/WASM & AI Delivery",
+  title: "Umer Farooq Baig — Product Leader & Trading Systems Architect | OMS/EMS, Treasury & AI Delivery",
   description:
-    "Technical Product Leader & systems builder with 7+ years shipping institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, Symphony)—plus live zero-alloc Rust/WASM options engines.",
+    "Finance-trained Product Leader (IBA Karachi) with 7+ years architecting institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, Symphony)—using AI orchestration to turn financial specs into verified software.",
   ogImage: "/og-card.png",
   apps: {
     greeks: "/apps/greeks/",

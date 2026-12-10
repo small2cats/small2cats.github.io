@@ -1,14 +1,14 @@
 # Umer Farooq Baig
 
-> Technical Product Leader & systems builder (`small2cats`). Personal portfolio, live WebAssembly trading terminals, and institutional finance track record.
+> Product Leader & Trading Systems Architect (`small2cats`). Finance-trained (IBA Karachi Accounting & Finance). Personal portfolio, live WebAssembly trading terminals, and institutional finance track record.
 
-Umer Farooq Baig is a Technical Product Leader and systems builder with 7+ years shipping institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, HBL Symphony)—plus zero-allocation Rust/WebAssembly options engines, evidence-gated multi-agent AI delivery loops, and GNU open-source tools after hours.
+Umer Farooq Baig is a Product Leader and Trading Systems Architect with a Bachelor's in Accounting & Finance from IBA Karachi and 7+ years shipping institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, HBL Symphony)—using AI orchestration to turn financial specs into verified software, plus zero-allocation Rust/WebAssembly options prototypes, evidence-gated multi-agent AI delivery loops, and GNU-licensed open-source tools.
 
 Based in Karachi, Pakistan (`UTC+5`), open to global remote roles, technical/product advisory, and custom quantitative or workflow tooling engagements.
 
 ## Key Sections & Interactive Software
 
-- [Main Portfolio](https://small2cats.github.io/): Chronological career track record (`2019–Present`), tick-to-screen UI diagnostics (`2.4 ms avg / 5.0 ms p99`), evidence-gated AI delivery (`-60% defects`, 170+ headless UI checks, ~9,000 ACs across 26 backend FRs), open-source lab, and contact details.
+- [Main Portfolio](https://small2cats.github.io/): Chronological career track record (`2019–Present`), SkiaSharp `2.4 ms avg / 5 ms p95`, evidence-gated AI delivery (`-60% defects`, 170+ headless UI checks, ~9,000 ACs across 26 backend FRs), open-source lab, and contact details.
 - [Live Options Greeks Engine (WASM v1.0.3)](https://small2cats.github.io/apps/greeks/): Client-side Rust/WebAssembly options pricing, IV solver, Gatheral SVI surface, and 11-Greek terminal (`833 ns` single BSM IV + 11 Greeks, `0 B` alloc) synced two-way with Payoff Studio.
 - [Live Options Payoff Studio (WASM v1.1.1)](https://small2cats.github.io/apps/payoff/): Client-side Rust/WebAssembly multi-leg options payoff analyzer, scenario matrix, venue router, and margin calculator (`47 ns` zero-alloc 2-leg sweep, `68 ns` 4-leg Iron Condor).
 - [Full Profile & Technical Details](https://small2cats.github.io/llms-full.txt): Verified chronological career history, benchmarks, and GNU open-source repository catalog.
