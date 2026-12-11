@@ -203,8 +203,8 @@ import { SITE_CONFIG } from "../config/site";
                   </li>
                   <li class="flex items-start gap-2.5">
                     <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-                    <span>
-                      Diagnosed native desktop UI dispatch stalls under market-open tick bursts, enabling a render pipeline averaging <strong class="font-mono text-emerald-400">2.4 ms</strong> (<strong class="font-mono text-emerald-400">5.0 ms p99</strong>) down from ~44 ms with zero dropped frames.
+                    <span class="min-w-0 break-words">
+                      <strong class="font-semibold text-[#ECF0F8]">L2 Market-Data Rendering Architecture:</strong> Diagnosed CPU/GPU saturation and 250 ms L2 queue backlogs across standard WPF DataGrid/ListView and commercial desktop UI suites (DevExpress, ComponentOne, Avalonia, Telerik)&mdash;where a single L2 window degraded whole-app responsiveness and replayed stale ticks offline. Researched hardware-accelerated 2D rendering, built the technical case for <strong class="font-mono text-emerald-400">Skia / SkiaSharp</strong>, and aligned engineering on adoption&mdash;achieving <strong class="font-mono text-emerald-400">2.4 ms avg / 5 ms p95</strong> data-to-screen latency with zero backlog.
                     </span>
                   </li>
                   <li class="flex items-start gap-2.5">
@@ -336,6 +336,26 @@ import { SITE_CONFIG } from "../config/site";
                 </div>
               </div>
             </article>
+
+            <!-- Academic Foundation -->
+            <article class="grid min-w-0 gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
+              <div class="min-w-0 md:col-span-3">
+                <span class="inline-flex max-w-full rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-400">
+                  Academic Foundation
+                </span>
+              </div>
+              <div class="min-w-0 space-y-3 md:col-span-9">
+                <h3 class="min-w-0 break-words font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
+                  Bachelor of Science &mdash; Accounting &amp; Finance
+                </h3>
+                <p class="min-w-0 break-words font-mono text-xs text-[#9BA4B8]">
+                  Institute of Business Administration (IBA), Karachi
+                </p>
+                <p class="min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Formal grounding in financial accounting, corporate finance, and capital markets&mdash;informing every settlement ledger, reconciliation engine, and risk model I architect.
+                </p>
+              </div>
+            </article>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0E14] px-5 py-3.5 sm:px-7">
@@ -359,26 +379,26 @@ import { SITE_CONFIG } from "../config/site";
       </div>
     </section>
 
-    <!-- ACT V: AFTER-HOURS OPEN SOURCE -->
+    <!-- ACT V: AI-ARCHITECTED BUILDS -->
     <section id="open-source" class="scroll-mt-24 border-b border-white/[0.08] bg-[#0B0E14]/70 py-16 sm:py-24">
       <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-2xl space-y-3">
-            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              04 · Open Source Lab · @small2cats
+          <div class="max-w-2xl min-w-0 space-y-3">
+            <span class="min-w-0 break-words font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+              04 · AI-Architected Builds · @small2cats
             </span>
-            <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-              Built Because Something Bugged Me
+            <h2 class="min-w-0 break-words font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
+              Solving Real-World Friction With AI
             </h2>
-            <p class="text-base leading-relaxed text-[#9BA4B8]">
-              Fifteen GNU-licensed repositories with signed releases and CI—fixing real hardware, audio, trading, and Linux headaches.
+            <p class="min-w-0 break-words text-base leading-relaxed text-[#9BA4B8]">
+              Fifteen GNU-licensed tools designed from product specs and shipped through AI orchestration whenever off-the-shelf software fell short.
             </p>
           </div>
           <a
             href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#10141E] px-4 py-2.5 font-mono text-xs font-semibold text-[#ECF0F8] transition hover:border-emerald-400/50 hover:text-emerald-300"
+            class="inline-flex min-h-[44px] min-w-0 max-w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#10141E] px-4 py-2.5 font-mono text-xs font-semibold text-[#ECF0F8] transition hover:border-emerald-400/50 hover:text-emerald-300"
           >
             Explore All 15 Repos &nearr;
           </a>
@@ -386,43 +406,61 @@ import { SITE_CONFIG } from "../config/site";
 
         <div class="grid gap-5 md:grid-cols-2">
           <!-- Card 1: Watch Companion & Watchface Toolkit -->
-          <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-emerald-400">KOTLIN · REVERSE ENG · AGPL/GPLv3</span>
-                <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
+          <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="min-w-0 space-y-2.5">
+              <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <span class="min-w-0 break-words font-mono text-xs text-emerald-400">KOTLIN · REVERSE ENG · AGPL/GPLv3</span>
+                <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
                   v0.3.2
                 </span>
               </div>
-              <h3 class="font-display text-xl font-bold text-[#ECF0F8]">
+              <h3 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
                 Watch Companion &amp; Xiaomi Watchface Suite
               </h3>
-              <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                Rootless Health Connect sync, Gemini/Claude/ChatGPT coaching, a binary watchface compiler fixer, and Gadgetbridge Bluetooth SPP patches—zero cloud lock-in.
-              </p>
             </div>
 
-            <div class="mt-4 grid grid-cols-3 items-center gap-3 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+            <div class="mt-4 grid min-w-0 grid-cols-3 items-center gap-3 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
               <img
                 src="/assets/projects/wc_today.webp"
                 alt="Watch Companion Today biometric dashboard"
                 loading="lazy"
-                class="mx-auto max-h-40 rounded-lg border border-white/10 object-contain"
+                class="mx-auto max-h-40 min-w-0 rounded-lg border border-white/10 object-contain"
               />
               <img
                 src="/assets/projects/showcase_faces.webp"
                 alt="Custom OLED watchface pack"
                 loading="lazy"
-                class="col-span-2 mx-auto max-h-36 w-full rounded-lg border border-white/10 object-contain"
+                class="col-span-2 mx-auto max-h-36 w-full min-w-0 rounded-lg border border-white/10 object-contain"
               />
             </div>
 
-            <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
+            <div class="mt-4 flex min-w-0 flex-col gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">PROBLEM</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Wearable data, custom watchfaces, and multi-watch workflows are fragmented across cloud services and brittle tools.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">ARCHITECTURE</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Rootless Health Connect sync, Gemini/Claude/ChatGPT coaching, binary watchface compiler fixing, and Gadgetbridge Bluetooth SPP patches.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">OUTCOME</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Custom watchfaces, wearable insights, and reliable Bluetooth sync with zero cloud lock-in.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
               <a
                 href={`${SITE_CONFIG.githubUrl}/watch-companion`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-emerald-400 hover:underline"
+                class="min-w-0 break-words text-emerald-400 hover:underline"
               >
                 watch-companion &nearr;
               </a>
@@ -430,7 +468,7 @@ import { SITE_CONFIG } from "../config/site";
                 href={`${SITE_CONFIG.githubUrl}/xiaomi-watchface-toolkit`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-sky-400 hover:underline"
+                class="min-w-0 break-words text-sky-400 hover:underline"
               >
                 xiaomi-watchface-toolkit &nearr;
               </a>
@@ -438,7 +476,7 @@ import { SITE_CONFIG } from "../config/site";
                 href={`${SITE_CONFIG.githubUrl}/Gadgetbridge`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#9BA4B8] hover:text-[#ECF0F8]"
+                class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
               >
                 Gadgetbridge fork &nearr;
               </a>
@@ -446,43 +484,61 @@ import { SITE_CONFIG } from "../config/site";
           </article>
 
           <!-- Card 2: SolarShift + Daily Linux / Android -->
-          <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-sky-400">KDE PLASMA 6 · GLSL · ANDROID</span>
-                <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
+          <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="min-w-0 space-y-2.5">
+              <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <span class="min-w-0 break-words font-mono text-xs text-sky-400">KDE PLASMA 6 · GLSL · ANDROID</span>
+                <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
                   GPLv3
                 </span>
               </div>
-              <h3 class="font-display text-xl font-bold text-[#ECF0F8]">
+              <h3 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
                 SolarShift Live, Zong Pill &amp; AI Memory
               </h3>
-              <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                A KDE Plasma 6 GLSL wallpaper engine driven by local solar elevation, a minimal Android quick-settings carrier usage pill, and local SQLite FTS5 AI memory distillation.
-              </p>
             </div>
 
-            <div class="mt-4 grid grid-cols-3 items-center gap-3 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+            <div class="mt-4 grid min-w-0 grid-cols-3 items-center gap-3 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
               <img
                 src="/assets/projects/solarshift-seasons-preview.webp"
                 alt="SolarShift Live KDE Plasma seasonal shader preview"
                 loading="lazy"
-                class="col-span-2 max-h-40 w-full rounded-lg border border-white/10 object-cover"
+                class="col-span-2 max-h-40 w-full min-w-0 rounded-lg border border-white/10 object-cover"
               />
               <img
                 src="/assets/projects/zong_main.webp"
                 alt="Zong Pill minimal Android carrier widget"
                 loading="lazy"
-                class="mx-auto max-h-40 rounded-lg border border-white/10 object-contain"
+                class="mx-auto max-h-40 min-w-0 rounded-lg border border-white/10 object-contain"
               />
             </div>
 
-            <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
+            <div class="mt-4 flex min-w-0 flex-col gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+              <div class="min-w-0 rounded-lg border border-sky-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-400">PROBLEM</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Desktop theming, mobile carrier visibility, and AI history are split across disconnected utilities.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-sky-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-400">ARCHITECTURE</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  KDE Plasma 6 GLSL uses local solar elevation, Android quick settings show carrier usage, and local SQLite FTS5 distills AI memory.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-sky-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-400">OUTCOME</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Solar-aware desktop visuals, simpler carrier checks, and local searchable AI memory.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
               <a
                 href={`${SITE_CONFIG.githubUrl}/solarshift-live`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-sky-400 hover:underline"
+                class="min-w-0 break-words text-sky-400 hover:underline"
               >
                 solarshift-live &nearr;
               </a>
@@ -490,7 +546,7 @@ import { SITE_CONFIG } from "../config/site";
                 href={`${SITE_CONFIG.githubUrl}/zong-pill`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-emerald-400 hover:underline"
+                class="min-w-0 break-words text-emerald-400 hover:underline"
               >
                 zong-pill &nearr;
               </a>
@@ -498,54 +554,54 @@ import { SITE_CONFIG } from "../config/site";
                 href={`${SITE_CONFIG.githubUrl}/agy-sync-distill`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#9BA4B8] hover:text-[#ECF0F8]"
+                class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
               >
                 agy-sync-distill &nearr;
               </a>
             </div>
           </article>
 
-          <!-- Card 3: MT8163 Car Headunit Kernel & DSP (with crisp technical architecture visual) -->
-          <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-amber-400">ARM LINUX KERNEL · I2C HARDWARE DSP</span>
-                <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
+          <!-- Card 3: MT8163 Car Headunit Kernel & DSP -->
+          <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="min-w-0 space-y-2.5">
+              <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <span class="min-w-0 break-words font-mono text-xs text-amber-400">AUTOMOTIVE SYSTEMS · HARDWARE DSP</span>
+                <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
                   GPLv2 / GPLv3
                 </span>
               </div>
-              <h3 class="font-display text-xl font-bold text-[#ECF0F8]">
+              <h3 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
                 Car Headunit Kernel &amp; Clean-Gain DSP
               </h3>
-              <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                Custom ARM kernel module (<code class="font-mono text-xs text-amber-300">fix_bootmode.ko</code>) stopping ACC ignition bootloops, <code class="font-mono text-xs text-amber-300">cd3313_ctl</code> I2C hardware gain control cutting amp hiss, and a tailored <code class="font-mono text-xs text-amber-300">StradaOS</code> cockpit.
-              </p>
             </div>
 
-            <div class="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-[11px] sm:grid-cols-3">
-              <div class="rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
-                <div class="text-[10px] text-amber-400">KERNEL MODULE</div>
-                <div class="mt-1 font-bold text-[#ECF0F8]">fix_bootmode.ko</div>
-                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Clears stuck PMIC ACC flag</div>
+            <div class="mt-4 flex min-w-0 flex-col gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+              <div class="min-w-0 rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">PROBLEM</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  ACC ignition can trigger bootloops and amp hiss on aftermarket headunits.
+                </p>
               </div>
-              <div class="rounded-lg border border-sky-500/25 bg-[#10141E] p-2.5">
-                <div class="text-[10px] text-sky-400">I2C BUS 0x44</div>
-                <div class="mt-1 font-bold text-[#ECF0F8]">cd3313_ctl</div>
-                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">-18 dB clean preamp stage</div>
+              <div class="min-w-0 rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">ARCHITECTURE</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  A tailored ARM Linux layer clears stuck PMIC ACC state, applies -18 dB clean I2C preamp gain, and pairs a custom cockpit UI.
+                </p>
               </div>
-              <div class="rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
-                <div class="text-[10px] text-emerald-400">COCKPIT UI</div>
-                <div class="mt-1 font-bold text-[#ECF0F8]">StradaOS</div>
-                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">60fps GPS HUD &amp; unlocker</div>
+              <div class="min-w-0 rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">OUTCOME</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Reliable ACC wake cycles, reduced amp hiss, and 60fps GPS HUD &amp; unlocker.
+                </p>
               </div>
             </div>
 
-            <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
+            <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
               <a
                 href={`${SITE_CONFIG.githubUrl}/mt8163-headunit-toolkit`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-amber-400 hover:underline"
+                class="min-w-0 break-words text-amber-400 hover:underline"
               >
                 mt8163-headunit-toolkit &nearr;
               </a>
@@ -553,54 +609,54 @@ import { SITE_CONFIG } from "../config/site";
                 href={`${SITE_CONFIG.githubUrl}/StradaOS`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#9BA4B8] hover:text-[#ECF0F8]"
+                class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
               >
                 StradaOS fork &nearr;
               </a>
             </div>
           </article>
 
-          <!-- Card 4: Multi-Seat Linux Gaming & Voiceprint Gate (with crisp pipeline visual) -->
-          <article class="hairline-card flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs text-emerald-400">RUST LADSPA · C LD_PRELOAD · PIPEWIRE</span>
-                <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
+          <!-- Card 4: Multi-Seat Linux Gaming & Voiceprint Gate -->
+          <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="min-w-0 space-y-2.5">
+              <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <span class="min-w-0 break-words font-mono text-xs text-emerald-400">REMOTE STREAMING · REAL-TIME AUDIO · P2P</span>
+                <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
                   GPLv3
                 </span>
               </div>
-              <h3 class="font-display text-xl font-bold text-[#ECF0F8]">
+              <h3 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
                 Multi-Seat Linux Gaming &amp; Voiceprint Gate
               </h3>
-              <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                Dynamic AMD CCX/L3 cache pinning and udev device locks for tear-free 4K 144Hz Sunshine/Moonlight streaming, a real-time Rust LADSPA speaker gate for PipeWire, and an Android Wi-Fi P2P helper.
-              </p>
             </div>
 
-            <div class="mt-4 grid grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-[11px] sm:grid-cols-3">
-              <div class="rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
-                <div class="text-[10px] text-emerald-400">CCX + UDEV LOCK</div>
-                <div class="mt-1 font-bold text-[#ECF0F8]">libsunshine.so</div>
-                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Isolated 4K 144Hz seat</div>
+            <div class="mt-4 flex min-w-0 flex-col gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">PROBLEM</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Multi-seat Linux streaming needs isolated devices, real-time speaker gating, and tear-free high-resolution output.
+                </p>
               </div>
-              <div class="rounded-lg border border-sky-500/25 bg-[#10141E] p-2.5">
-                <div class="text-[10px] text-sky-400">PIPEWIRE DSP</div>
-                <div class="mt-1 font-bold text-[#ECF0F8]">libvp_gate.so</div>
-                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Real-time speaker gate</div>
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">ARCHITECTURE</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  AMD CCX/L3 cache pinning and udev locks serve Sunshine/Moonlight, PipeWire applies speaker gating, and Android Wi-Fi P2P helps local play.
+                </p>
               </div>
-              <div class="rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
-                <div class="text-[10px] text-amber-400">ANDROID P2P</div>
-                <div class="mt-1 font-bold text-[#ECF0F8]">tv-p2p-quiet</div>
-                <div class="mt-0.5 text-[10px] text-[#9BA4B8]">Zero-roam Wi-Fi guard</div>
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">OUTCOME</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Tear-free 4K 144 Hz streaming, real-time speaker gating, and zero-roam Wi-Fi P2P.
+                </p>
               </div>
             </div>
 
-            <div class="mt-4 flex flex-wrap gap-3 font-mono text-xs">
+            <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
               <a
                 href={`${SITE_CONFIG.githubUrl}/sunshine-multiseat-guard`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-emerald-400 hover:underline"
+                class="min-w-0 break-words text-emerald-400 hover:underline"
               >
                 sunshine-multiseat-guard &nearr;
               </a>
@@ -608,7 +664,7 @@ import { SITE_CONFIG } from "../config/site";
                 href={`${SITE_CONFIG.githubUrl}/voiceprint-gate`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-sky-400 hover:underline"
+                class="min-w-0 break-words text-sky-400 hover:underline"
               >
                 voiceprint-gate &nearr;
               </a>
@@ -616,7 +672,7 @@ import { SITE_CONFIG } from "../config/site";
                 href={`${SITE_CONFIG.githubUrl}/tv-p2p-quiet`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-[#9BA4B8] hover:text-[#ECF0F8]"
+                class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
               >
                 tv-p2p-quiet &nearr;
               </a>

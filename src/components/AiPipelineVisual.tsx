@@ -3,7 +3,7 @@ import { Bot, CheckCircle2, FileCode2, ServerCog, ShieldCheck } from "lucide-rea
 
 interface Stage {
   id: string;
-  step: string;
+  accentClass: string;
   title: string;
   metric: string;
   summary: string;
@@ -13,7 +13,7 @@ interface Stage {
 const STAGES: Stage[] = [
   {
     id: "specs",
-    step: "01",
+    accentClass: "bg-sky-400",
     title: "Engine & Product Specs",
     metric: "~9,000 ACs · 26 Backend FRs",
     summary:
@@ -22,7 +22,7 @@ const STAGES: Stage[] = [
   },
   {
     id: "agents",
-    step: "02",
+    accentClass: "bg-emerald-400",
     title: "16-Agent Delivery Org",
     metric: "~20% Overnight Unattended",
     summary:
@@ -31,7 +31,7 @@ const STAGES: Stage[] = [
   },
   {
     id: "mcp",
-    step: "03",
+    accentClass: "bg-amber-400",
     title: "Jira & Confluence MCP",
     metric: "14 Zero-Dep Tools",
     summary:
@@ -40,7 +40,7 @@ const STAGES: Stage[] = [
   },
   {
     id: "qa",
-    step: "04",
+    accentClass: "bg-emerald-400",
     title: "Headless UI Verification",
     metric: "170+ Live Scripts · -60% Defects",
     summary:
@@ -54,23 +54,23 @@ export const AiPipelineVisual: React.FC = () => {
   const active = STAGES.find((s) => s.id === selectedId) ?? STAGES[0];
 
   return (
-    <div className="hairline-card rounded-2xl p-5 sm:p-7">
+    <div className="hairline-card min-w-0 rounded-2xl p-5 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            AI-Augmented Engineering Loop
+            AI-ORCHESTRATED DELIVERY
           </span>
-          <h3 className="mt-1 font-display text-xl font-bold text-[#ECF0F8] sm:text-2xl">
-            From Engine Specs to Hard-Gated Releases
+          <h3 className="mt-1 min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8] sm:text-2xl">
+            The AI-Orchestrated Delivery Loop
           </h3>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-          <CheckCircle2 className="h-3.5 w-3.5" /> ~9,000 ACs · -60% Defects
+        <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">~9,000 ACs · -60% Defects</span>
         </span>
       </div>
 
       {/* Responsive 4-Node Flow Grid */}
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {STAGES.map((stage, idx) => {
           const isSelected = stage.id === selectedId;
           return (
@@ -78,25 +78,28 @@ export const AiPipelineVisual: React.FC = () => {
               key={stage.id}
               type="button"
               onClick={() => setSelectedId(stage.id)}
-              className={`group relative flex flex-col justify-between rounded-xl border p-4 text-left transition ${
+              className={`group relative flex min-w-0 flex-col justify-between rounded-xl border p-4 text-left transition ${
                 isSelected
                   ? "border-emerald-400/50 bg-[#141B29] shadow-[0_0_24px_rgba(16,185,129,0.10)]"
                   : "border-white/[0.08] bg-[#0B0E14] hover:border-white/20"
               }`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#10141E]">
+              <div className="flex min-w-0 items-center justify-between gap-2">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#10141E]">
                   {stage.icon}
                 </span>
-                <span className="font-mono text-xs text-[#647087]">
-                  {stage.step} {idx < STAGES.length - 1 ? "->" : "✓"}
+                <span className="inline-flex min-w-0 items-center gap-1.5" aria-hidden="true">
+                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${stage.accentClass}`} />
+                  <span className="font-mono text-xs text-[#647087]">
+                    {idx < STAGES.length - 1 ? "→" : "✓"}
+                  </span>
                 </span>
               </div>
-              <div className="mt-3">
-                <div className="font-display text-sm font-bold text-[#ECF0F8]">
+              <div className="mt-3 min-w-0">
+                <div className="min-w-0 break-words font-display text-sm font-bold text-[#ECF0F8]">
                   {stage.title}
                 </div>
-                <div className="mt-1 font-mono text-xs font-medium text-emerald-400 tabular-nums">
+                <div className="mt-1 min-w-0 break-words font-mono text-xs font-medium text-emerald-400 tabular-nums">
                   {stage.metric}
                 </div>
               </div>
@@ -106,12 +109,12 @@ export const AiPipelineVisual: React.FC = () => {
       </div>
 
       {/* Concise Stage Detail */}
-      <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
-        <div className="flex items-start gap-3">
+      <div className="mt-4 flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-3.5 sm:flex-row sm:items-center sm:px-5">
+        <div className="flex min-w-0 items-start gap-3">
           <div className="mt-0.5 shrink-0">{active.icon}</div>
-          <p className="text-sm leading-relaxed text-[#9BA4B8]">{active.summary}</p>
+          <p className="min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">{active.summary}</p>
         </div>
-        <div className="shrink-0 font-mono text-xs text-amber-400 tabular-nums">
+        <div className="min-w-0 break-words font-mono text-xs text-amber-400 tabular-nums">
           Algo · Order · Risk Engines
         </div>
       </div>
