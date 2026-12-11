@@ -39,6 +39,7 @@ export const LiveTradingDesk: React.FC = () => {
   const payoffMobileRef = useRef<HTMLIFrameElement | null>(null);
 
   const [hydrated, setHydrated] = useState(false);
+  const [mobileInteractive, setMobileInteractive] = useState(false);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
   );
@@ -117,7 +118,7 @@ export const LiveTradingDesk: React.FC = () => {
   const currentMobile = MOBILE_TABS.find((t) => t.id === mobileTab) ?? MOBILE_TABS[0];
 
   return (
-    <div ref={containerRef} className="flex flex-col gap-5">
+    <div ref={containerRef} className="flex min-w-0 flex-col gap-5">
       {/* Status & Full-Terminal Launch Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/25 bg-[#10141E] px-4 py-3 sm:px-5">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -148,6 +149,21 @@ export const LiveTradingDesk: React.FC = () => {
             Full Payoff Studio <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
+      </div>
+
+      {/* Compact 3-Step Spec-to-WASM Framing Strip */}
+      <div className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-[#10141E] px-4 py-3">
+        <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-emerald-300">
+          Domain &amp; Math Spec (Umer)
+        </span>
+        <span aria-hidden="true" className="hidden text-[#647087] sm:inline">→</span>
+        <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-sky-300">
+          AI-Orchestrated Rust/WASM Build
+        </span>
+        <span aria-hidden="true" className="hidden text-[#647087] sm:inline">→</span>
+        <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-amber-300">
+          Digit-for-Digit Parity Verified
+        </span>
       </div>
 
       {/* Desktop Dual-Pane Synced Lab (lg and up) */}
@@ -289,7 +305,7 @@ export const LiveTradingDesk: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => switchMobileTab(tab.id)}
-                className={`inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition ${
+                className={`inline-flex min-h-[40px] min-w-0 items-center justify-center rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition ${
                   active
                     ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
                     : "border border-white/[0.08] bg-[#10141E] text-[#9BA4B8]"
@@ -301,9 +317,46 @@ export const LiveTradingDesk: React.FC = () => {
           })}
         </div>
 
-        <div className="relative h-[490px] w-full bg-[#07090D] sm:h-[530px]">
+        {/* Non-overlapping mobile unlocked bar immediately above iframe */}
+        {mobileInteractive && (
+          <div className="lg:hidden flex min-w-0 items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0B0E14] px-3 py-2 mb-2">
+            <span className="min-w-0 font-mono text-[11px] font-medium text-emerald-300">
+              Live Desk Unlocked
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileInteractive(false)}
+              data-testid="lab-lock-btn"
+              className="inline-flex min-h-[34px] shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#10141E] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#ECF0F8] transition hover:border-amber-400/50 hover:text-amber-300"
+            >
+              Exit Interaction
+            </button>
+          </div>
+        )}
+
+        <div className="relative h-[490px] w-full min-w-0 bg-[#07090D] sm:h-[530px]">
+          {/* Mobile Tap-to-Interact Scroll-Guard (<1024px) */}
+          {!mobileInteractive && (
+            <div
+              className="lg:hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/55 backdrop-blur-[2px] p-4 text-center"
+              style={{ touchAction: "pan-y" }}
+            >
+              <button
+                type="button"
+                onClick={() => setMobileInteractive(true)}
+                data-testid="lab-unlock-btn"
+                className="min-h-[44px] rounded-xl bg-amber-500 px-5 py-2.5 font-mono text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+              >
+                Tap to Interact with Live Desk
+              </button>
+              <p className="mt-3 text-xs text-[#ECF0F8]">Scroll stays smooth until unlocked</p>
+            </div>
+          )}
+
           {hydrated && !isDesktop ? (
-            <>
+            <div
+              className={`absolute inset-0 ${mobileInteractive ? "" : "pointer-events-none lg:pointer-events-auto"}`}
+            >
               {mountedMobileApps.payoff && (
                 <iframe
                   ref={payoffMobileRef}
@@ -338,7 +391,7 @@ export const LiveTradingDesk: React.FC = () => {
                   loading="lazy"
                 />
               )}
-            </>
+            </div>
           ) : (
             <div className="flex h-full flex-col items-center justify-center p-5 text-center">
               <img

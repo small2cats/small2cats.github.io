@@ -3,7 +3,6 @@ import { Pause, Play } from "lucide-react";
 
 interface Chapter {
   id: string;
-  code: string;
   label: string;
   startSec: number;
   endSec: number;
@@ -14,16 +13,15 @@ interface Chapter {
 const CHAPTERS: Chapter[] = [
   {
     id: "depth",
-    code: "01",
     label: "Depth & Tick Flow",
     startSec: 0.2,
     endSec: 4.65,
-    summary: "Level 1/2 market depth, direct order tickets, tape, and quote velocity matrix under market-open bursts.",
-    metric: "2.4 ms avg · 5.0 ms p99 UI",
+    summary:
+      "Level 1/2 market depth, direct order tickets, tape, and quote velocity matrix under market-open bursts, rendered on GPU-accelerated SkiaSharp canvas at 2.4 ms avg / 5 ms p95 data-to-screen.",
+    metric: "2.4 ms avg · 5 ms p95 UI",
   },
   {
     id: "options",
-    code: "02",
     label: "Options & Spreads",
     startSec: 4.75,
     endSec: 9.45,
@@ -32,7 +30,6 @@ const CHAPTERS: Chapter[] = [
   },
   {
     id: "blotter",
-    code: "03",
     label: "Blotter, Exposure & T+1",
     startSec: 9.55,
     endSec: 14.0,
@@ -134,7 +131,6 @@ export const EmsShowcaseGallery: React.FC = () => {
                     : "border border-white/[0.08] bg-[#10141E] text-[#9BA4B8] hover:text-[#ECF0F8]"
                 }`}
               >
-                <span className="text-[11px] opacity-70">{ch.code}</span>
                 <span>{ch.label}</span>
               </button>
             );
@@ -167,6 +163,26 @@ export const EmsShowcaseGallery: React.FC = () => {
             onPlay={() => setVideoPlaying(true)}
             onPause={() => setVideoPlaying(false)}
           />
+          {/* Cover baked-in legacy caption in source media; replacement remains scoped to the media frame. */}
+          {activeChapterId === "depth" && (
+            <>
+              {/* Mobile: proportional opaque mask only; readable caption sits immediately beneath the frame. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[3.5%] left-[2.5%] z-10 h-[13%] w-[46%] rounded bg-[#05080F] md:hidden"
+              />
+
+              {/* Desktop: full two-line replacement badge (md and up). */}
+              <div className="pointer-events-none absolute bottom-[5%] left-[4%] z-10 hidden h-[14%] w-[48%] min-w-0 flex-col justify-center gap-0.5 rounded-lg border border-white/[0.08] bg-[#05080F] px-2.5 py-1.5 shadow-lg md:flex md:h-[14%]">
+                <span className="min-w-0 break-words font-mono text-[10px] font-medium leading-tight text-emerald-400 md:text-[11px]">
+                  2.4 ms avg · 5 ms p95 · UI Tick-to-Screen Pipeline
+                </span>
+                <span className="min-w-0 break-words font-mono text-[9px] leading-tight text-[#9BA4B8] md:text-[10px]">
+                  Zero dropped frames under market-open bursts across L1/L2 depth, tape &amp; velocity matrices
+                </span>
+              </div>
+            </>
+          )}
         </div>
         {/* Subtle live playback timeline */}
         <div className="h-1 w-full bg-white/[0.05]">

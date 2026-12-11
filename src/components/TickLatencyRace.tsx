@@ -1,269 +1,214 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Flame, Gauge, Pause, Play } from "lucide-react";
-import { useInView } from "./useInView";
+import React, { useState } from "react";
 
-interface Packet {
-  id: number;
-  x: number;
-  speed: number;
-  lane: "naive" | "opt";
-  stalled: boolean;
+type ComparisonView = "after" | "before";
+
+interface KpiFact {
+  label: string;
+  value: string;
 }
 
+interface FlowStage {
+  title: string;
+  body: string;
+}
+
+const AFTER_KPIS: KpiFact[] = [
+  { label: "Data-to-Screen Avg", value: "2.4 ms" },
+  { label: "95th Percentile (p95)", value: "5 ms" },
+  { label: "L2 Queue Backlog", value: "Zero" },
+  { label: "Rendering Pipeline", value: "Skia / SkiaSharp 2D GPU" },
+];
+
+const BEFORE_KPIS: KpiFact[] = [
+  {
+    label: "Tested UI Stacks",
+    value: "WPF DataGrid/ListView · DevExpress · ComponentOne · Avalonia · Telerik",
+  },
+  { label: "Failure Cadence", value: "Even at 250 ms L2 feed" },
+  { label: "Queue Behavior", value: "Unrecoverable Backlog" },
+  { label: "Blast Radius", value: "App-Wide UI Freeze" },
+];
+
+const AFTER_STAGES: FlowStage[] = [
+  {
+    title: "Direct 2D Canvas Pipeline",
+    body: "Bypassed retained-mode UI grid overhead with hardware-accelerated SkiaSharp canvas draws.",
+  },
+  {
+    title: "2.4 ms avg / 5 ms p95",
+    body: "Verified production data-to-screen rendering under live Level 2 market-data streams.",
+  },
+  {
+    title: "Zero Queue Backlog",
+    body: "Frame completion outpaces incoming tick cadence, keeping depth displays real-time with zero stale replay.",
+  },
+  {
+    title: "Responsive Multi-Window Desk",
+    body: "Click and order-entry latency stays immediate across the entire application under full live feeds.",
+  },
+];
+
+const BEFORE_STAGES: FlowStage[] = [
+  {
+    title: "CPU & GPU Saturation",
+    body: "Standard WPF controls and commercial desktop UI suites exhausted compute under live L2 depth updates.",
+  },
+  {
+    title: "250 ms Feed Backlog",
+    body: "Even at a 250 ms cadence, incoming L2 tick queues backed up faster than retained grids could redraw.",
+  },
+  {
+    title: "Stale Offline Replay",
+    body: "Queues backlogged so severely that grids kept replaying stale market data after disconnecting the internet.",
+  },
+  {
+    title: "Whole-App Degradation",
+    body: "A single open L2 market-depth window degraded click and order-entry responsiveness across the entire app.",
+  },
+];
+
 export const TickLatencyRace: React.FC = () => {
-  const [floodMode, setFloodMode] = useState<boolean>(true);
-  const [paused, setPaused] = useState<boolean>(false);
-  const [naiveMs, setNaiveMs] = useState<number>(43.8);
-  const [optAvgMs, setOptAvgMs] = useState<number>(2.4);
-  const [optP99Ms, setOptP99Ms] = useState<number>(4.9);
-  const [drops, setDrops] = useState<number>(19);
+  const [view, setView] = useState<ComparisonView>("after");
 
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(containerRef, { threshold: 0.05 });
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const stateRef = useRef<{
-    packets: Packet[];
-    nextId: number;
-    lastSpawn: number;
-  }>({
-    packets: [],
-    nextId: 1,
-    lastSpawn: 0,
-  });
+  const isAfter = view === "after";
+  const kpis = isAfter ? AFTER_KPIS : BEFORE_KPIS;
+  const stages = isAfter ? AFTER_STAGES : BEFORE_STAGES;
+  const panelId = isAfter ? "panel-after" : "panel-before";
+  const activeTabId = isAfter ? "tab-after" : "tab-before";
 
-  const active = !paused && inView;
+  const accentDot = isAfter ? "bg-emerald-400" : "bg-amber-400";
+  const accentBorder = isAfter ? "border-emerald-500/30" : "border-amber-500/25";
+  const accentBg = isAfter ? "bg-emerald-500/[0.05]" : "bg-amber-500/[0.04]";
+  const accentText = isAfter ? "text-emerald-300" : "text-amber-300";
+  const kpiValueText = isAfter ? "text-emerald-400" : "text-amber-300";
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      setPaused(true);
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      setView((current) => (current === "after" ? "before" : "after"));
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setView("after");
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setView("before");
     }
-  }, []);
-
-  // Update realistic telemetry readouts only while active & visible
-  useEffect(() => {
-    if (!active) return;
-    const timer = window.setInterval(() => {
-      if (floodMode) {
-        setNaiveMs(Number((41 + Math.random() * 14).toFixed(1)));
-        setOptAvgMs(Number((2.3 + Math.random() * 0.25).toFixed(1)));
-        setOptP99Ms(Number((4.7 + Math.random() * 0.45).toFixed(1)));
-        setDrops((d) => (d > 80 ? 24 : d + Math.floor(Math.random() * 3)));
-      } else {
-        setNaiveMs(Number((18 + Math.random() * 6).toFixed(1)));
-        setOptAvgMs(Number((1.8 + Math.random() * 0.2).toFixed(1)));
-        setOptP99Ms(Number((3.4 + Math.random() * 0.4).toFixed(1)));
-        setDrops(2);
-      }
-    }, 650);
-    return () => window.clearInterval(timer);
-  }, [floodMode, active]);
-
-  // Lightweight 60fps canvas animation showing queue pileup vs sub-3ms flow
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let rafId = 0;
-
-    const drawFrame = (ts: number) => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
-          canvas.width = Math.round(rect.width * dpr);
-          canvas.height = Math.round(rect.height * dpr);
-        }
-      }
-      const w = rect.width || 600;
-      const h = rect.height || 170;
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, w, h);
-
-      const naiveY = Math.round(h * 0.30);
-      const optY = Math.round(h * 0.74);
-
-      // Spawn packets
-      const spawnInterval = floodMode ? 95 : 260;
-      if (active && ts - stateRef.current.lastSpawn > spawnInterval) {
-        stateRef.current.lastSpawn = ts;
-        stateRef.current.packets.push({
-          id: stateRef.current.nextId++,
-          x: 16,
-          speed: floodMode ? 1.55 : 2.2,
-          lane: "naive",
-          stalled: floodMode && Math.random() < 0.72,
-        });
-        stateRef.current.packets.push({
-          id: stateRef.current.nextId++,
-          x: 16,
-          speed: 6.4,
-          lane: "opt",
-          stalled: false,
-        });
-      }
-
-      // Track tracks
-      const drawTrack = (y: number, gateX: number, labelColor: string, trackTint: string) => {
-        ctx.strokeStyle = trackTint;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(18, y);
-        ctx.lineTo(w - 22, y);
-        ctx.stroke();
-
-        // Pipeline nodes: Socket -> Dispatcher -> Screen
-        const nodes = [18, gateX, w - 24];
-        nodes.forEach((nx, i) => {
-          ctx.fillStyle = i === 1 ? labelColor : "#1E293B";
-          ctx.strokeStyle = labelColor;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.arc(nx, y, i === 1 ? 6 : 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        });
-      };
-
-      const gateX = Math.round(w * 0.56);
-      drawTrack(naiveY, gateX, "#F59E0B", "rgba(245, 158, 11, 0.2)");
-      drawTrack(optY, gateX, "#10B981", "rgba(16, 185, 129, 0.25)");
-
-      // Labels inside canvas top-left of each lane
-      ctx.font = "600 11px 'JetBrains Mono', monospace";
-      ctx.fillStyle = "#9BA4B8";
-      ctx.fillText("WIRE", 10, 16);
-      ctx.fillText("UI PIPELINE", gateX - 36, 16);
-      ctx.fillText("SCREEN", w - 58, 16);
-
-      // Update & draw packets
-      const nextPackets: Packet[] = [];
-      for (const p of stateRef.current.packets) {
-        if (active) {
-          if (p.lane === "naive" && p.stalled && p.x > gateX - 42 && p.x < gateX - 6) {
-            p.x += p.speed * 0.22; // UI thread dispatch bottleneck
-          } else {
-            p.x += p.speed;
-          }
-        }
-        if (p.x <= w - 20) {
-          nextPackets.push(p);
-          const y = p.lane === "naive" ? naiveY : optY;
-          const isStalling = p.lane === "naive" && p.x > gateX - 48 && p.x < gateX + 4;
-          ctx.fillStyle =
-            p.lane === "opt"
-              ? "#10B981"
-              : isStalling
-                ? "#EF4444"
-                : "#F59E0B";
-          ctx.beginPath();
-          ctx.roundRect(p.x - 6, y - 5, 12, 10, 3);
-          ctx.fill();
-        }
-      }
-      stateRef.current.packets = nextPackets.slice(-90);
-      ctx.restore();
-
-      if (active) {
-        rafId = window.requestAnimationFrame(drawFrame);
-      }
-    };
-
-    drawFrame(performance.now());
-    return () => window.cancelAnimationFrame(rafId);
-  }, [floodMode, active]);
+  };
 
   return (
-    <div ref={containerRef} className="hairline-card rounded-2xl p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-        <div>
-          <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            Production Telemetry Model (Simulated)
+    <div className="hairline-card min-w-0 rounded-2xl p-4 sm:p-6">
+      {/* Compact Leadership Context Line */}
+      <div className="min-w-0 space-y-2 border-b border-white/[0.08] pb-4">
+        <span className="block font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          ARCHITECTURE DECISION · PRODUCTION TELEMETRY
+        </span>
+        <p className="max-w-3xl text-sm leading-relaxed text-[#9BA4B8]">
+          Diagnosed L2 market-data UI freezes across standard WPF and commercial desktop grids, researched
+          hardware-accelerated 2D rendering, and built the technical case aligning engineering to adopt Skia /
+          SkiaSharp.
+        </p>
+      </div>
+
+      {/* Accessible 2-State Segmented Toggle */}
+      <div
+        role="tablist"
+        aria-label="Before vs. After Architecture Comparison"
+        className="mt-4 flex min-w-0 flex-wrap items-center gap-2 rounded-xl border border-white/[0.08] bg-[#090B10] p-1.5"
+      >
+        <button
+          type="button"
+          role="tab"
+          id="tab-after"
+          aria-selected={isAfter}
+          aria-controls="panel-after"
+          onClick={() => setView("after")}
+          onKeyDown={handleTabKeyDown}
+          className={`inline-flex min-h-[44px] w-full min-w-0 flex-wrap items-center justify-center gap-2 rounded-lg px-3 py-2 font-mono text-xs font-semibold transition sm:w-auto sm:flex-1 ${
+            isAfter
+              ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
+              : "text-[#9BA4B8] hover:text-[#ECF0F8]"
+          }`}
+        >
+          <span className="min-w-0 break-words">After · SkiaSharp GPU Canvas</span>
+          <span
+            className={`inline-flex shrink-0 flex-wrap items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+              isAfter
+                ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-300"
+                : "border-white/[0.08] bg-[#10141E] text-[#9BA4B8]"
+            }`}
+          >
+            2.4 ms avg · 5 ms p95
           </span>
-          <h3 className="mt-1 font-display text-lg font-bold text-[#ECF0F8]">
-            Feel the Difference Between 44 ms and 2.4 ms
-          </h3>
-        </div>
+        </button>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setFloodMode(false)}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition ${
-              !floodMode
-                ? "bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/50"
-                : "border border-white/[0.08] bg-[#090B10] text-[#9BA4B8] hover:text-[#ECF0F8]"
+        <button
+          type="button"
+          role="tab"
+          id="tab-before"
+          aria-selected={!isAfter}
+          aria-controls="panel-before"
+          onClick={() => setView("before")}
+          onKeyDown={handleTabKeyDown}
+          className={`inline-flex min-h-[44px] w-full min-w-0 flex-wrap items-center justify-center gap-2 rounded-lg px-3 py-2 font-mono text-xs font-semibold transition sm:w-auto sm:flex-1 ${
+            !isAfter
+              ? "bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/50"
+              : "text-[#9BA4B8] hover:text-[#ECF0F8]"
+          }`}
+        >
+          <span className="min-w-0 break-words">Before · WPF &amp; Commercial UI Grids</span>
+          <span
+            className={`inline-flex shrink-0 flex-wrap items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+              !isAfter
+                ? "border-amber-400/40 bg-amber-500/10 text-amber-300"
+                : "border-white/[0.08] bg-[#10141E] text-[#9BA4B8]"
             }`}
           >
-            <Gauge className="h-3.5 w-3.5" /> Normal Flow
-          </button>
-          <button
-            type="button"
-            onClick={() => setFloodMode(true)}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition ${
-              floodMode
-                ? "bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/50"
-                : "border border-white/[0.08] bg-[#090B10] text-[#9BA4B8] hover:text-[#ECF0F8]"
-            }`}
-          >
-            <Flame className="h-3.5 w-3.5" /> Market-Open Flood
-          </button>
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? "Resume simulation" : "Pause simulation"}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/[0.08] bg-[#090B10] px-3 py-1.5 font-mono text-xs text-[#9BA4B8] transition hover:text-[#ECF0F8]"
-          >
-            {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            {paused ? "Run" : "Pause"}
-          </button>
-        </div>
+            Queue Backlog &amp; App Freeze
+          </span>
+        </button>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-amber-500/20 bg-[#090B10]/90 px-4 py-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-medium text-amber-300">
-              Native UI-Thread Dispatch (Before)
-            </span>
-            <span className="font-mono text-xs text-rose-400 tabular-nums">
-              {drops} queued stalls
-            </span>
-          </div>
-          <div className="mt-1 font-mono text-2xl font-bold text-amber-400 tabular-nums">
-            ~{naiveMs.toFixed(1)} ms{" "}
-            <span className="text-xs font-normal text-[#9BA4B8]">tick-to-paint</span>
-          </div>
+      {/* Deterministic State Panel */}
+      <div
+        role="tabpanel"
+        id={panelId}
+        aria-labelledby={activeTabId}
+        className="mt-4 min-w-0"
+      >
+        {/* Header KPI Strip */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {kpis.map((kpi) => (
+            <div
+              key={kpi.label}
+              className={`min-w-0 rounded-xl border border-white/[0.08] bg-[#090B10] px-4 py-3`}
+            >
+              <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#647087]">
+                {kpi.label}
+              </div>
+              <div className={`mt-1.5 break-words font-mono text-sm font-bold tabular-nums ${kpiValueText}`}>
+                {kpi.value}
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="rounded-xl border border-emerald-500/30 bg-[#090B10]/90 px-4 py-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-medium text-emerald-400">
-              Optimized Render Pipeline (After)
-            </span>
-            <span className="font-mono text-xs text-emerald-300 tabular-nums">
-              0 dropped frames
-            </span>
-          </div>
-          <div className="mt-1 font-mono text-2xl font-bold text-emerald-400 tabular-nums">
-            {optAvgMs.toFixed(1)} ms{" "}
-            <span className="text-xs font-normal text-[#9BA4B8]">
-              avg · {optP99Ms.toFixed(1)} ms p99
-            </span>
-          </div>
+        {/* 4-Stage Deterministic Flow */}
+        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-4">
+          {stages.map((stage) => (
+            <div
+              key={stage.title}
+              className={`min-w-0 rounded-xl border ${accentBorder} ${accentBg} p-4`}
+            >
+              <div className="flex min-w-0 items-center gap-2">
+                <span className={`h-2 w-2 shrink-0 rounded-full ${accentDot}`} aria-hidden="true" />
+                <span className={`min-w-0 break-words font-display text-sm font-bold ${accentText}`}>
+                  {stage.title}
+                </span>
+              </div>
+              <p className="mt-2 break-words text-sm leading-relaxed text-[#9BA4B8]">{stage.body}</p>
+            </div>
+          ))}
         </div>
-      </div>
-
-      <div className="mt-4 overflow-hidden rounded-xl border border-white/[0.06] bg-[#07090D] p-2">
-        <canvas
-          ref={canvasRef}
-          className="block h-[150px] w-full sm:h-[170px]"
-          aria-label="Live tick-to-screen latency comparison pipeline animation"
-        />
       </div>
     </div>
   );
