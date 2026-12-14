@@ -6,7 +6,7 @@ import { TickLatencyRace } from "../components/TickLatencyRace";
 import { EmsShowcaseGallery } from "../components/EmsShowcaseGallery";
 import { LiveTradingDesk } from "../components/LiveTradingDesk";
 import { AiPipelineVisual } from "../components/AiPipelineVisual";
-import { OffTheClockShowcase } from "../components/OffTheClockShowcase";
+import { HumanSection } from "../components/HumanSection";
 import { ContactSection } from "../components/ContactSection";
 import { SITE_CONFIG } from "../config/site";
 ---
@@ -682,22 +682,22 @@ import { SITE_CONFIG } from "../config/site";
       </div>
     </section>
 
-    <!-- ACT VI: OFF THE CLOCK -->
+    <!-- ACT VI: BEYOND THE SCREEN -->
     <section id="human" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
       <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
         <div class="max-w-3xl space-y-3">
           <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-            05 · Off the Clock
+            05 · Beyond the Screen
           </span>
           <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            Same Curiosity After Terminals Close
+            The Human Behind @small2cats
           </h2>
           <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Barbell physics in the home rack, a 2005 hatchback kept alive for 16 years with custom kernel patches, live GPU shaders, and multi-seat Linux gaming.
+            Rescued cats, a private GPU link built for a childhood friend, a 2005 hatchback kept running for 16 years, and quiet barbell sessions at home&mdash;the same loyalty and curiosity away from the desk.
           </p>
         </div>
 
-        <OffTheClockShowcase client:visible />
+        <HumanSection />
       </div>
     </section>
 
@@ -724,7 +724,7 @@ import { SITE_CONFIG } from "../config/site";
   <footer class="border-t border-white/[0.08] bg-[#090B10] py-8">
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#647087] sm:flex-row sm:items-center sm:px-6">
       <div class="font-mono">
-        &copy; 2026 {SITE_CONFIG.name} &middot; Karachi, PK (UTC+5 &middot; Global Remote) &middot; GPLv3 &middot; Astro, Rust/WASM, WebGL &amp; Remotion
+        Architected by {SITE_CONFIG.name} &middot; Karachi, PK (UTC+5 &middot; Global Remote)
       </div>
       <div class="flex flex-wrap items-center gap-4 font-mono">
         <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#ECF0F8]">

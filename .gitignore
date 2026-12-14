@@ -5,3 +5,8 @@ dist/
 *.tsbuildinfo
 .DS_Store
 How to run.txt
+.local-media-src/
+.media-qa/
+.venv-media/
+qa-screenshots/
+Pic n vids/
