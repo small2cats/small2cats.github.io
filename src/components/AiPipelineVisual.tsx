@@ -26,7 +26,7 @@ const STAGES: Stage[] = [
     title: "16-Agent Delivery Org",
     metric: "~20% Overnight Unattended",
     summary:
-      "Specialized agents for story drafting, adversarial edge-case audits, code review, and cost-tiered model routing.",
+      "Specialized agents governed by 16 mechanical control-plane hooks, external context-pressure supervision, adversarial audits, and cost-tiered model routing.",
     icon: <Bot className="h-4 w-4 text-emerald-400" />,
   },
   {
@@ -35,7 +35,7 @@ const STAGES: Stage[] = [
     title: "Jira & Confluence MCP",
     metric: "14 Zero-Dep Tools",
     summary:
-      "Custom MCP server linking engine specs, tickets, and code-level tracing with zero manual copy-paste drift.",
+      "Custom STDIO Jira & Confluence MCP bridge (13 tools + attachment CLI) with ADF-to-Markdown sync, truncation guards, and post-write read-back verification.",
     icon: <ServerCog className="h-4 w-4 text-amber-400" />,
   },
   {
@@ -44,7 +44,7 @@ const STAGES: Stage[] = [
     title: "Headless UI Verification",
     metric: "170+ Live Scripts · -60% Defects",
     summary:
-      "Off-screen live UI harness holding every release to hard pass/fail evidence—cutting feature defect rate by 60%.",
+      "Off-screen live UI harness and 45+ documented agent failure-mode invariants holding every release to hard pass/fail evidence—cutting feature defect rate by 60%.",
     icon: <ShieldCheck className="h-4 w-4 text-emerald-400" />,
   },
 ];
@@ -116,6 +116,37 @@ export const AiPipelineVisual: React.FC = () => {
         </div>
         <div className="min-w-0 break-words font-mono text-xs text-amber-400 tabular-nums">
           Algo · Order · Risk Engines
+        </div>
+      </div>
+
+      {/* Always-Rendered Clean-Room Open-Source Links */}
+      <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0B0E14] px-4 py-3 font-mono text-xs">
+        <span className="min-w-0 break-words text-[#647087]">Clean-Room Open Source (GPLv3):</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1.5">
+          <a
+            href="https://github.com/small2cats/claude-harness-os"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap text-emerald-400 hover:underline"
+          >
+            claude-harness-os ↗
+          </a>
+          <a
+            href="https://github.com/small2cats/claude-harness-os/blob/main/docs/FAILURE-MODES.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-w-0 break-words text-sky-400 hover:underline"
+          >
+            45+ Failure-Mode Field <span className="whitespace-nowrap">Guide ↗</span>
+          </a>
+          <a
+            href="https://github.com/small2cats/atlassian-mcp-bridge"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap text-amber-400 hover:underline"
+          >
+            atlassian-mcp-bridge ↗
+          </a>
         </div>
       </div>
     </div>

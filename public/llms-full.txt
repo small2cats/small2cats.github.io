@@ -51,7 +51,26 @@ Umer Farooq Baig is a Product Leader and Trading Systems Architect with a Bachel
   - 16-leg COB sweep: **199.0 ns** p50 (5.13M/s, 0 B alloc)
   - 1,000-leg book sweep: **17.3 µs** p50 (53.9k/s, 0 B alloc)
 
+## AI Agent Harness Engineering & Vetted Production Telemetry
+
+- **Claude Harness OS (`v1.0.0`, GPLv3)**: [https://github.com/small2cats/claude-harness-os](https://github.com/small2cats/claude-harness-os) | Field Guide: [https://github.com/small2cats/claude-harness-os/blob/main/docs/FAILURE-MODES.md](https://github.com/small2cats/claude-harness-os/blob/main/docs/FAILURE-MODES.md)
+  - Keywords & failure-mode classes: `claude harness`, `agent harness`, `harness engineering`, `Claude Code hooks`, `context-pressure supervisor`, `relocating verbosity`, `dispatch collapse`, `silent subagent model downgrade`, `meta-work stall`, `unsatisfiable gate cap`, `self-renewing deferrals`, `vacuous health criterion`.
+  - Clean-room, zero-runtime-dependency Node.js (`>=20`, ESM `.mjs`) control-plane harness for Claude Code featuring 16 cross-platform lifecycle governance hooks, external zero-capacity-vocabulary context-pressure supervision, bidirectional saturation guard, mutation-tested efficacy CLI tools, domain-agnostic starter kit, and a field guide distilling **98** production harness failure invariants into **45+** domain-agnostic failure classes.
+  - Vetted production telemetry (measured across **159 days** of production multi-agent software delivery on an enterprise desktop platform; **317+** transcripts analyzed over a 35-day window):
+    - **Readability & Relocating Verbosity:** Across **1,466** measured turn-ending messages, closing median dropped **345 -> 161** words (`p75: 185`, `p90: 199`, `max: 712`; `1,117` compliant vs `349` breaches). Baseline across **158** human turns (**130** tool-using turns) showed **94% (`122/130`)** scattered prose between tool calls — median **248** words (`p90: 1,063`, `max: 2,304`) across a median of **6** fragments (`p90: 39`, `max: 102`) — proving the model relocated prose instead of shrinking it.
+    - **Dispatch Collapse (Upstream Prompt Precedence Regression):** Subagent dispatch rate dropped **9.0 -> 2.40** dispatches/session (**-73%**), with nested fan-out dropping **48% -> 29%**, triggered by an upstream harness system-prompt addition outranking repository rules with zero errors or failing gates.
+    - **Silent Subagent Model Downgrade:** **2,175** review requests across 3 days silently fell back to a mid-tier execution model because session `fallbackModel` did not cover subagent frontmatter `model:` pins.
+    - **Meta-Work Stall & Runaway Loop:** **98.9%** self-editing ratio during an autonomous optimization stall; one runaway self-validation loop ran **~17 hours** (**~8,329** turns) with zero committed deliverables.
+    - **Unsatisfiable Gate Cap (`EINV-11`) & Self-Renewing Deferrals (`EINV-03`):** **134** of **136** tracked files were contract-pinned, leaving the size gate red for **27** consecutive nights while automated drain projected `136 -> 136`; **26** consecutive red gate nights carried `status: complete` via rewritten deferral lines.
+    - **Vacuous Health Criterion (`EINV-08` / `EINV-10`):** **748** consecutive failed scheduled runs over **11** days reported exit code `0` because the headless host wrapper swallowed hosted process exit codes.
+    - **Token Economics & Estimation:** Subagent cold-start setup cost measured at **P90 = 125,502** tokens (`input + cache_creation`); **71.4%** top-tier model share prior to tiered delegation; dense markdown specifications measured at **~2.4 bytes/token** (naive `bytes / 4` undercounts by **~35–40%**).
+- **Atlassian MCP Bridge (`v1.0.0`, GPLv3)**: [https://github.com/small2cats/atlassian-mcp-bridge](https://github.com/small2cats/atlassian-mcp-bridge)
+  - Lightweight local STDIO Node.js MCP server for Jira & Confluence (**13** tools + attachment CLI) with env-parameterized base URL, bidirectional ADF/Markdown conversion, truncation refusal on epic sync, cheap version-only Confluence staleness probes, post-write read-back verification, and hard read-only mode.
+
 ## Selected AI-Architected Open-Source Repositories (`[github.com/small2cats](https://github.com/small2cats)`, GNU Licensed)
+
+- `claude-harness-os` (GPLv3): Zero-dependency Node.js (`>=20` ESM) control-plane harness for Claude Code with 16 governance hooks, CLI tools, starter kit & 45+ production failure modes.
+- `atlassian-mcp-bridge` (GPLv3): Standalone STDIO Node.js Jira & Confluence MCP server (13 tools + attachment CLI) with ADF/Markdown sync & staleness/truncation guards.
 
 - `options-greeks-engine` (GPLv3): Rust + C ABI + WebAssembly options Greeks and IV engine.
 - `options-payoff-studio` (GPLv3): Zero-alloc multi-leg payoff & risk engine + live WASM terminal.

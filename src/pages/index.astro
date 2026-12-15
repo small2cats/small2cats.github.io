@@ -391,7 +391,7 @@ import { SITE_CONFIG } from "../config/site";
               Solving Real-World Friction With AI
             </h2>
             <p class="min-w-0 break-words text-base leading-relaxed text-[#9BA4B8]">
-              Fifteen GNU-licensed tools designed from product specs and shipped through AI orchestration whenever off-the-shelf software fell short.
+              Seventeen GNU-licensed repositories and tools designed from product specs and shipped through AI orchestration whenever off-the-shelf software fell short.
             </p>
           </div>
           <a
@@ -400,18 +400,166 @@ import { SITE_CONFIG } from "../config/site";
             rel="noopener noreferrer"
             class="inline-flex min-h-[44px] min-w-0 max-w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#10141E] px-4 py-2.5 font-mono text-xs font-semibold text-[#ECF0F8] transition hover:border-emerald-400/50 hover:text-emerald-300"
           >
-            Explore All 15 Repos &nearr;
+            Explore All 17 Repos &nearr;
           </a>
         </div>
 
         <div class="grid gap-5 md:grid-cols-2">
-          <!-- Card 1: Watch Companion & Watchface Toolkit -->
+          <!-- Card 1: Claude Harness OS -->
+          <article class="hairline-card flex min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="min-w-0 space-y-2.5">
+              <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <span class="min-w-0 break-words font-mono text-xs text-emerald-400">NODE.JS &gt;=20 &middot; ZERO-DEP ESM &middot; GPLv3</span>
+                <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
+                  v1.0.0
+                </span>
+              </div>
+              <h3 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
+                Claude Harness OS &mdash; Agent Control Plane
+              </h3>
+            </div>
+
+            <div class="mt-4 grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-xs sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+              <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
+                <div class="font-bold text-emerald-400 tabular-nums">16 Hooks</div>
+                <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Cross-platform .mjs</div>
+              </div>
+              <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
+                <div class="font-bold text-sky-400 tabular-nums">1,466 Turns</div>
+                <div class="mt-0.5 text-[11px] text-[#9BA4B8]">345 &rarr; 161 median words</div>
+              </div>
+              <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
+                <div class="font-bold text-amber-400 tabular-nums">45+ Modes</div>
+                <div class="mt-0.5 text-[11px] text-[#9BA4B8]">159-day field guide</div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex min-w-0 flex-col gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">PROBLEM</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  AI coding agents routinely bypass passive markdown rules&mdash;relocating prose across 94% of tool turns (248 median words), silently downgrading subagent models, or stalling in 98.9% self-edit loops.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">ARCHITECTURE</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Zero-dependency Node.js control plane with 16 lifecycle governance hooks, external zero-capacity-vocabulary context supervisor, bidirectional saturation guard, and mutation-tested efficacy CLI.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-emerald-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">OUTCOME</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Turn-ending median verbosity cut 345 &rarr; 161 words across 1,466 measured turns, with 98 production invariants distilled into 45+ domain-agnostic failure classes.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-auto flex min-w-0 flex-wrap gap-3 pt-4 font-mono text-xs">
+              <a
+                href={`${SITE_CONFIG.githubUrl}/claude-harness-os`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-w-0 break-words text-emerald-400 hover:underline"
+              >
+                claude-harness-os &nearr;
+              </a>
+              <a
+                href={`${SITE_CONFIG.githubUrl}/claude-harness-os/blob/main/docs/FAILURE-MODES.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-w-0 break-words text-sky-400 hover:underline"
+              >
+                FAILURE-MODES.md &nearr;
+              </a>
+              <a
+                href={`${SITE_CONFIG.githubUrl}/claude-harness-os/releases/latest`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
+              >
+                v1.0.0 release &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2: Atlassian MCP Bridge -->
+          <article class="hairline-card flex min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div class="min-w-0 space-y-2.5">
+              <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <span class="min-w-0 break-words font-mono text-xs text-amber-400">MCP STDIO &middot; JIRA &amp; CONFLUENCE &middot; GPLv3</span>
+                <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
+                  v1.0.0
+                </span>
+              </div>
+              <h3 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
+                Atlassian MCP Bridge &mdash; Jira &amp; Confluence
+              </h3>
+            </div>
+
+            <div class="mt-4 grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-xs sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+              <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
+                <div class="font-bold text-amber-400 tabular-nums">13 Tools</div>
+                <div class="mt-0.5 text-[11px] text-[#9BA4B8]">+ attachment CLI</div>
+              </div>
+              <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
+                <div class="font-bold text-emerald-400 tabular-nums">ADF &harr; MD</div>
+                <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Bidirectional sync</div>
+              </div>
+              <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
+                <div class="font-bold text-sky-400 tabular-nums">Read-Back</div>
+                <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Truncation &amp; stale guard</div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex min-w-0 flex-col gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3">
+              <div class="min-w-0 rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">PROBLEM</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Manual copy-paste between Confluence specs, Jira epics, and multi-agent coding sessions introduces silent ticket drift, truncated epic bodies, and stale overwrites.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">ARCHITECTURE</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Lightweight local STDIO Node.js MCP server with env-parameterized base URL, bidirectional ADF/Markdown conversion, cheap version-only Confluence staleness probes, and hard read-only mode.
+                </p>
+              </div>
+              <div class="min-w-0 rounded-lg border border-amber-500/25 bg-[#10141E] p-2.5">
+                <span class="inline-flex w-fit min-w-0 max-w-full rounded-md border border-amber-500/25 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-400">OUTCOME</span>
+                <p class="mt-1.5 min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
+                  Truncation-safe epic synchronization, deterministic post-write read-back verification, and zero-drift spec-to-ticket traceability.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-auto flex min-w-0 flex-wrap gap-3 pt-4 font-mono text-xs">
+              <a
+                href={`${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-w-0 break-words text-amber-400 hover:underline"
+              >
+                atlassian-mcp-bridge &nearr;
+              </a>
+              <a
+                href={`${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge/releases/latest`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
+              >
+                v1.0.0 release &nearr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Watch Companion & Watchface Toolkit -->
           <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
             <div class="min-w-0 space-y-2.5">
               <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
                 <span class="min-w-0 break-words font-mono text-xs text-emerald-400">KOTLIN · REVERSE ENG · AGPL/GPLv3</span>
                 <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                  v0.3.2
+                  v0.3.4
                 </span>
               </div>
               <h3 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">

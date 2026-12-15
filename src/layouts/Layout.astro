@@ -24,7 +24,7 @@ const structuredData = {
       url: SITE_CONFIG.siteUrl,
       name: title,
       description,
-      dateModified: "2026-12-14T00:00:00+05:00",
+      dateModified: "2026-12-15T08:00:00+05:00",
       mainEntity: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
     },
     {
@@ -82,6 +82,32 @@ const structuredData = {
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
         "Spec-driven, AI-orchestrated zero-allocation Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and margin calculator.",
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Claude Harness OS",
+      version: "1.0.0",
+      programmingLanguage: "JavaScript (Node.js ESM)",
+      runtimePlatform: "Node.js >= 20",
+      license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      url: `${SITE_CONFIG.githubUrl}/claude-harness-os`,
+      codeRepository: `${SITE_CONFIG.githubUrl}/claude-harness-os`,
+      author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+      description:
+        "Zero-dependency cross-platform control-plane harness for Claude Code featuring 16 mechanically enforced governance hooks, an external zero-capacity-vocabulary context supervisor, bidirectional saturation guards, mutation-tested efficacy CLI tools, and a 45+ production agent failure-mode field guide.",
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "Atlassian MCP Bridge",
+      version: "1.0.0",
+      programmingLanguage: "JavaScript (Node.js)",
+      runtimePlatform: "Node.js >= 20, Model Context Protocol (STDIO)",
+      license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      url: `${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge`,
+      codeRepository: `${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge`,
+      author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+      description:
+        "Lightweight local STDIO Node.js MCP server for Jira and Confluence with 13 tools, attachment CLI, bidirectional ADF/Markdown conversion, truncation-safe epic sync, version-only staleness probes, read-back verification, and hard read-only mode.",
     },
   ],
 };
