@@ -14,37 +14,37 @@ const STAGES: Stage[] = [
   {
     id: "specs",
     accentClass: "bg-sky-400",
-    title: "Engine & Product Specs",
-    metric: "~9,000 ACs · 26 Backend FRs",
+    title: "Frontend & Backend Specs",
+    metric: "~9,000 UI ACs · 26 Backend Specs",
     summary:
-      "Authored ~9,000 acceptance criteria plus full Algo Engine, Order Engine, and Risk Engine specs across 26 backend feature requests in ~2 months.",
+      "Authored ~9,000 granular acceptance criteria across frontend user stories, plus 26 separate backend feature specs for Risk Engine, Admin, Market Data, Order Engine, and synthetic-order algos.",
     icon: <FileCode2 className="h-4 w-4 text-sky-400" />,
   },
   {
-    id: "agents",
+    id: "hooks",
     accentClass: "bg-emerald-400",
-    title: "16-Agent Delivery Org",
-    metric: "~20% Overnight Unattended",
+    title: "Governance Hooks & Loop",
+    metric: "16 Hooks · ~20% Overnight",
     summary:
-      "Specialized agents governed by 16 mechanical control-plane hooks, external context-pressure supervision, adversarial audits, and cost-tiered model routing.",
+      "Sixteen cross-platform Claude Code governance hooks enforce context budgets, evidence gates, and safe handoffs across iterative cycles, with ~20% running unattended overnight alongside direct product/bugfix PRs.",
     icon: <Bot className="h-4 w-4 text-emerald-400" />,
   },
   {
     id: "mcp",
     accentClass: "bg-amber-400",
     title: "Jira & Confluence MCP",
-    metric: "14 Zero-Dep Tools",
+    metric: "13 Tools + Attachment CLI",
     summary:
-      "Custom STDIO Jira & Confluence MCP bridge (13 tools + attachment CLI) with ADF-to-Markdown sync, truncation guards, and post-write read-back verification.",
+      "Custom local STDIO Jira and Confluence MCP bridge converting ADF/Markdown, blocking truncated epic writes, checking Confluence page versions, and verifying every update on read-back.",
     icon: <ServerCog className="h-4 w-4 text-amber-400" />,
   },
   {
     id: "qa",
     accentClass: "bg-emerald-400",
-    title: "Headless UI Verification",
-    metric: "170+ Live Scripts · -60% Defects",
+    title: "Headless UI Certification",
+    metric: "170+ Scripts · -60% Defects",
     summary:
-      "Off-screen live UI harness and 45+ documented agent failure-mode invariants holding every release to hard pass/fail evidence—cutting feature defect rate by 60%.",
+      "Built 170+ live headless UI certification scripts and 45+ documented failure-mode safeguards over ~1 month to catch regressions before release, cutting feature defects by 60%.",
     icon: <ShieldCheck className="h-4 w-4 text-emerald-400" />,
   },
 ];
@@ -58,14 +58,15 @@ export const AiPipelineVisual: React.FC = () => {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            AI-ORCHESTRATED DELIVERY
+            DELIVERY &amp; QA CERTIFICATION LOOP
           </span>
-          <h3 className="mt-1 min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8] sm:text-2xl">
-            The AI-Orchestrated Delivery Loop
-          </h3>
+          <h4 className="mt-1 min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8] sm:text-2xl">
+            From Zero Dedicated QA to Automated Certification
+          </h4>
         </div>
         <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> <span className="min-w-0 break-words">~9,000 ACs · -60% Defects</span>
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+          <span className="min-w-0 break-words">~1 Month · -60% Defects</span>
         </span>
       </div>
 
@@ -77,6 +78,7 @@ export const AiPipelineVisual: React.FC = () => {
             <button
               key={stage.id}
               type="button"
+              aria-pressed={isSelected}
               onClick={() => setSelectedId(stage.id)}
               className={`group relative flex min-w-0 flex-col justify-between rounded-xl border p-4 text-left transition ${
                 isSelected
@@ -90,7 +92,7 @@ export const AiPipelineVisual: React.FC = () => {
                 </span>
                 <span className="inline-flex min-w-0 items-center gap-1.5" aria-hidden="true">
                   <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${stage.accentClass}`} />
-                  <span className="font-mono text-xs text-[#647087]">
+                  <span className="font-mono text-xs text-[#8290A6]">
                     {idx < STAGES.length - 1 ? "→" : "✓"}
                   </span>
                 </span>
@@ -114,14 +116,20 @@ export const AiPipelineVisual: React.FC = () => {
           <div className="mt-0.5 shrink-0">{active.icon}</div>
           <p className="min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">{active.summary}</p>
         </div>
-        <div className="min-w-0 break-words font-mono text-xs text-amber-400 tabular-nums">
-          Algo · Order · Risk Engines
+        <div className="shrink-0 font-mono text-xs text-amber-400 tabular-nums">
+          6-Dev Squad · 170+ Checks
         </div>
+      </div>
+
+      {/* How Measured Footnote */}
+      <div className="mt-3 rounded-xl border border-white/[0.06] bg-[#090B10]/80 px-4 py-3 text-xs leading-relaxed text-[#9BA4B8]">
+        <strong className="font-mono uppercase tracking-wider text-[#ECF0F8]">How this was measured:</strong>{" "}
+        Compared QA-caught defects per delivered feature before vs. after launching the automated certification loop across ~1 month on a 6-developer squad (~20% of cycles unattended overnight). Frontend scope (~9,000 story ACs) and backend scope (26 FR specs covering Risk, Admin, Market Data, Order Engine, and synthetic-order algos) are tracked separately.
       </div>
 
       {/* Always-Rendered Clean-Room Open-Source Links */}
       <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#0B0E14] px-4 py-3 font-mono text-xs">
-        <span className="min-w-0 break-words text-[#647087]">Clean-Room Open Source (GPLv3):</span>
+        <span className="min-w-0 break-words text-[#8290A6]">Open-Source Tooling (GPLv3):</span>
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1.5">
           <a
             href="https://github.com/small2cats/claude-harness-os"

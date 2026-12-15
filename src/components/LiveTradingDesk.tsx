@@ -16,7 +16,7 @@ const PAYOFF_WIDGETS: { id: PayoffWidget; label: string; tip: string }[] = [
   { id: "payoff-chart", label: "Payoff Curve", tip: "Zero-alloc exact kink sweep-line & pre-expiry T+0 curve" },
   { id: "blotter", label: "Strategy Builder", tip: "25 presets, multi-leg blotter, fees & two-way Greeks sync" },
   { id: "matrix", label: "Risk Matrix", tip: "2D Spot x Time/IV P&L and Return-on-Margin table" },
-  { id: "margin", label: "Margin", tip: "CBOE Rule 10.3 Reg-T vs TIMS Portfolio Margin shock bars" },
+  { id: "margin", label: "Margin", tip: "Reg T (Cboe Rule 10.3) vs OCC TIMS Portfolio Margin shock bars" },
 ];
 
 const MOBILE_TABS: {
@@ -151,19 +151,24 @@ export const LiveTradingDesk: React.FC = () => {
         </div>
       </div>
 
-      {/* Compact 3-Step Spec-to-WASM Framing Strip */}
-      <div className="flex min-w-0 flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-[#10141E] px-4 py-3">
-        <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-emerald-300">
-          Domain &amp; Math Spec (Umer)
-        </span>
-        <span aria-hidden="true" className="hidden text-[#647087] sm:inline">→</span>
-        <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-sky-300">
-          AI-Orchestrated Rust/WASM Build
-        </span>
-        <span aria-hidden="true" className="hidden text-[#647087] sm:inline">→</span>
-        <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-amber-300">
-          Digit-for-Digit Parity Verified
-        </span>
+      {/* Compact Spec-to-WASM Framing & Interactive Try-It Hint */}
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#10141E] px-4 py-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-emerald-300">
+            Domain &amp; Math Spec (Umer)
+          </span>
+          <span aria-hidden="true" className="hidden text-[#8290A6] sm:inline">→</span>
+          <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-sky-300">
+            Rust / WASM Build
+          </span>
+          <span aria-hidden="true" className="hidden text-[#8290A6] sm:inline">→</span>
+          <span className="inline-flex min-w-0 max-w-full flex-wrap items-center rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 font-mono text-[11px] font-medium text-amber-300">
+            Digit-for-Digit Parity Verified
+          </span>
+        </div>
+        <p className="text-xs text-[#9BA4B8]">
+          <strong className="font-mono text-emerald-300">Try it:</strong> Edit legs in <span className="text-[#ECF0F8]">Strategy Builder</span> or click <span className="text-[#ECF0F8]">Convergence &rarr; Run Live</span> inside the terminals.
+        </p>
       </div>
 
       {/* Desktop Dual-Pane Synced Lab (lg and up) */}
@@ -319,7 +324,7 @@ export const LiveTradingDesk: React.FC = () => {
 
         {/* Non-overlapping mobile unlocked bar immediately above iframe */}
         {mobileInteractive && (
-          <div className="lg:hidden flex min-w-0 items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0B0E14] px-3 py-2 mb-2">
+          <div className="mb-2 flex min-w-0 items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#0B0E14] px-3 py-2 lg:hidden">
             <span className="min-w-0 font-mono text-[11px] font-medium text-emerald-300">
               Live Desk Unlocked
             </span>
@@ -335,10 +340,9 @@ export const LiveTradingDesk: React.FC = () => {
         )}
 
         <div className="relative h-[490px] w-full min-w-0 bg-[#07090D] sm:h-[530px]">
-          {/* Mobile Tap-to-Interact Scroll-Guard (<1024px) */}
           {!mobileInteractive && (
             <div
-              className="lg:hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/55 backdrop-blur-[2px] p-4 text-center"
+              className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/55 p-4 text-center backdrop-blur-[2px] lg:hidden"
               style={{ touchAction: "pan-y" }}
             >
               <button
@@ -411,38 +415,127 @@ export const LiveTradingDesk: React.FC = () => {
         </div>
       </div>
 
-      {/* Verified Zero-Alloc Rust/WASM Benchmarks Strip */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-white/[0.08] bg-[#10141E] px-4 py-3">
-          <div className="font-mono text-lg font-bold text-emerald-400 tabular-nums sm:text-xl">
-            833 ns
+      {/* Explicit Two-Tier Verified Benchmark Readout */}
+      <div className="hairline-card flex min-w-0 flex-col gap-4 rounded-2xl p-4 sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+          <div>
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+              TWO-TIER VERIFIED BENCHMARKS
+            </span>
+            <p className="mt-0.5 text-xs text-[#9BA4B8]">
+              Native Rust kernel (<span className="font-mono text-[#ECF0F8]">p50</span>, zero-alloc in-process) vs. measured Chrome 159 Browser WASM (single-thread, incl. JS&harr;WASM JSON boundary).
+            </p>
           </div>
-          <div className="mt-0.5 text-xs text-[#9BA4B8]">
-            BSM IV + 11 Greeks · 0 B alloc
+          <span className="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1 font-mono text-[11px] text-[#9BA4B8]">
+            x86_64 Linux &middot; i7-1165G7
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#090B10] p-3.5">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9BA4B8]">
+              Single BSM IV + 11 Greeks
+            </div>
+            <div className="mt-2 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Native p50</span>
+              <span className="text-base font-bold text-emerald-400">833 ns</span>
+            </div>
+            <div className="mt-1 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Browser WASM</span>
+              <span className="text-sm font-bold text-[#ECF0F8]">3.18 µs (314k/s)</span>
+            </div>
+            <div className="mt-2 border-t border-white/[0.06] pt-2 text-[11px] text-[#9BA4B8]">
+              0 B native alloc; warm option tick: 692 ns native / 2.11 µs browser.
+            </div>
+          </div>
+
+          <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#090B10] p-3.5">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9BA4B8]">
+              500-Contract BSM Chain
+            </div>
+            <div className="mt-2 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Native (8T / 1T)</span>
+              <span className="text-base font-bold text-sky-400">137 µs / 521 µs</span>
+            </div>
+            <div className="mt-1 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Browser 1T WASM</span>
+              <span className="text-sm font-bold text-[#ECF0F8]">929 µs (&lt; 1 ms)</span>
+            </div>
+            <div className="mt-2 border-t border-white/[0.06] pt-2 text-[11px] text-[#9BA4B8]">
+              1,000-contract sticky spot tick: 185.4 µs native / 1.34 ms browser.
+            </div>
+          </div>
+
+          <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#090B10] p-3.5">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9BA4B8]">
+              4-Leg Iron Condor Sweep
+            </div>
+            <div className="mt-2 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Native p50</span>
+              <span className="text-base font-bold text-amber-400">68 ns (14.4M/s)</span>
+            </div>
+            <div className="mt-1 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Browser WASM</span>
+              <span className="text-sm font-bold text-[#ECF0F8]">9.89 µs (101k/s)</span>
+            </div>
+            <div className="mt-2 border-t border-white/[0.06] pt-2 text-[11px] text-[#9BA4B8]">
+              Expiration sweep step only (2-leg straddle: 47 ns native / 6.72 µs browser).
+            </div>
+          </div>
+
+          <div className="min-w-0 rounded-xl border border-white/[0.08] bg-[#090B10] p-3.5">
+            <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9BA4B8]">
+              Full 4-Leg IC Analysis Report
+            </div>
+            <div className="mt-2 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Native p50</span>
+              <span className="text-base font-bold text-emerald-300">2.32 ms (430/s)</span>
+            </div>
+            <div className="mt-1 flex items-baseline justify-between gap-2 font-mono tabular-nums">
+              <span className="text-xs text-[#8290A6]">Browser WASM</span>
+              <span className="text-sm font-bold text-[#ECF0F8]">3.87 ms (259/s)</span>
+            </div>
+            <div className="mt-2 border-t border-white/[0.06] pt-2 text-[11px] text-[#9BA4B8]">
+              End-to-end Greeks, Reg T/TIMS margin, venue routing, T+0 &amp; geometry.
+            </div>
           </div>
         </div>
-        <div className="rounded-xl border border-white/[0.08] bg-[#10141E] px-4 py-3">
-          <div className="font-mono text-lg font-bold text-sky-400 tabular-nums sm:text-xl">
-            47 ns
-          </div>
-          <div className="mt-0.5 text-xs text-[#9BA4B8]">
-            2-Leg Straddle Sweep · 0 B alloc
-          </div>
-        </div>
-        <div className="rounded-xl border border-white/[0.08] bg-[#10141E] px-4 py-3">
-          <div className="font-mono text-lg font-bold text-amber-400 tabular-nums sm:text-xl">
-            68 ns
-          </div>
-          <div className="mt-0.5 text-xs text-[#9BA4B8]">
-            4-Leg Iron Condor · 14.37M/s
-          </div>
-        </div>
-        <div className="rounded-xl border border-white/[0.08] bg-[#10141E] px-4 py-3">
-          <div className="font-mono text-lg font-bold text-[#ECF0F8] tabular-nums sm:text-xl">
-            137 µs
-          </div>
-          <div className="mt-0.5 text-xs text-[#9BA4B8]">
-            500-Contract Chain · 3.48M/s
+
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3 font-mono text-[11px]">
+          <span className="text-[#8290A6]">Reproducible benchmark suites &amp; raw JSON:</span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <a
+              href="https://github.com/small2cats/options-greeks-engine/blob/main/docs/PERFORMANCE_BENCHMARKS.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:underline"
+            >
+              greeks PERFORMANCE_BENCHMARKS.md ↗
+            </a>
+            <a
+              href="https://github.com/small2cats/options-greeks-engine/blob/main/BENCHMARK_RESULTS.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#9BA4B8] hover:text-[#ECF0F8] hover:underline"
+            >
+              greeks BENCHMARK_RESULTS.json ↗
+            </a>
+            <a
+              href="https://github.com/small2cats/options-payoff-studio/blob/main/docs/PERFORMANCE_BENCHMARKS.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              payoff PERFORMANCE_BENCHMARKS.md ↗
+            </a>
+            <a
+              href="https://github.com/small2cats/options-payoff-studio/blob/main/BENCHMARK_RESULTS.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#9BA4B8] hover:text-[#ECF0F8] hover:underline"
+            >
+              payoff BENCHMARK_RESULTS.json ↗
+            </a>
           </div>
         </div>
       </div>

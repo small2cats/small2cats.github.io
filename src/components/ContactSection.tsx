@@ -15,16 +15,27 @@ const LinkedInIcon: React.FC<{ className?: string }> = ({ className = "h-4 w-4" 
 );
 
 const TOPICS = [
-  "Product / Platform Leadership",
-  "Trading & Treasury Consulting",
-  "AI-First Delivery & Architecture",
+  "Full-Time Product Leadership",
+  "Trading & Treasury Advisory",
+  "Specs, Prototypes & QA Tooling",
   "Just Saying Hi",
 ] as const;
 
 const LANES = [
-  { label: "Product & Platform Leadership", dot: "bg-emerald-400" },
-  { label: "Trading & Treasury Consulting", dot: "bg-sky-400" },
-  { label: "AI-First Delivery & Architecture", dot: "bg-amber-400" },
+  {
+    tag: "PRIMARY",
+    label: "Full-Time Product & Platform Leadership",
+    detail: "Equities/Options OMS/EMS & Treasury · Remote (UTC+5 · EU & US-East overlap)",
+    dot: "bg-emerald-400",
+    badgeClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+  },
+  {
+    tag: "SECONDARY",
+    label: "Advisory & Prototyping",
+    detail: "OMS/EMS product specs, quantitative tooling & automated QA certification loops",
+    dot: "bg-sky-400",
+    badgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-300",
+  },
 ] as const;
 
 export const ContactSection: React.FC = () => {
@@ -78,14 +89,24 @@ export const ContactSection: React.FC = () => {
               </h3>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {LANES.map((lane) => (
                 <div
                   key={lane.label}
-                  className="flex items-center gap-2.5 rounded-xl border border-white/[0.06] bg-[#090B10] px-3.5 py-2.5 text-xs"
+                  className="rounded-xl border border-white/[0.06] bg-[#090B10] px-3.5 py-3 text-xs"
                 >
-                  <span className={`h-2 w-2 shrink-0 rounded-full ${lane.dot}`} aria-hidden="true" />
-                  <span className="font-medium text-[#ECF0F8]">{lane.label}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className={`h-2 w-2 shrink-0 rounded-full ${lane.dot}`} aria-hidden="true" />
+                      <span className="font-semibold text-[#ECF0F8]">{lane.label}</span>
+                    </div>
+                    <span className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${lane.badgeClass}`}>
+                      {lane.tag}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 pl-4 text-xs leading-relaxed text-[#9BA4B8]">
+                    {lane.detail}
+                  </p>
                 </div>
               ))}
             </div>
@@ -173,8 +194,8 @@ export const ContactSection: React.FC = () => {
               rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="What you're building, a role, or a quick hello..."
-              className="w-full rounded-xl border border-white/[0.08] bg-[#10141E] px-3.5 py-2.5 text-sm text-[#ECF0F8] placeholder-[#647087] focus:border-amber-400/60 focus:outline-none"
+              placeholder="A leadership role, advisory problem, or a quick hello..."
+              className="w-full rounded-xl border border-white/[0.08] bg-[#10141E] px-3.5 py-2.5 text-sm text-[#ECF0F8] placeholder-[#8290A6] focus:border-amber-400/60"
             />
           </div>
 

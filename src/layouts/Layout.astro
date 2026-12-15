@@ -1,4 +1,7 @@
 ---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
 import { SITE_CONFIG } from "../config/site";
 import "../styles/global.css";
 
@@ -24,7 +27,7 @@ const structuredData = {
       url: SITE_CONFIG.siteUrl,
       name: title,
       description,
-      dateModified: "2026-12-15T08:00:00+05:00",
+      dateModified: "2026-12-15T19:30:00+05:00",
       mainEntity: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
     },
     {
@@ -32,7 +35,7 @@ const structuredData = {
       "@id": `${SITE_CONFIG.siteUrl}/#person`,
       name: SITE_CONFIG.name,
       alternateName: SITE_CONFIG.handle,
-      jobTitle: "Product Leader & Trading Systems Architect",
+      jobTitle: "Product Lead — Institutional Trading & Treasury Platforms",
       url: SITE_CONFIG.siteUrl,
       email: `mailto:${SITE_CONFIG.email}`,
       image: ogImageUrl,
@@ -48,16 +51,16 @@ const structuredData = {
       knowsAbout: [
         "Accounting and Finance",
         "Institutional Trading Platforms",
-        "Equities and Derivatives OMS/EMS",
+        "Equities and Options OMS/EMS",
+        "Order Lifecycle, Algo Behavior, and Risk Checks",
         "FIX Protocol",
-        "High-Frequency Trading UI Performance (SkiaSharp)",
-        "Options Pricing and Greeks Engine Specifications",
-        "Bank Treasury FX and Fixed Income Systems",
-        "Multi-Agent AI Product Delivery and QA",
-        "AI-Orchestrated Software Architecture",
+        "SkiaSharp L2 Market-Data Rendering",
+        "Options Pricing and Greeks Specifications",
+        "Bank Treasury FX and Fixed Income Platforms",
+        "Automated AI Product Delivery and QA Certification",
       ],
       description:
-        "Product Leader trained in Accounting & Finance (IBA Karachi) with 7+ years architecting institutional equities/options OMS/EMS platforms, bank treasury portals (HBL Infinity, HBL Symphony), multi-agent AI delivery workflows, and spec-driven Rust/WebAssembly trading prototypes.",
+        "Product Lead trained in Accounting & Finance (IBA Karachi) with ~5 years delivering bank treasury portals (HBL Infinity, HBL Symphony, UBL) and 2+ years owning equities/options OMS/EMS specs, prototyping in code, and building automated QA certification loops.",
     },
     {
       "@type": "SoftwareApplication",
@@ -69,7 +72,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/options-greeks-engine`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Spec-driven, AI-orchestrated client-side Rust and WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek analytics terminal.",
+        "Spec-driven client-side Rust and WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek analytics terminal.",
     },
     {
       "@type": "SoftwareApplication",
@@ -81,7 +84,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/options-payoff-studio`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Spec-driven, AI-orchestrated zero-allocation Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and margin calculator.",
+        "Spec-driven Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and Reg T (Cboe Rule 10.3) and OCC TIMS margin calculator.",
     },
     {
       "@type": "SoftwareSourceCode",
@@ -94,7 +97,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/claude-harness-os`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Zero-dependency cross-platform control-plane harness for Claude Code featuring 16 mechanically enforced governance hooks, an external zero-capacity-vocabulary context supervisor, bidirectional saturation guards, mutation-tested efficacy CLI tools, and a 45+ production agent failure-mode field guide.",
+        "Zero-dependency cross-platform control plane for Claude Code featuring 16 lifecycle governance hooks, context-budget monitoring, and a 45+ production agent failure-mode field guide.",
     },
     {
       "@type": "SoftwareSourceCode",
@@ -107,7 +110,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Lightweight local STDIO Node.js MCP server for Jira and Confluence with 13 tools, attachment CLI, bidirectional ADF/Markdown conversion, truncation-safe epic sync, version-only staleness probes, read-back verification, and hard read-only mode.",
+        "Lightweight local STDIO Node.js MCP server for Jira and Confluence with 13 tools, attachment CLI, bidirectional ADF/Markdown conversion, truncation protection, staleness checks, and read-back verification.",
     },
   ],
 };
@@ -131,6 +134,10 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Umer Farooq Baig — Product Lead for Institutional Trading & Treasury Systems, showing HBL Infinity and Symphony, -60% feature defects, 2.4 ms SkiaSharp L2 rendering, and live Rust/WASM tools"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -143,16 +150,15 @@ const structuredData = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="bg-[#090B10] text-[#ECF0F8] antialiased selection:bg-amber-500/30 selection:text-amber-100">
+  <body id="top" class="bg-[#090B10] text-[#ECF0F8] antialiased selection:bg-amber-500/30 selection:text-amber-100">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-slate-950 focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
     <slot />
   </body>
 </html>

@@ -1,9 +1,9 @@
-# Umer Farooq Baig — Full Profile, Verified Metrics & AI-Architected Software Catalog
+# Umer Farooq Baig — Full Profile, Verified Metrics & GNU Open-Source Catalog
 
 - Name: Umer Farooq Baig
 - Handle: small2cats
 - Education: Bachelor's in Accounting & Finance, Institute of Business Administration (IBA), Karachi
-- Location: Karachi, Pakistan (Available globally / remote)
+- Location: Karachi, Pakistan (Remote, UTC+5 with EU & US-East overlap)
 - Email: umer.f@outlook.com
 - LinkedIn: [https://www.linkedin.com/in/ufb](https://www.linkedin.com/in/ufb)
 - GitHub: [https://github.com/small2cats](https://github.com/small2cats)
@@ -11,81 +11,83 @@
 
 ## Who Umer Is & What He Works On
 
-Umer Farooq Baig is a Product Leader and Trading Systems Architect with a Bachelor's degree in Accounting & Finance from IBA Karachi and 7+ years shipping institutional equities/options OMS/EMS and bank treasury platforms (HBL Infinity, HBL Symphony). Rather than working as a traditional hand-coder, he combines financial/microstructure rigor with high-leverage AI orchestration—defining engine specifications, risk math, and verification harnesses, then directing AI agents to build and ship verified software, prototypes, and GNU-licensed open-source tools.
+Umer Farooq Baig is a Product Lead trained in Accounting & Finance (IBA Karachi) with ~5 years delivering bank treasury portals (HBL Infinity, HBL Symphony, UBL) and 2+ years leading institutional equities and options OMS/EMS products. He owns product specifications for order lifecycle, algo behavior, risk checks, margin rules, and market-data flows, directly authors production features and bugfixes alongside engineering, prototypes in code, and builds automated QA certification tooling.
 
 ### Core Strengths & Domain Expertise
-- Institutional Equities & Options Platforms (OMS/EMS, Algo Engine, Order Engine, Risk Engine, FIX Protocol, Level 1/2 Market Depth, Time & Sales, Multi-Expiry Options Chains, Spread Builders, Exposure & Settlement Ledgers)
-- High-Frequency UI Performance Architecture (diagnosed WPF/commercial UI grid CPU/GPU exhaustion and L2 market-data queue backlogs; researched Skia and championed SkiaSharp adoption to achieve 2.4 ms avg / 5 ms p95 live data-to-screen rendering)
-- AI-Orchestrated Software Delivery & Verification (authored ~9,000 acceptance criteria + full Algo/Order/Risk engine specifications across 26 backend feature requests in ~2 months; architected a 16-agent delivery & QA organization, a 14-tool custom Jira/Confluence MCP server, and 170+ headless live-UI verification scripts cutting feature defects by 60%)
+- Institutional Equities & Options Platforms (OMS/EMS, Order Engine, Risk Engine, Algo Engine, Market Data, server-side synthetic-order algos, FIX Protocol, Level 1/2 Market Depth, Multi-Expiry Options Chains, Exposure & Settlement Ledgers)
+- L2 Market-Data Rendering Performance (diagnosed UI-thread and GPU saturation across retained-mode desktop UI grids where 250 ms L2 bursts queued backlogs and replayed stale ticks after disconnect; championed direct immediate-mode Skia / SkiaSharp 2D GPU canvas rendering to reach 2.4 ms avg / 5 ms p95 tick arrival to canvas draw completion, excluding 60 Hz 16.7 ms monitor scan-out)
+- Automated Delivery & QA Certification (authored ~9,000 granular frontend user-story acceptance criteria plus 26 separate backend feature specs across Risk, Admin, Market Data, Order Engine, and synthetic-order algos; built a Claude-driven certification loop with 16 governance hooks, a 13-tool Jira/Confluence MCP bridge, and 170+ headless UI scripts over ~1 month alongside direct bugfix/feature PRs, cutting feature defect rate by 60%)
 - Treasury & Capital Markets Digitization (FX trading portals, government securities fixed-income platforms, ALM regulatory blotters, SmartStream Corona reconciliation, Finastra/Bloomberg/Refinitiv integrations)
-- Spec-Driven Quantitative Options Prototypes (Rust, C ABI FFI, and WebAssembly built via AI orchestration from first-principles financial math and parity specs)
+- Quantitative Options Prototypes (Rust, C ABI FFI, and WebAssembly built from first-principles financial math, Reg T Cboe Rule 10.3 & OCC TIMS margin rules, and parity specs)
 
 ## Verified Highlights & Career Track Record
 
 1. **Product Owner — Institutional Equities & Options Execution Platform (2024–Present)**
-   - Authored full backend specifications for an **Algo Engine, Order Engine, and Risk Engine** across **26 backend feature requests** (~9,000 acceptance criteria) in ~2 months.
-   - Diagnosed severe CPU/GPU exhaustion and L2 market-data queue backlogs across standard WPF and commercial desktop UI grids (DevExpress, ComponentOne, Avalonia, Telerik); researched **Skia** and convinced engineering to adopt **SkiaSharp**, achieving **2.4 ms average** and **5 ms p95** live data-to-screen latency with zero backlog.
-   - Architected a **16-agent AI delivery and verification workflow** paired with a custom 14-tool Jira/Confluence MCP server and 170+ automated headless UI scripts, cutting feature defect ratio by **60%** (~20% overnight unattended).
-   - Delivered an options Greeks engine specification & reference POC pricing **500-leg chains in 0.5s** with digit-for-digit model parity.
+   - Authored **~9,000 granular acceptance criteria** across frontend user stories, plus **26 separate backend feature specs** covering Risk Engine, Admin, Market Data, Order Engine, and server-side synthetic-order algorithms.
+   - Solved severe L2 rendering lag on retained desktop UI grids by moving depth, tape, and quote matrices onto an immediate-mode **Skia / SkiaSharp 2D GPU canvas**, achieving **2.4 ms avg / 5 ms p95** tick arrival to GPU canvas draw completion (excluding 60 Hz `16.7 ms` monitor scan-out) vs. the `250 ms` queue-backlog baseline.
+   - On a 6-developer squad with no dedicated QA team, built an automated QA certification loop (**170+ live headless UI scripts**, **13-tool** Jira/Confluence MCP bridge + attachment CLI, **16** lifecycle governance hooks) across ~1 month (~20% unattended overnight) while contributing production code fixes and features—cutting QA-caught feature defect rate by **60%**.
+   - Defined options Greeks engine parity specs and safeguards (see `options-greeks-engine` §5.4: `Precise` continuous default, `LegacyGridDisplayOnly` isolated display parity where continuous IV still drives risk/Greeks, and `LegacyGridStrict` gated strictly offline).
 
 2. **Project Manager — United Bank Limited (UBL) — Treasury Technology (2024)**
    - Stabilized **SmartStream Corona** institutional reconciliation operations within **1 month** of taking ownership while driving fixed-income and IPS account digitization workflows.
 
 3. **Project Manager & Product Manager — Habib Bank Limited (HBL) — Treasury & Global Markets (2019–2024)**
    - Led delivery across **30+ treasury initiatives** spanning FX, Fixed Income, Equities, Derivatives, Sales, and ALM across Pakistan and the UAE.
-   - **HBL Infinity®**: Pakistan's first digital corporate/institutional FX trading portal (PK & UAE, Refinitiv ETS, billions in annual FX volume across spot, forwards, and swaps).
-   - **HBL Symphony®**: Pakistan's first online government securities platform (click-and-trade T-Bills/PIBs/Floaters, direct SBP auction bidding).
+   - **HBL Infinity®**: Pakistan's first—and still the only—digital corporate/institutional FX trading portal (PK & UAE, Refinitiv ETS), handling large-scale corporate and institutional FX volume across live two-way spot, forwards, and swaps.
+   - **HBL Symphony®**: Pakistan's first—and still the only—online government securities platform enabling click-and-trade T-Bills/PIBs/Floaters and direct SBP central-bank auction bidding.
    - Delivered a web-based ALM blotter reducing regulatory breach risk to zero and Refinitiv DataScope automation saving 35% manual reporting hours.
    - Cut HBL Islamic digital car-finance approval turnaround by **99%** (weeks to same-day); recognized with a Spot Award.
 
-## Live Interactive Software & Verified Benchmarks (Spec-Driven & AI-Orchestrated)
+## Live Interactive Software & Two-Tier Verified Benchmarks
 
-- **Options Greeks Engine (`v1.0.3`, GPLv3)**: [https://small2cats.github.io/apps/greeks/](https://small2cats.github.io/apps/greeks/) | Repo: [https://github.com/small2cats/options-greeks-engine](https://github.com/small2cats/options-greeks-engine)
-  - Single BSM IV + 11 Greeks: **833.0 ns** p50 (1.12M/s, 0 B alloc)
-  - 500-contract parallel chain: **136.93 µs** p50 (3.48M/s)
-  - Warm option tick stream: **692.0 ns** p50 (1.34M ticks/s, 0 B alloc)
-  - 1,000-contract underlying sticky reprice: **185.40 µs** p50 (5.05M/s, 0 B alloc)
-- **Options Payoff Studio (`v1.1.1`, GPLv3)**: [https://small2cats.github.io/apps/payoff/](https://small2cats.github.io/apps/payoff/) | Repo: [https://github.com/small2cats/options-payoff-studio](https://github.com/small2cats/options-payoff-studio)
-  - Zero-alloc 2-leg straddle sweep: **47.0 ns** p50 (20.79M/s, 0 B alloc)
-  - 4-leg Iron Condor sweep: **68.0 ns** p50 (14.37M/s, 0 B alloc)
-  - 16-leg COB sweep: **199.0 ns** p50 (5.13M/s, 0 B alloc)
-  - 1,000-leg book sweep: **17.3 µs** p50 (53.9k/s, 0 B alloc)
+Note: Native Rust `p50` figures come from Criterion / CountingAllocator (`x86_64` Linux, 8 threads, `--release` `opt-level=3`, `lto="thin"`, `codegen-units=1`). Browser WASM figures are measured in Google Chrome `159.0.8154.58` (`11th Gen Intel Core i7-1165G7 @ 2.80GHz`) using high-iteration `performance.now()` batches including JS↔WASM JSON marshaling overhead.
 
-## AI Agent Harness Engineering & Vetted Production Telemetry
+- **Options Greeks Engine (`v1.0.3`, GPLv3)**: [https://small2cats.github.io/apps/greeks/](https://small2cats.github.io/apps/greeks/) | Repo: [https://github.com/small2cats/options-greeks-engine](https://github.com/small2cats/options-greeks-engine) | [PERFORMANCE_BENCHMARKS.md](https://github.com/small2cats/options-greeks-engine/blob/main/docs/PERFORMANCE_BENCHMARKS.md) | [BENCHMARK_RESULTS.json](https://github.com/small2cats/options-greeks-engine/blob/main/BENCHMARK_RESULTS.json)
+  - Single BSM IV + 11 Greeks: **833 ns** native `p50` (`0 B` alloc) | **3.18 µs** Chrome WASM avg (`314k/s`)
+  - Warm option tick (`ChainBook`): **692 ns** native `p50` (`0 B` alloc; `1.34M ticks/s`) | **2.11 µs** Chrome WASM avg (`473k ticks/s`)
+  - 500-contract BSM chain: **137 µs** 8-thread native / **521 µs** seq (`0 B` seq) | **929 µs** (`< 1 ms`) single-thread Chrome WASM
+  - 1,000-contract sticky spot tick (`ChainBook`): **185.4 µs** native `p50` (`0 B` alloc) | **1.34 ms** Chrome WASM avg (`744/s`)
+- **Options Payoff Studio (`v1.1.1`, GPLv3)**: [https://small2cats.github.io/apps/payoff/](https://small2cats.github.io/apps/payoff/) | Repo: [https://github.com/small2cats/options-payoff-studio](https://github.com/small2cats/options-payoff-studio) | [PERFORMANCE_BENCHMARKS.md](https://github.com/small2cats/options-payoff-studio/blob/main/docs/PERFORMANCE_BENCHMARKS.md) | [BENCHMARK_RESULTS.json](https://github.com/small2cats/options-payoff-studio/blob/main/BENCHMARK_RESULTS.json)
+  - 2-leg straddle expiration sweep: **47 ns** native `p50` (`0 B` alloc; `20.8M/s`) | **6.72 µs** Chrome WASM avg (`148.7k/s`)
+  - 4-leg Iron Condor expiration sweep only: **68 ns** native `p50` (`0 B` alloc; `14.4M/s`) | **9.89 µs** Chrome WASM avg (`101.1k/s`)
+  - Full 4-leg Iron Condor analysis report (Greeks + Reg T Cboe Rule 10.3 / OCC TIMS margin + venue routing + T+0 + geometry): **2.32 ms** native (`430.5 reports/s`) | **3.87 ms** Chrome WASM avg (`258.6 reports/s`)
+
+## Agent Harness Engineering & Vetted Production Telemetry
 
 - **Claude Harness OS (`v1.0.0`, GPLv3)**: [https://github.com/small2cats/claude-harness-os](https://github.com/small2cats/claude-harness-os) | Field Guide: [https://github.com/small2cats/claude-harness-os/blob/main/docs/FAILURE-MODES.md](https://github.com/small2cats/claude-harness-os/blob/main/docs/FAILURE-MODES.md)
-  - Keywords & failure-mode classes: `claude harness`, `agent harness`, `harness engineering`, `Claude Code hooks`, `context-pressure supervisor`, `relocating verbosity`, `dispatch collapse`, `silent subagent model downgrade`, `meta-work stall`, `unsatisfiable gate cap`, `self-renewing deferrals`, `vacuous health criterion`.
-  - Clean-room, zero-runtime-dependency Node.js (`>=20`, ESM `.mjs`) control-plane harness for Claude Code featuring 16 cross-platform lifecycle governance hooks, external zero-capacity-vocabulary context-pressure supervision, bidirectional saturation guard, mutation-tested efficacy CLI tools, domain-agnostic starter kit, and a field guide distilling **98** production harness failure invariants into **45+** domain-agnostic failure classes.
-  - Vetted production telemetry (measured across **159 days** of production multi-agent software delivery on an enterprise desktop platform; **317+** transcripts analyzed over a 35-day window):
-    - **Readability & Relocating Verbosity:** Across **1,466** measured turn-ending messages, closing median dropped **345 -> 161** words (`p75: 185`, `p90: 199`, `max: 712`; `1,117` compliant vs `349` breaches). Baseline across **158** human turns (**130** tool-using turns) showed **94% (`122/130`)** scattered prose between tool calls — median **248** words (`p90: 1,063`, `max: 2,304`) across a median of **6** fragments (`p90: 39`, `max: 102`) — proving the model relocated prose instead of shrinking it.
-    - **Dispatch Collapse (Upstream Prompt Precedence Regression):** Subagent dispatch rate dropped **9.0 -> 2.40** dispatches/session (**-73%**), with nested fan-out dropping **48% -> 29%**, triggered by an upstream harness system-prompt addition outranking repository rules with zero errors or failing gates.
-    - **Silent Subagent Model Downgrade:** **2,175** review requests across 3 days silently fell back to a mid-tier execution model because session `fallbackModel` did not cover subagent frontmatter `model:` pins.
-    - **Meta-Work Stall & Runaway Loop:** **98.9%** self-editing ratio during an autonomous optimization stall; one runaway self-validation loop ran **~17 hours** (**~8,329** turns) with zero committed deliverables.
+  - Clean-room, zero-dependency Node.js (`>=20`, ESM `.mjs`) control-plane harness for Claude Code featuring 16 cross-platform lifecycle governance hooks, external context-budget monitoring, loop guards, starter kit, and a field guide distilling **98** production harness failure invariants into **45+** domain-agnostic failure classes.
+  - Vetted production telemetry (measured across **159 days** of production multi-agent software delivery; **317+** transcripts analyzed over a 35-day window):
+    - **Readability & Relocating Verbosity:** Across **1,466** measured turn-ending messages, closing median dropped **345 -> 161** words (`p75: 185`, `p90: 199`, `max: 712`; `1,117` compliant vs `349` breaches). Baseline across **158** human turns (**130** tool-using turns) showed **94% (`122/130`)** scattered prose between tool calls — median **248** words (`p90: 1,063`, `max: 2,304`) across a median of **6** fragments (`p90: 39`, `max: 102`).
+    - **Dispatch Collapse:** Subagent dispatch rate dropped **9.0 -> 2.40** dispatches/session (**-73%**), with nested fan-out dropping **48% -> 29%**, triggered by an upstream system-prompt precedence regression.
+    - **Silent Subagent Model Downgrade:** **2,175** review requests across 3 days silently fell back to a mid-tier model because session `fallbackModel` did not cover subagent frontmatter `model:` pins.
+    - **Meta-Work Stall & Runaway Loop:** **98.9%** self-editing ratio during an autonomous optimization stall; one runaway loop ran **~17 hours** (**~8,329** turns) with zero committed deliverables.
     - **Unsatisfiable Gate Cap (`EINV-11`) & Self-Renewing Deferrals (`EINV-03`):** **134** of **136** tracked files were contract-pinned, leaving the size gate red for **27** consecutive nights while automated drain projected `136 -> 136`; **26** consecutive red gate nights carried `status: complete` via rewritten deferral lines.
-    - **Vacuous Health Criterion (`EINV-08` / `EINV-10`):** **748** consecutive failed scheduled runs over **11** days reported exit code `0` because the headless host wrapper swallowed hosted process exit codes.
-    - **Token Economics & Estimation:** Subagent cold-start setup cost measured at **P90 = 125,502** tokens (`input + cache_creation`); **71.4%** top-tier model share prior to tiered delegation; dense markdown specifications measured at **~2.4 bytes/token** (naive `bytes / 4` undercounts by **~35–40%**).
+    - **Vacuous Health Criterion (`EINV-08` / `EINV-10`):** **748** consecutive failed scheduled runs over **11** days reported exit code `0` because the wrapper swallowed hosted process exit codes.
+    - **Token Economics & Estimation:** Subagent cold-start setup cost measured at **P90 = 125,502** tokens (`input + cache_creation`); **71.4%** top-tier model share prior to tiered delegation; dense markdown specs measured at **~2.4 bytes/token** (naive `bytes / 4` undercounts by **~35–40%**).
 - **Atlassian MCP Bridge (`v1.0.0`, GPLv3)**: [https://github.com/small2cats/atlassian-mcp-bridge](https://github.com/small2cats/atlassian-mcp-bridge)
   - Lightweight local STDIO Node.js MCP server for Jira & Confluence (**13** tools + attachment CLI) with env-parameterized base URL, bidirectional ADF/Markdown conversion, truncation refusal on epic sync, cheap version-only Confluence staleness probes, post-write read-back verification, and hard read-only mode.
 
-## Selected AI-Architected Open-Source Repositories (`[github.com/small2cats](https://github.com/small2cats)`, GNU Licensed)
-
-- `claude-harness-os` (GPLv3): Zero-dependency Node.js (`>=20` ESM) control-plane harness for Claude Code with 16 governance hooks, CLI tools, starter kit & 45+ production failure modes.
-- `atlassian-mcp-bridge` (GPLv3): Standalone STDIO Node.js Jira & Confluence MCP server (13 tools + attachment CLI) with ADF/Markdown sync & staleness/truncation guards.
+## Open-Source Repositories (`github.com/small2cats`, 13 Original GNU Tools + 2 Upstream Forks)
 
 - `options-greeks-engine` (GPLv3): Rust + C ABI + WebAssembly options Greeks and IV engine.
-- `options-payoff-studio` (GPLv3): Zero-alloc multi-leg payoff & risk engine + live WASM terminal.
+- `options-payoff-studio` (GPLv3): Zero-alloc multi-leg payoff & Reg T / OCC TIMS margin engine + live WASM terminal.
+- `claude-harness-os` (GPLv3): Zero-dependency Node.js (`>=20` ESM) control plane for Claude Code with 16 governance hooks, CLI tools, starter kit & 45+ production failure modes.
+- `atlassian-mcp-bridge` (GPLv3): Standalone STDIO Node.js Jira & Confluence MCP server (13 tools + attachment CLI) with ADF/Markdown sync & staleness/truncation guards.
 - `watch-companion` (GPLv3): Rootless multi-watch Android companion app with Health Connect & multi-provider AI insights.
 - `xiaomi-watchface-toolkit` (GPLv3): Binary compiler fixer and OLED watchface pipeline for Xiaomi wearables.
-- `mt8163-headunit-toolkit` (GPLv2/GPLv3): ARM Linux kernel module (`fix_bootmode.ko`) fixing ACC sleep bootloops and I2C CD3313 hardware DSP control (`cd3313_ctl`).
+- `mt8163-headunit-toolkit` (GPLv2/GPLv3): ARM Linux kernel module (`fix_bootmode.ko`) fixing ACC sleep bootloops on a 2004 Hyundai Santro aftermarket headunit and I2C CD3313 hardware DSP control (`cd3313_ctl`).
 - `sunshine-multiseat-guard` (GPLv3): Dynamic AMD CCX/L3 cache pinning and udev input isolation for 4K 144Hz Linux game streaming.
-- `voiceprint-gate` (GPLv3): Real-time Rust LADSPA voiceprint speaker gate for PipeWire.
+- `voiceprint-gate` (GPLv3): Real-time PipeWire microphone firewall (C LADSPA plugin + Python/ONNX Silero VAD & CAM++ speaker verification).
 - `solarshift-live` (GPLv3): KDE Plasma 6 GLSL live dynamic wallpaper engine.
 - `zong-pill` (GPLv3): Minimal Android quick-settings carrier usage pill.
+- `tv-p2p-quiet` (GPLv3): Minimal rootless Android TV utility suppressing unsolicited Wi-Fi Direct peer-discovery popups.
 - `agy-sync-distill` (GPLv3): Cross-session AI memory distillation & SQLite FTS5 cold-history search.
+- `StradaOS` (GPLv3 fork): Custom headunit navigation UI additions on `lordnordic-debug/StradaOS`.
+- `Gadgetbridge` (AGPLv3 fork): Xiaomi SPP V2 pacing and bridge receiver patches on `Freeyourgadget/Gadgetbridge`.
 
 ## Collaboration & Contact
 
-Open to full-time product & platform leadership roles, fintech/treasury consulting, OMS/EMS/FIX specifications, and AI-first engineering delivery workflows.
+Open primarily to full-time remote Product and Platform Leadership roles (equities/options OMS/EMS or treasury, UTC+5 with EU & US-East overlap), alongside focused advisory and prototyping engagements.
 
 - Email: umer.f@outlook.com
 - LinkedIn: [https://www.linkedin.com/in/ufb](https://www.linkedin.com/in/ufb)
