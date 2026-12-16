@@ -1,0 +1,63 @@
+---
+interface Props {
+  handoff: string;
+  accent?: "emerald" | "amber" | "sky" | "golden";
+  variant?: "left" | "center" | "right";
+}
+
+const { handoff, accent = "emerald", variant = "center" } = Astro.props;
+
+const STROKE_MAP = {
+  emerald: "#10B981",
+  amber: "#F59E0B",
+  sky: "#38BDF8",
+  golden: "#F59E0B",
+} as const;
+
+const DOT_MAP = {
+  emerald: "bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.7)]",
+  amber: "bg-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.7)]",
+  sky: "bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.7)]",
+  golden: "bg-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.75)]",
+} as const;
+
+const ALIGN_MAP = {
+  left: "items-start text-left",
+  center: "items-center text-center",
+  right: "items-end text-right",
+} as const;
+
+const strokeColor = STROKE_MAP[accent];
+const dotClass = DOT_MAP[accent];
+const alignClass = ALIGN_MAP[variant];
+---
+
+<div class="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 py-1 sm:px-6 sm:py-2">
+  <svg
+    viewBox="0 0 64 56"
+    fill="none"
+    class="h-11 w-14 overflow-visible sm:h-14"
+    aria-hidden="true"
+  >
+    <path
+      d="M32 2 C32 18, 20 22, 32 34 C42 44, 32 48, 32 54"
+      stroke="rgba(255,255,255,0.08)"
+      stroke-width="1.5"
+      stroke-linecap="round"
+    />
+    <path
+      d="M32 2 C32 18, 20 22, 32 34 C42 44, 32 48, 32 54"
+      stroke={strokeColor}
+      stroke-width="2"
+      stroke-linecap="round"
+      class="story-connector-path"
+    />
+  </svg>
+
+  <div class={`flex w-full max-w-2xl flex-col gap-1.5 pt-1 ${alignClass}`} data-reveal>
+    <span class={`h-2 w-2 rounded-full ${dotClass}`} aria-hidden="true"></span>
+    <p class="text-base leading-relaxed text-[#A9B5CA] sm:text-[17px]">
+      {handoff}
+    </p>
+  </div>
+</div>

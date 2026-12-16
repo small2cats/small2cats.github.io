@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
 import { SITE_CONFIG } from "../config/site";
+import { PROFILE_DATA } from "../data/profile";
 import "../styles/global.css";
 
 interface Props {
@@ -27,7 +28,7 @@ const structuredData = {
       url: SITE_CONFIG.siteUrl,
       name: title,
       description,
-      dateModified: "2026-12-15T19:30:00+05:00",
+      dateModified: "2026-12-16T08:30:00+05:00",
       mainEntity: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
     },
     {
@@ -112,6 +113,28 @@ const structuredData = {
       description:
         "Lightweight local STDIO Node.js MCP server for Jira and Confluence with 13 tools, attachment CLI, bidirectional ADF/Markdown conversion, truncation protection, staleness checks, and read-back verification.",
     },
+    {
+      "@type": "VideoObject",
+      name: "Automated Night-Shift QA Certification Loop",
+      description: PROFILE_DATA.caseStudies.qaCertification.videoTranscript,
+      transcript: PROFILE_DATA.caseStudies.qaCertification.videoTranscript,
+      thumbnailUrl: `${SITE_CONFIG.siteUrl}/media/qa-harness-poster.webp`,
+      contentUrl: `${SITE_CONFIG.siteUrl}/media/qa-harness-loop.mp4`,
+      uploadDate: "2026-12-16T08:00:00+05:00",
+      duration: "PT9S",
+      creator: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+    },
+    {
+      "@type": "VideoObject",
+      name: "GNU Open-Source Product Showcase Reel",
+      description: PROFILE_DATA.ossReelTranscript,
+      transcript: PROFILE_DATA.ossReelTranscript,
+      thumbnailUrl: `${SITE_CONFIG.siteUrl}/media/oss-reel-poster.webp`,
+      contentUrl: `${SITE_CONFIG.siteUrl}/media/oss-reel.mp4`,
+      uploadDate: "2026-12-16T08:00:00+05:00",
+      duration: "PT14S",
+      creator: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
+    },
   ],
 };
 ---
@@ -148,11 +171,19 @@ const structuredData = {
     <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="text/markdown" title="Full Profile & Technical Dossier" href="/llms-full.txt" />
     <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt" />
+    <link rel="alternate" type="application/json" title="Structured Profile Data" href="/profile.json" />
 
+    <script is:inline>
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-motion");
+      }
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body id="top" class="bg-[#090B10] text-[#ECF0F8] antialiased selection:bg-amber-500/30 selection:text-amber-100">
+  <body id="top" class="bg-[#07090E] text-[#F3F6FC] antialiased selection:bg-amber-500/30 selection:text-amber-100">
+    <div class="obsidian-grain" aria-hidden="true"></div>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-slate-950 focus:shadow-lg"

@@ -8,6 +8,7 @@
 - LinkedIn: [https://www.linkedin.com/in/ufb](https://www.linkedin.com/in/ufb)
 - GitHub: [https://github.com/small2cats](https://github.com/small2cats)
 - Website: [https://small2cats.github.io](https://small2cats.github.io)
+- Structured Profile JSON: [https://small2cats.github.io/profile.json](https://small2cats.github.io/profile.json)
 
 ## Who Umer Is & What He Works On
 

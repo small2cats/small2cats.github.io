@@ -1,506 +1,173 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Navbar from "../components/Navbar.astro";
-import { HeroArchitectureDeck } from "../components/HeroArchitectureDeck";
-import SkiaPipelineDiagram from "../components/SkiaPipelineDiagram.astro";
-import { TickLatencyRace } from "../components/TickLatencyRace";
+import StoryBridge from "../components/StoryBridge.astro";
+import { HeroInteractiveCanvas } from "../components/HeroInteractiveCanvas";
+import { L2OrderbookRace } from "../components/L2OrderbookRace";
+import { QaLoopVisualizer } from "../components/QaLoopVisualizer";
 import { LiveTradingDesk } from "../components/LiveTradingDesk";
-import { AiPipelineVisual } from "../components/AiPipelineVisual";
+import { OpenSourceShowcase } from "../components/OpenSourceShowcase";
 import { HumanSection } from "../components/HumanSection";
 import { ContactSection } from "../components/ContactSection";
 import { SITE_CONFIG } from "../config/site";
+import { PROFILE_DATA } from "../data/profile";
 ---
 
 <Layout>
   <Navbar />
 
-  <main id="main-content" class="relative">
-    <!-- ACT I: HERO -->
-    <section class="relative overflow-hidden border-b border-white/[0.08] obsidian-grid">
+  <main id="main-content" class="relative z-10">
+    <!-- BEAT 1: HERO -->
+    <section id="hero" class="relative overflow-hidden obsidian-grid py-8 sm:py-12 lg:py-14">
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -top-40 left-1/2 h-[540px] w-[860px] -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[140px]"
+        data-orb
+        class="pointer-events-none absolute -top-44 left-1/2 h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-emerald-500/12 blur-[140px]"
       ></div>
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -bottom-32 right-0 h-[420px] w-[520px] rounded-full bg-amber-500/10 blur-[140px]"
+        data-orb
+        class="pointer-events-none absolute -bottom-32 right-0 h-[400px] w-[520px] rounded-full bg-amber-500/10 blur-[140px]"
       ></div>
 
-      <div class="relative mx-auto flex min-h-[calc(100svh-68px)] max-w-6xl flex-col justify-center gap-9 px-4 py-10 sm:gap-10 sm:px-6 sm:py-16 lg:py-20">
+      <div class="relative mx-auto flex max-w-6xl flex-col justify-center gap-8 px-4 sm:px-6">
         <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div class="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-7">
-            <div class="inline-flex w-fit max-w-full items-center gap-2.5 rounded-2xl border border-emerald-500/30 bg-[#10141E]/90 px-3.5 py-2 text-xs font-medium leading-snug text-[#ECF0F8] sm:rounded-full sm:py-1.5">
+          <div class="flex min-w-0 flex-col gap-5 lg:col-span-6">
+            <div class="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/30 bg-[#0B0F18]/90 px-3.5 py-1.5 font-mono text-[13px] font-medium text-[#F3F6FC]">
               <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse-dot"></span>
-              <span class="font-mono">
-                Product Lead &middot; Equities, Options &amp; Treasury &middot; Remote (UTC+5 &middot; EU/US-East Overlap)
-              </span>
+              <span>Product Lead · Equities, Options &amp; Treasury · UTC+5</span>
             </div>
 
-            <h1 class="font-display text-[clamp(1.95rem,4.3vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#ECF0F8]">
+            <h1 class="font-display text-[clamp(2.15rem,4.3vw,3.55rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#F3F6FC]">
               From financial specs to <span class="text-emerald-400">verified trading platforms</span>.
             </h1>
 
-            <p class="max-w-xl text-base leading-relaxed text-[#9BA4B8] sm:text-lg">
-              I&apos;m <strong class="font-semibold text-[#ECF0F8]">Umer Farooq Baig</strong>, a finance-trained Product Lead (IBA Karachi) with ~5 years delivering bank treasury portals (HBL Infinity&reg;, HBL Symphony&reg;, UBL) and 2+ years leading equities/options OMS/EMS products. I own order lifecycle, algo behavior, risk checks, margin rules, and market-data flows, then prototype in code and build automated QA loops so teams ship verified software.
+            <p class="max-w-[54ch] text-base leading-relaxed text-[#CED6E4] sm:text-lg">
+              I&apos;m <strong class="font-semibold text-[#F3F6FC]">Umer Farooq Baig</strong> (IBA Finance), bringing ~5 years in bank treasury (HBL Infinity&reg;, Symphony&reg;, UBL) and 2+ years leading equities/options OMS/EMS products.
             </p>
 
-            <div class="grid grid-cols-1 gap-3 pt-1 sm:flex sm:flex-wrap sm:items-center">
+            <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href="#experience"
-                class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_28px_rgba(245,158,11,0.22)] transition hover:bg-amber-400"
+                href="#l2-proof"
+                class="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-amber-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-[0_0_32px_rgba(245,158,11,0.25)] transition hover:bg-amber-400"
               >
-                View Track Record &darr;
+                See the Proof in Motion &darr;
               </a>
               <a
-                href="#live-lab"
-                class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-white/15 bg-[#10141E] px-5 py-3 text-sm font-semibold text-[#ECF0F8] transition hover:border-white/30 hover:bg-[#161C2A]"
+                href="#contact"
+                class="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-white/15 bg-[#0E131D] px-5 py-3 text-sm font-semibold text-[#F3F6FC] transition hover:border-white/30 hover:bg-[#151B2A]"
               >
-                Test Live WASM Lab
+                Get in Touch &rarr;
               </a>
             </div>
           </div>
 
-          <div class="min-w-0 lg:col-span-5">
-            <HeroArchitectureDeck />
+          <div class="min-w-0 lg:col-span-6" data-parallax>
+            <HeroInteractiveCanvas client:idle />
           </div>
         </div>
 
-        <!-- 4 Non-Repeating Proof Cards -->
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <a href="#experience" class="hairline-card group rounded-2xl p-4 sm:p-5">
-            <div class="font-mono text-xl font-bold text-emerald-400 tabular-nums sm:text-2xl">
-              30+ <span class="text-sm font-medium text-[#9BA4B8]">initiatives</span>
-            </div>
-            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-emerald-300">
-              HBL Infinity&reg; &amp; Symphony&reg;
-            </div>
-            <p class="mt-1 text-xs text-[#9BA4B8]">
-              Pakistan&apos;s first digital corporate FX and government-securities platforms across PK &amp; UAE.
-            </p>
-          </a>
-
-          <a href="#case-study-qa" class="hairline-card group rounded-2xl p-4 sm:p-5">
-            <div class="font-mono text-xl font-bold text-amber-400 tabular-nums sm:text-2xl">
-              -60% <span class="text-sm font-medium text-[#9BA4B8]">defects</span>
-            </div>
-            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-amber-300">
-              Automated QA Certification
-            </div>
-            <p class="mt-1 text-xs text-[#9BA4B8]">
-              170+ live headless UI scripts, custom Jira/Confluence MCP bridge, and direct bugfixes across a 6-dev squad.
-            </p>
-          </a>
-
-          <a href="#case-studies" class="hairline-card group rounded-2xl p-4 sm:p-5">
-            <div class="font-mono text-xl font-bold text-sky-400 tabular-nums sm:text-2xl">
-              2.4 ms <span class="text-sm font-medium text-[#9BA4B8]">avg &middot; 5 ms p95</span>
-            </div>
-            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-sky-300">
-              SkiaSharp L2 Rendering
-            </div>
-            <p class="mt-1 text-xs text-[#9BA4B8]">
-              Tick arrival to GPU canvas draw completion, replacing a 250 ms retained UI grid backlog.
-            </p>
-          </a>
-
-          <a href="#live-lab" class="hairline-card group rounded-2xl p-4 sm:p-5">
-            <div class="font-mono text-xl font-bold text-[#ECF0F8] tabular-nums sm:text-2xl">
-              3.18 µs <span class="text-sm font-medium text-[#9BA4B8]">/ 3.87 ms</span>
-            </div>
-            <div class="mt-1 font-display text-sm font-semibold text-[#ECF0F8] group-hover:text-sky-300">
-              Live Rust + WASM Lab
-            </div>
-            <p class="mt-1 text-xs text-[#9BA4B8]">
-              Measured Chrome WASM single BSM Greeks &amp; full 4-leg IC analysis running client-side below.
-            </p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 01: CAREER TRACK RECORD (Moved First Below Hero) -->
-    <section id="experience" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
-      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
-        <div class="max-w-3xl space-y-3">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-            01 · Career Track Record
-          </span>
-          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            Bank Treasury to Equities &amp; Options OMS/EMS
-          </h2>
-          <p class="text-base leading-relaxed text-[#9BA4B8]">
-            About five years shipping bank treasury portals across Pakistan and the UAE (2019&ndash;2024), followed by two-plus years leading institutional equities and options execution software (2024&ndash;Present).
-          </p>
-        </div>
-
-        <!-- Static Chronological Timeline (Zero Client Hydration) -->
-        <div class="hairline-card overflow-hidden rounded-2xl">
-          <div class="divide-y divide-white/[0.08]">
-            <!-- Role 1: 2024 – Present -->
-            <article class="grid gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
-              <div class="md:col-span-3">
-                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400 tabular-nums">
-                  2024 &ndash; Present
-                </div>
-                <div class="mt-1 font-mono text-xs text-[#8290A6]">Remote (UTC+5)</div>
-              </div>
-              <div class="space-y-3 md:col-span-9">
-                <h3 class="font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
-                  Product Owner{" "}
-                  <span class="font-normal text-[#9BA4B8]">
-                    &middot; Institutional Equities &amp; Options Execution Platform
-                  </span>
-                </h3>
-                <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                  Owning product specifications for order lifecycle, algo behavior, risk checks, margin rules, and market-data flows across a multi-asset equities and options OMS/EMS, while writing production features, bugfixes, and verification harnesses alongside a 6-developer squad.
-                </p>
-                <ul class="space-y-2 text-sm leading-relaxed text-[#9BA4B8]">
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-                    <span>
-                      Authored <strong class="font-semibold text-[#ECF0F8]">~9,000 granular acceptance criteria</strong> across frontend user stories, plus <strong class="font-semibold text-[#ECF0F8]">26 separate backend feature specs</strong> covering the Risk Engine, Admin, Market Data, Order Engine, and server-side synthetic-order algorithms.
-                    </span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-                    <span class="min-w-0 break-words">
-                      <strong class="font-semibold text-[#ECF0F8]">L2 Market-Data Rendering:</strong> Diagnosed UI-thread and GPU saturation across retained-mode desktop UI grids (where 250 ms L2 bursts backed up tick queues and replayed stale ticks after disconnect), championed immediate-mode <strong class="font-mono text-emerald-400">SkiaSharp</strong> 2D GPU canvas rendering, and reached <strong class="font-mono text-emerald-400">2.4 ms avg / 5 ms p95</strong> tick arrival to canvas draw completion.
-                    </span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-                    <span>
-                      Built an automated Claude QA certification loop (<strong class="font-semibold text-[#ECF0F8]">170+ headless UI scripts</strong>, 13-tool Jira/Confluence MCP bridge, 16 governance hooks) over ~1 month alongside direct code contributions, cutting feature defects by <strong class="font-mono text-amber-400">60%</strong> (~20% unattended overnight).
-                    </span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-                    <span>
-                      Defined options Greeks parity specifications and built reference Rust/WASM prototypes enforcing display-vs.-risk separation (<a href="#case-study-l2" class="text-sky-400 hover:underline">see safeguard below</a>).
-                    </span>
-                  </li>
-                </ul>
-                <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-[#9BA4B8]">
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">OMS / EMS</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">FIX Protocol</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Equities &amp; Options</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Algo / Risk Specs</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Automated QA &amp; MCP</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Role 2: 2024 -->
-            <article class="grid gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
-              <div class="md:col-span-3">
-                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400 tabular-nums">
-                  2024
-                </div>
-                <div class="mt-1 font-mono text-xs text-[#8290A6]">Karachi, PK</div>
-              </div>
-              <div class="space-y-3 md:col-span-9">
-                <h3 class="font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
-                  Project Manager{" "}
-                  <span class="font-normal text-[#9BA4B8]">
-                    &middot; United Bank Limited (UBL) &ndash; Treasury Technology
-                  </span>
-                </h3>
-                <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                  Treasury operations, fixed-income and IPS account digitization, and institutional reconciliation delivery.
-                </p>
-                <ul class="space-y-2 text-sm leading-relaxed text-[#9BA4B8]">
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span>
-                    <span>
-                      Stabilized <strong class="font-semibold text-[#ECF0F8]">SmartStream Corona</strong> institutional reconciliation operations within <strong class="font-semibold text-[#ECF0F8]">1 month</strong> of taking ownership while advancing fixed-income and IPS account digitization workflows.
-                    </span>
-                  </li>
-                </ul>
-                <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-[#9BA4B8]">
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">SmartStream Corona</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Fixed Income &amp; IPS</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Treasury Reconciliation</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Banking Ops</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Role 3: 2019 – 2024 -->
-            <article class="grid gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
-              <div class="md:col-span-3">
-                <div class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400 tabular-nums">
-                  2019 &ndash; 2024
-                </div>
-                <div class="mt-1 font-mono text-xs text-[#8290A6]">Pakistan &amp; UAE</div>
-              </div>
-              <div class="space-y-3 md:col-span-9">
-                <h3 class="font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
-                  Project Manager &amp; Product Manager{" "}
-                  <span class="font-normal text-[#9BA4B8]">
-                    &middot; Habib Bank Limited (HBL) &ndash; Treasury &amp; Global Markets
-                  </span>
-                </h3>
-                <p class="text-sm leading-relaxed text-[#9BA4B8]">
-                  Led product and project delivery across <strong class="font-semibold text-[#ECF0F8]">30+ treasury initiatives</strong> spanning FX, Fixed Income, Equities, Derivatives, Sales, and ALM across Pakistan and the UAE.
-                </p>
-                <ul class="space-y-2 text-sm leading-relaxed text-[#9BA4B8]">
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
-                    <span>
-                      Shipped{" "}
-                      <a
-                        href="https://www.hbl.com/business/treasury-and-global-markets/hbl-infinity"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-semibold text-emerald-400 hover:underline"
-                      >
-                        HBL Infinity&reg; &nearr;
-                      </a>
-                      , Pakistan&apos;s first—and still the only—digital corporate and institutional FX portal (PK &amp; UAE, Refinitiv ETS), handling large-scale corporate and institutional FX volume across live two-way spot, forwards, and swaps.
-                    </span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
-                    <span>
-                      Shipped{" "}
-                      <a
-                        href="https://www.hbl.com/business/treasury-and-global-markets/hbl-symphony"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="font-semibold text-sky-400 hover:underline"
-                      >
-                        HBL Symphony&reg; &nearr;
-                      </a>
-                      , Pakistan&apos;s first—and still the only—online government-securities platform enabling click-and-trade T-Bills/PIBs/Floaters and direct SBP central-bank auction bidding.
-                    </span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
-                    <span>
-                      Delivered a web-based <strong class="font-semibold text-[#ECF0F8]">ALM blotter</strong> eliminating regulatory breach risk and automated <strong class="font-semibold text-[#ECF0F8]">Refinitiv DataScope</strong> workflows to cut manual reporting hours by <strong class="font-semibold text-[#ECF0F8]">35%</strong>.
-                    </span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
-                    <span>
-                      Cut <strong class="font-semibold text-[#ECF0F8]">HBL Islamic digital car-finance</strong> approval turnaround by <strong class="font-semibold text-[#ECF0F8]">99%</strong> (weeks to same-day); recognized with a <strong class="font-semibold text-[#ECF0F8]">Spot Award</strong>.
-                    </span>
-                  </li>
-                </ul>
-                <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-[#9BA4B8]">
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">FX &amp; Fixed Income</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Refinitiv ETS / DataScope</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Finastra</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Bloomberg</span>
-                  <span class="rounded-md border border-white/[0.08] bg-[#090B10] px-2.5 py-1">Treasury ALM</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Academic Foundation -->
-            <article class="grid min-w-0 gap-4 p-5 sm:p-7 md:grid-cols-12 md:gap-6">
-              <div class="min-w-0 md:col-span-3">
-                <span class="inline-flex max-w-full rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-emerald-400">
-                  Academic Foundation
-                </span>
-              </div>
-              <div class="min-w-0 space-y-3 md:col-span-9">
-                <h3 class="min-w-0 break-words font-display text-lg font-bold text-[#ECF0F8] sm:text-xl">
-                  Bachelor of Science &ndash; Accounting &amp; Finance
-                </h3>
-                <p class="min-w-0 break-words font-mono text-xs text-[#9BA4B8]">
-                  Institute of Business Administration (IBA), Karachi
-                </p>
-                <p class="min-w-0 break-words text-sm leading-relaxed text-[#9BA4B8]">
-                  Formal grounding in financial accounting, corporate finance, and capital markets that shapes every settlement ledger, reconciliation workflow, and risk model I specify.
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0E14] px-5 py-3.5 sm:px-7">
-            <span class="font-mono text-xs text-[#9BA4B8]">
-              Karachi, PK (UTC+5 &middot; EU &amp; US-East Overlap)
+        <!-- Clean Single-Row Scannable Proof Strip -->
+        <nav
+          aria-label="Key milestones"
+          class="grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-5 sm:grid-cols-4"
+        >
+          <a href="#experience" class="group flex flex-col gap-0.5">
+            <span class="font-mono text-lg font-bold text-emerald-400 tabular-nums group-hover:underline">
+              30+ initiatives
             </span>
-            <a
-              href={SITE_CONFIG.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-[36px] items-center gap-1.5 font-mono text-xs font-semibold text-amber-400 hover:underline"
-            >
-              Full History on LinkedIn &nearr;
-            </a>
-          </div>
-        </div>
+            <span class="text-sm text-[#9BA4B8]">HBL Infinity&reg; &amp; Symphony&reg;</span>
+          </a>
+          <a href="#l2-proof" class="group flex flex-col gap-0.5">
+            <span class="font-mono text-lg font-bold text-sky-400 tabular-nums group-hover:underline">
+              2.4 ms avg
+            </span>
+            <span class="text-sm text-[#9BA4B8]">SkiaSharp L2 GPU canvas</span>
+          </a>
+          <a href="#qa-loop" class="group flex flex-col gap-0.5">
+            <span class="font-mono text-lg font-bold text-amber-400 tabular-nums group-hover:underline">
+              -60% defects
+            </span>
+            <span class="text-sm text-[#9BA4B8]">Automated QA loop</span>
+          </a>
+          <a href="#live-lab" class="group flex flex-col gap-0.5">
+            <span class="font-mono text-lg font-bold text-[#F3F6FC] tabular-nums group-hover:underline">
+              Rust + WASM
+            </span>
+            <span class="text-sm text-[#9BA4B8]">Live synced terminals</span>
+          </a>
+        </nav>
       </div>
     </section>
 
-    <!-- SECTION 02: TWO 5-PART PRODUCT LEADERSHIP CASE STUDIES -->
-    <section id="case-studies" class="scroll-mt-24 border-b border-white/[0.08] bg-[#0B0E14]/70 py-16 sm:py-24">
-      <div class="mx-auto flex max-w-6xl flex-col gap-12 px-4 sm:gap-14 sm:px-6">
-        <div class="max-w-3xl space-y-3">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-            02 · Product Leadership Case Studies
+    <StoryBridge
+      accent="emerald"
+      variant="center"
+      handoff="Most trading screens feel fast until market depth bursts. Watch what happens inside the UI thread."
+    />
+
+    <!-- BEAT 2: PLAYABLE L2 RENDERING TURNAROUND -->
+    <section id="l2-proof" class="scroll-mt-24 relative story-wash-emerald py-8 sm:py-11">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6">
+        <div class="max-w-2xl space-y-2" data-reveal>
+          <span class="font-mono text-[13px] font-semibold tracking-wider text-emerald-400 uppercase">
+            01 · Feel the Bottleneck
           </span>
-          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            Diagnosing Bottlenecks &amp; Closing Delivery Risk
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#F3F6FC] sm:text-4xl">
+            Why Retained UI Grids Choke on Level 2 Depth
           </h2>
-          <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Two production turnarounds on the institutional equities and options execution platform, structured from business problem to verified outcome.
+          <p class="max-w-[54ch] text-base leading-relaxed text-[#CED6E4] sm:text-[17px]">
+            Retained UI grids choked on 250 ms L2 bursts and replayed stale ticks; immediate-mode SkiaSharp GPU drawing hit <strong class="font-semibold text-emerald-300">2.4 ms avg / 5 ms p95</strong>.
           </p>
         </div>
 
-        <!-- Case Study A: L2 Market-Data Rendering -->
-        <div id="case-study-l2" class="scroll-mt-24 flex flex-col gap-6">
-          <div class="hairline-card rounded-2xl p-5 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
-              <div>
-                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  CASE STUDY A · L2 MARKET-DATA RENDERING
-                </span>
-                <h3 class="mt-1 font-display text-xl font-bold text-[#ECF0F8] sm:text-2xl">
-                  Retained Desktop UI Grids &rarr; SkiaSharp 2D GPU Canvas
-                </h3>
-              </div>
-              <a
-                href="https://github.com/small2cats/options-greeks-engine/blob/main/docs/BUSINESS_AND_PRODUCT_SPEC.md#54-production-risk--decision-safety-safeguard"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="rounded-lg border border-sky-400/25 bg-[#090B10] px-3 py-1.5 font-mono text-xs text-sky-400 transition hover:border-sky-400/50 hover:underline"
-              >
-                Spec §5.4 Decision-Safety Safeguard &nearr;
-              </a>
-            </div>
-
-            <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-                  1. Business Problem
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  A single open Level 2 window froze click and order-entry latency across the app, backing up queues even on a 250 ms feed and replaying stale ticks after disconnect.
-                </p>
-              </div>
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-400">
-                  2. My Ownership
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  Led market-open reproduction, isolated retained visual-tree layout churn vs. feed bandwidth, and authored acceptance benchmarks for depth, tape, and quote matrices.
-                </p>
-              </div>
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                  3. Technical Decision
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  Replaced data-bound control grids with a direct immediate-mode Skia / SkiaSharp 2D GPU canvas to bypass retained visual-tree overhead entirely.
-                </p>
-              </div>
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-                  4. Delivery &amp; Check
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  Timed tick arrival to GPU canvas draw completion under live bursts and enforced strict display-only vs. continuous-risk isolation (same pattern as Greeks spec §5.4).
-                </p>
-              </div>
-              <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                  5. Measured Outcome
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#ECF0F8]">
-                  2.4 ms avg / 5 ms p95 tick arrival to canvas draw completion (excl. 60 Hz 16.7 ms scan-out), zero queue backlog, and responsive order entry across windows.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <SkiaPipelineDiagram />
-
-          <TickLatencyRace client:visible />
-        </div>
-
-        <!-- Case Study B: Zero-QA Squad to Automated Certification Loop -->
-        <div id="case-study-qa" class="scroll-mt-24 flex flex-col gap-6">
-          <div class="hairline-card rounded-2xl p-5 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-4">
-              <div>
-                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-                  CASE STUDY B · PRODUCT DELIVERY &amp; QA CERTIFICATION
-                </span>
-                <h3 class="mt-1 font-display text-xl font-bold text-[#ECF0F8] sm:text-2xl">
-                  Zero-QA Squad to Automated End-to-End Certification
-                </h3>
-              </div>
-              <span class="rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300">
-                ~1 Month Turnaround
-              </span>
-            </div>
-
-            <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-                  1. Business Problem
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  A 6-developer squad shipping high-velocity AI-assisted code without dedicated QA or consistent developer testing left the Product Owner as the sole manual gate.
-                </p>
-              </div>
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-400">
-                  2. My Ownership
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  Authored ~9,000 frontend story ACs plus 26 backend FR specs (Risk, Admin, Market Data, Order Engine, synthetic algos) and directly coded production fixes and features.
-                </p>
-              </div>
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                  3. Technical Decision
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  Built a Claude-driven QA certification loop anchored by 16 governance hooks, a 13-tool Jira/Confluence MCP bridge, and 170+ live headless UI verification scripts.
-                </p>
-              </div>
-              <div class="rounded-xl border border-white/[0.07] bg-[#090B10] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
-                  4. Delivery &amp; Check
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#9BA4B8]">
-                  Ran iterative certification cycles across ~1 month (~20% unattended overnight), enforcing read-back ticket parity and 45+ failure-mode checks on every build.
-                </p>
-              </div>
-              <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] p-3.5">
-                <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-400">
-                  5. Measured Outcome
-                </div>
-                <p class="mt-1.5 text-xs leading-relaxed text-[#ECF0F8]">
-                  Feature defect rate dropped 60% comparing QA-caught defects per delivered feature before vs. after launch, while clean-room hooks &amp; MCP bridge shipped as GPLv3 OSS.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="track-record" class="scroll-mt-24">
-            <AiPipelineVisual client:visible />
-          </div>
-        </div>
+        <L2OrderbookRace client:visible />
       </div>
     </section>
 
-    <!-- SECTION 03: LIVE IN-BROWSER QUANTITATIVE LAB -->
-    <section id="live-lab" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
-      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
-        <div class="max-w-3xl space-y-3">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
-            03 · Live Quantitative Lab
+    <StoryBridge
+      accent="amber"
+      variant="left"
+      handoff="With zero dedicated QA on a 6-dev squad, verification needed automation too."
+    />
+
+    <!-- BEAT 3: AUTOMATED NIGHT-SHIFT QA LOOP -->
+    <section id="qa-loop" class="scroll-mt-24 relative story-wash-amber py-8 sm:py-11">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6">
+        <div class="max-w-2xl space-y-2" data-reveal>
+          <span class="font-mono text-[13px] font-semibold tracking-wider text-amber-400 uppercase">
+            02 · Closing Delivery Risk
           </span>
-          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            From Financial Specs to Live WASM Desks
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#F3F6FC] sm:text-4xl">
+            Zero-QA Squad to Automated Certification
           </h2>
-          <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Built from first-principles options math, 11-Greek parity checks, and Reg T (Cboe Rule 10.3) and OCC TIMS margin rules, compiled into Rust + WebAssembly. Both client-side terminals stay synchronized in real time below.
+          <p class="max-w-[54ch] text-base leading-relaxed text-[#CED6E4] sm:text-[17px]">
+            Paired ~9,000 UI ACs and 26 backend specs with 16 hooks, a 13-tool MCP bridge, and 170+ headless checks to cut feature defects <strong class="font-semibold text-amber-300">60%</strong>.
+          </p>
+        </div>
+
+        <QaLoopVisualizer client:visible />
+      </div>
+    </section>
+
+    <StoryBridge
+      accent="sky"
+      variant="right"
+      handoff="Test the options math and margin rules directly inside your browser."
+    />
+
+    <!-- BEAT 4: LIVE RUST + WASM QUANTITATIVE DESK -->
+    <section id="live-lab" class="scroll-mt-24 relative story-wash-cyan py-8 sm:py-11">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6">
+        <div class="max-w-2xl space-y-2" data-reveal>
+          <span class="font-mono text-[13px] font-semibold tracking-wider text-sky-400 uppercase">
+            03 · Try It Live
+          </span>
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#F3F6FC] sm:text-4xl">
+            From Options Specs to Live WebAssembly Desks
+          </h2>
+          <p class="max-w-[54ch] text-base leading-relaxed text-[#CED6E4] sm:text-[17px]">
+            11-Greek parity and Reg T (Cboe Rule 10.3) / OCC TIMS margin rules compiled into Rust + WebAssembly, synced live below.
           </p>
         </div>
 
@@ -508,526 +175,223 @@ import { SITE_CONFIG } from "../config/site";
       </div>
     </section>
 
-    <!-- SECTION 04: OPEN-SOURCE BUILDS (@small2cats) -->
-    <section id="open-source" class="scroll-mt-24 border-b border-white/[0.08] bg-[#0B0E14]/70 py-16 sm:py-24">
-      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-2xl min-w-0 space-y-3">
-            <span class="min-w-0 break-words font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              04 · Open-Source Builds · @small2cats
+    <StoryBridge
+      accent="emerald"
+      variant="center"
+      handoff="The same spec-first discipline drives 13 GNU tools and 2 upstream forks shipped off the clock."
+    />
+
+    <!-- BEAT 5: OPEN-SOURCE BUILDS IN MOTION -->
+    <section id="open-source" class="scroll-mt-24 relative story-wash-emerald py-8 sm:py-11">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+          <div class="max-w-2xl space-y-2">
+            <span class="font-mono text-[13px] font-semibold tracking-wider text-emerald-400 uppercase">
+              04 · Built From Real Frustrations
             </span>
-            <h2 class="min-w-0 break-words font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-              Real-World Problems, GNU Open Source
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#F3F6FC] sm:text-4xl">
+              GNU Open Source in Motion
             </h2>
-            <p class="min-w-0 break-words text-base leading-relaxed text-[#9BA4B8]">
-              13 original GNU tools and 2 upstream forks shipped from written specs whenever commercial software hit limits or fell short.
+            <p class="max-w-[54ch] text-base leading-relaxed text-[#CED6E4] sm:text-[17px]">
+              Jump through any chapter, scrub the Plasma sky shader, or explore wearables, audio, and automotive Linux tools.
             </p>
           </div>
           <a
             href={SITE_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] min-w-0 max-w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#10141E] px-4 py-2.5 font-mono text-xs font-semibold text-[#ECF0F8] transition hover:border-emerald-400/50 hover:text-emerald-300"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/15 bg-[#0E131D] px-4 py-2 font-mono text-[13px] font-semibold text-[#F3F6FC] transition hover:border-emerald-400/50 hover:text-emerald-300"
           >
-            Explore @small2cats on GitHub &nearr;
+            @small2cats on GitHub &nearr;
           </a>
         </div>
 
-        <!-- Primary 4-Card Row: Trading & Delivery Flagships -->
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#9BA4B8]">
-              Trading &amp; Delivery Flagships
-            </h3>
-            <span class="font-mono text-[11px] text-[#8290A6]">GPLv3 &middot; Releases + SHA256SUMS</span>
+        <OpenSourceShowcase client:visible />
+      </div>
+    </section>
+
+    <StoryBridge
+      accent="amber"
+      variant="left"
+      handoff="Before options desks and open-source tools, five years in bank treasury built the foundation."
+    />
+
+    <!-- BEAT 6: CAREER TRACK RECORD (Static Astro, Scroll-Drawn Spine) -->
+    <section id="experience" class="scroll-mt-24 relative py-8 sm:py-11">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+          <div class="max-w-2xl space-y-2">
+            <span class="font-mono text-[13px] font-semibold tracking-wider text-amber-400 uppercase">
+              05 · Track Record (2019 &ndash; Present)
+            </span>
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#F3F6FC] sm:text-4xl">
+              Bank Treasury to Institutional OMS/EMS
+            </h2>
+            <p class="max-w-[54ch] text-base leading-relaxed text-[#CED6E4] sm:text-[17px]">
+              Five years shipping bank treasury portals across Pakistan and the UAE, followed by two-plus years leading institutional OMS/EMS software.
+            </p>
           </div>
-
-          <div class="grid gap-5 md:grid-cols-2">
-            <!-- Flagship 1: Options Greeks Engine -->
-            <article class="hairline-card flex min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
-              <div class="min-w-0 space-y-2.5">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-emerald-400">RUST &middot; WASM &middot; C/C#/PYTHON FFI &middot; GPLv3</span>
-                  <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    v1.0.3
-                  </span>
-                </div>
-                <h4 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
-                  Options Greeks Engine
-                </h4>
-              </div>
-
-              <div class="mt-4 grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-xs sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-emerald-400 tabular-nums">833 ns / 3.18 µs</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Native / Browser BSM</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-sky-400 tabular-nums">11 Greeks + SVI</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">BSM, LR-101, BS2002</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-amber-400 tabular-nums">Safe Cutover</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Display vs. Risk split</div>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm leading-relaxed text-[#9BA4B8]">
-                Zero-allocation Rust options pricing, implied volatility solver, Gatheral SVI surface, and tick-streaming <code class="font-mono text-xs text-[#ECF0F8]">ChainBook</code>. Separates legacy screen formatting from continuous risk IV so migration cutovers never skew hedges.
-              </p>
-
-              <div class="mt-auto flex min-w-0 flex-wrap gap-3 pt-4 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/options-greeks-engine`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-emerald-400 hover:underline"
-                >
-                  options-greeks-engine &nearr;
-                </a>
-                <a
-                  href="/apps/greeks/"
-                  class="min-w-0 break-words text-sky-400 hover:underline"
-                >
-                  Live Terminal &rarr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/options-greeks-engine/releases/latest`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  v1.0.3 release &nearr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Flagship 2: Options Payoff Studio -->
-            <article class="hairline-card flex min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
-              <div class="min-w-0 space-y-2.5">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-sky-400">RUST &middot; WASM &middot; C/C#/PYTHON FFI &middot; GPLv3</span>
-                  <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    v1.1.1
-                  </span>
-                </div>
-                <h4 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
-                  Options Payoff Studio
-                </h4>
-              </div>
-
-              <div class="mt-4 grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-xs sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-sky-400 tabular-nums">68 ns / 9.89 µs</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">4-leg IC sweep only</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-emerald-400 tabular-nums">2.32 ms / 3.87 ms</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Full 4-leg IC report</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-amber-400 tabular-nums">Reg T + TIMS</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Cboe, BOX &amp; CME</div>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm leading-relaxed text-[#9BA4B8]">
-                Replaces static option-chain icons with exact expiration payoff sweeps, pre-expiry T+0 curves, Reg T (Cboe Rule 10.3) and OCC TIMS margin shocks, and multi-venue COB routing checks.
-              </p>
-
-              <div class="mt-auto flex min-w-0 flex-wrap gap-3 pt-4 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/options-payoff-studio`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-sky-400 hover:underline"
-                >
-                  options-payoff-studio &nearr;
-                </a>
-                <a
-                  href="/apps/payoff/"
-                  class="min-w-0 break-words text-emerald-400 hover:underline"
-                >
-                  Live Studio &rarr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/options-payoff-studio/releases/latest`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  v1.1.1 release &nearr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Flagship 3: Claude Harness OS -->
-            <article class="hairline-card flex min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
-              <div class="min-w-0 space-y-2.5">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-emerald-400">NODE.JS &gt;=20 &middot; ZERO-DEP ESM &middot; GPLv3</span>
-                  <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    v1.0.0
-                  </span>
-                </div>
-                <h4 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
-                  Claude Harness OS
-                </h4>
-              </div>
-
-              <div class="mt-4 grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-xs sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-emerald-400 tabular-nums">16 Hooks</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Lifecycle guardrails</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-sky-400 tabular-nums">1,466 Turns</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">345 &rarr; 161 median words</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-amber-400 tabular-nums">45+ Modes</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">159-day field guide</div>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm leading-relaxed text-[#9BA4B8]">
-                Passive markdown rules get ignored under pressure. Sixteen cross-platform Node.js hooks monitor context usage externally, block stalled self-edit loops, keep turn summaries concise, and pair with a 45+ failure-mode field guide from 159 days of delivery.
-              </p>
-
-              <div class="mt-auto flex min-w-0 flex-wrap gap-3 pt-4 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/claude-harness-os`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-emerald-400 hover:underline"
-                >
-                  claude-harness-os &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/claude-harness-os/blob/main/docs/FAILURE-MODES.md`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-sky-400 hover:underline"
-                >
-                  FAILURE-MODES.md &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/claude-harness-os/releases/latest`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  v1.0.0 release &nearr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Flagship 4: Atlassian MCP Bridge -->
-            <article class="hairline-card flex min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
-              <div class="min-w-0 space-y-2.5">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-amber-400">MCP STDIO &middot; JIRA &amp; CONFLUENCE &middot; GPLv3</span>
-                  <span class="min-w-0 rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    v1.0.0
-                  </span>
-                </div>
-                <h4 class="min-w-0 break-words font-display text-xl font-bold text-[#ECF0F8]">
-                  Atlassian MCP Bridge
-                </h4>
-              </div>
-
-              <div class="mt-4 grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-white/[0.06] bg-[#090B10] p-3 font-mono text-xs sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-amber-400 tabular-nums">13 Tools</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">+ attachment CLI</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-emerald-400 tabular-nums">ADF &harr; MD</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Bidirectional sync</div>
-                </div>
-                <div class="min-w-0 rounded-lg border border-white/[0.06] bg-[#10141E] p-2.5">
-                  <div class="font-bold text-sky-400 tabular-nums">Read-Back</div>
-                  <div class="mt-0.5 text-[11px] text-[#9BA4B8]">Truncation &amp; stale guard</div>
-                </div>
-              </div>
-
-              <p class="mt-4 text-sm leading-relaxed text-[#9BA4B8]">
-                Local STDIO server connecting Jira epics and Confluence specs directly to coding and QA tools without silent body truncation, stale page overwrites, or hand-copied ticket drift, backed by a hard read-only toggle.
-              </p>
-
-              <div class="mt-auto flex min-w-0 flex-wrap gap-3 pt-4 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-amber-400 hover:underline"
-                >
-                  atlassian-mcp-bridge &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge/releases/latest`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  v1.0.0 release &nearr;
-                </a>
-              </div>
-            </article>
-          </div>
+          <a
+            href={SITE_CONFIG.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[40px] items-center gap-1.5 font-mono text-[13px] font-semibold text-amber-400 hover:underline"
+          >
+            Full History on LinkedIn &nearr;
+          </a>
         </div>
 
-        <!-- Secondary Compact Grid: Personal & Hardware Systems -->
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#9BA4B8]">
-              Personal &amp; Hardware Systems
-            </h3>
-            <span class="font-mono text-[11px] text-[#8290A6]">Wearables &middot; Automotive &middot; Linux &middot; Android</span>
-          </div>
+        <!-- Clean Vertical Timeline Spine -->
+        <div class="relative space-y-5 pl-6 sm:pl-9">
+          <div
+            aria-hidden="true"
+            class="absolute top-3 bottom-3 left-2 w-px bg-gradient-to-b from-emerald-400 via-sky-400 to-amber-400 opacity-35 sm:left-3"
+          ></div>
 
-          <div class="grid gap-5 md:grid-cols-2">
-            <!-- Secondary 1: Watch Companion & Watchface Toolkit -->
-            <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5">
-              <div class="min-w-0 space-y-2">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-emerald-400">KOTLIN &middot; PYTHON &middot; AGPL/GPLv3</span>
-                  <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    v0.3.4 / v1.0.0
-                  </span>
+          {PROFILE_DATA.career.map((item) => {
+            const dotStyle =
+              item.accent === "emerald"
+                ? "bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.75)]"
+                : item.accent === "sky"
+                  ? "bg-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.75)]"
+                  : "bg-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.75)]";
+            const periodColor =
+              item.accent === "emerald"
+                ? "text-emerald-400"
+                : item.accent === "sky"
+                  ? "text-sky-400"
+                  : "text-amber-400";
+
+            return (
+              <article class="relative" data-reveal>
+                <span
+                  aria-hidden="true"
+                  class={`absolute top-2 -left-[21px] h-3 w-3 rounded-full sm:-left-[29px] ${dotStyle}`}
+                ></span>
+
+                <div class="space-y-2.5 rounded-2xl border border-white/[0.08] bg-[#0B0F18]/80 p-4 sm:p-6">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class={`font-mono text-[13px] font-bold tracking-wider uppercase tabular-nums ${periodColor}`}>
+                      {item.period} · {item.location}
+                    </span>
+                    <span class="font-mono text-[13px] text-[#8B99B0]">{item.org}</span>
+                  </div>
+
+                  <h3 class="font-display text-lg font-bold text-[#F3F6FC] sm:text-xl">
+                    {item.role} <span class="font-normal text-[#CED6E4]">&middot; {item.headline}</span>
+                  </h3>
+
+                  {item.links && (
+                    <div class="flex flex-wrap gap-4 font-mono text-[13px]">
+                      {item.links.map((lnk) => (
+                        <a
+                          href={lnk.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-semibold text-emerald-400 hover:underline"
+                        >
+                          {lnk.label} &nearr;
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
+                  <details class="spec-drawer rounded-xl border border-white/[0.07] bg-[#07090E]/85 px-4 py-2 text-sm">
+                    <summary class="flex items-center justify-between gap-2 font-mono text-[13px] font-medium text-[#CED6E4]">
+                      <span>+ Role scope &amp; verified outcomes</span>
+                      <span class="drawer-plus font-mono text-base text-[#8B99B0]" aria-hidden="true">
+                        +
+                      </span>
+                    </summary>
+                    <div class="mt-3 space-y-3 border-t border-white/[0.07] pt-3">
+                      <p class="text-sm text-[#CED6E4]">{item.concise}</p>
+                      <ul class="space-y-2 text-sm leading-relaxed text-[#CED6E4]">
+                        {item.highlights.map((bullet) => (
+                          <li class="flex items-start gap-2.5">
+                            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-xs text-[#9BA4B8]">
+                        {item.tags.map((tag) => (
+                          <span class="rounded-md border border-white/[0.08] bg-[#0B0F18] px-2.5 py-1">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </details>
                 </div>
-                <h4 class="min-w-0 break-words font-display text-lg font-bold text-[#ECF0F8]">
-                  Watch Companion &amp; Xiaomi Watchface Toolkit
-                </h4>
+              </article>
+            );
+          })}
+
+          <!-- Compact Academic Foundation Crest -->
+          <div class="relative flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/20 bg-[#0B0F18]/65 px-5 py-3.5" data-reveal>
+            <span
+              aria-hidden="true"
+              class="absolute top-5 -left-[21px] h-2.5 w-2.5 rounded-full bg-emerald-300 sm:-left-[28px]"
+            ></span>
+            <div>
+              <span class="font-mono text-xs font-semibold tracking-wider text-emerald-400 uppercase">
+                Academic Foundation
+              </span>
+              <div class="font-display text-base font-bold text-[#F3F6FC]">
+                BS Accounting &amp; Finance
               </div>
-
-              <div class="mt-3 grid min-w-0 grid-cols-3 items-center gap-3 rounded-xl border border-white/[0.06] bg-[#090B10] p-2.5">
-                <img
-                  src="/assets/projects/wc_today.webp"
-                  alt="Watch Companion Today biometric dashboard"
-                  loading="lazy"
-                  class="mx-auto max-h-32 min-w-0 rounded-lg border border-white/10 object-contain"
-                />
-                <img
-                  src="/assets/projects/showcase_faces.webp"
-                  alt="Custom OLED watchface pack"
-                  loading="lazy"
-                  class="col-span-2 mx-auto max-h-28 w-full min-w-0 rounded-lg border border-white/10 object-contain"
-                />
-              </div>
-
-              <p class="mt-3 text-sm leading-relaxed text-[#9BA4B8]">
-                Rootless Health Connect dashboard, custom watchface compiler fixer for Redmi Watch 5 Lite, and Gadgetbridge Bluetooth SPP patches freeing wearables from vendor cloud lock-in.
-              </p>
-
-              <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/watch-companion`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-emerald-400 hover:underline"
-                >
-                  watch-companion &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/xiaomi-watchface-toolkit`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-sky-400 hover:underline"
-                >
-                  xiaomi-watchface-toolkit &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/Gadgetbridge`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  Gadgetbridge fork &nearr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Secondary 2: SolarShift Live, Zong Pill & AI Memory -->
-            <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5">
-              <div class="min-w-0 space-y-2">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-sky-400">KDE PLASMA 6 &middot; GLSL &middot; ANDROID</span>
-                  <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    GPLv3
-                  </span>
-                </div>
-                <h4 class="min-w-0 break-words font-display text-lg font-bold text-[#ECF0F8]">
-                  SolarShift Live, Zong Pill &amp; AI Memory
-                </h4>
-              </div>
-
-              <div class="mt-3 grid min-w-0 grid-cols-3 items-center gap-3 rounded-xl border border-white/[0.06] bg-[#090B10] p-2.5">
-                <img
-                  src="/assets/projects/solarshift-seasons-preview.webp"
-                  alt="SolarShift Live KDE Plasma seasonal shader preview"
-                  loading="lazy"
-                  class="col-span-2 max-h-32 w-full min-w-0 rounded-lg border border-white/10 object-cover"
-                />
-                <img
-                  src="/assets/projects/zong_main.webp"
-                  alt="Zong Pill minimal Android carrier widget"
-                  loading="lazy"
-                  class="mx-auto max-h-32 min-w-0 rounded-lg border border-white/10 object-contain"
-                />
-              </div>
-
-              <p class="mt-3 text-sm leading-relaxed text-[#9BA4B8]">
-                Solar-elevation KDE Plasma 6 wallpaper shaders, a minimal Android quick-settings carrier usage pill, and WAL-safe SQLite FTS5 session memory sync across Linux workstations.
-              </p>
-
-              <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/solarshift-live`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-sky-400 hover:underline"
-                >
-                  solarshift-live &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/zong-pill`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-emerald-400 hover:underline"
-                >
-                  zong-pill &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/agy-sync-distill`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  agy-sync-distill &nearr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Secondary 3: 2004 Santro Headunit Kernel & Clean-Gain DSP -->
-            <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5">
-              <div class="min-w-0 space-y-2">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-amber-400">ARM LINUX KERNEL &middot; HARDWARE DSP</span>
-                  <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    GPLv2 / GPLv3
-                  </span>
-                </div>
-                <h4 class="min-w-0 break-words font-display text-lg font-bold text-[#ECF0F8]">
-                  2004 Santro Headunit Kernel &amp; Clean-Gain DSP
-                </h4>
-              </div>
-
-              <p class="mt-3 text-sm leading-relaxed text-[#9BA4B8]">
-                Kernel module clearing stuck PMIC ACC sleep flags on aftermarket MT8163 headunits to end ignition bootloops, paired with a zero-libc I2C CD3313 preamp attenuation tool (-18 dB clean gain) and custom cockpit UI.
-              </p>
-
-              <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/mt8163-headunit-toolkit`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-amber-400 hover:underline"
-                >
-                  mt8163-headunit-toolkit &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/StradaOS`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  StradaOS fork &nearr;
-                </a>
-              </div>
-            </article>
-
-            <!-- Secondary 4: Multi-Seat Linux Gaming & Voiceprint Gate -->
-            <article class="hairline-card flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-5">
-              <div class="min-w-0 space-y-2">
-                <div class="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <span class="min-w-0 break-words font-mono text-xs text-emerald-400">C / PIPEWIRE &middot; STREAMING &middot; P2P</span>
-                  <span class="rounded border border-white/10 bg-[#090B10] px-2 py-0.5 font-mono text-[11px] text-[#9BA4B8]">
-                    GPLv3
-                  </span>
-                </div>
-                <h4 class="min-w-0 break-words font-display text-lg font-bold text-[#ECF0F8]">
-                  Multi-Seat Linux Gaming &amp; Voiceprint Gate
-                </h4>
-              </div>
-
-              <p class="mt-3 text-sm leading-relaxed text-[#9BA4B8]">
-                <code class="font-mono text-xs text-[#ECF0F8]">LD_PRELOAD</code> input isolation and Ryzen CCX core pinning for concurrent Sunshine/Moonlight seats, a PipeWire C LADSPA + Python/ONNX speaker gate, and a tiny Android TV Wi-Fi P2P silencer.
-              </p>
-
-              <div class="mt-4 flex min-w-0 flex-wrap gap-3 font-mono text-xs">
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/sunshine-multiseat-guard`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-emerald-400 hover:underline"
-                >
-                  sunshine-multiseat-guard &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/voiceprint-gate`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-sky-400 hover:underline"
-                >
-                  voiceprint-gate &nearr;
-                </a>
-                <a
-                  href={`${SITE_CONFIG.githubUrl}/tv-p2p-quiet`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="min-w-0 break-words text-[#9BA4B8] hover:text-[#ECF0F8]"
-                >
-                  tv-p2p-quiet &nearr;
-                </a>
-              </div>
-            </article>
+            </div>
+            <span class="font-mono text-[13px] text-[#9BA4B8]">
+              IBA Karachi
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 05: BEYOND THE SCREEN -->
-    <section id="human" class="scroll-mt-24 border-b border-white/[0.08] py-16 sm:py-24">
-      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
-        <div class="max-w-3xl space-y-3">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-            05 · Beyond the Screen
+    <StoryBridge
+      accent="golden"
+      variant="center"
+      handoff="Tools change fast, yet the habits underneath stay steady. Here is life off the screens."
+    />
+
+    <!-- BEAT 7: BEYOND THE SCREEN -->
+    <section id="human" class="scroll-mt-24 relative story-wash-golden py-8 sm:py-11">
+      <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 sm:px-6">
+        <div class="max-w-2xl space-y-2" data-reveal>
+          <span class="font-mono text-[13px] font-semibold tracking-wider text-amber-400 uppercase">
+            06 · Beyond the Screen
           </span>
-          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#F3F6FC] sm:text-4xl">
             The Human Behind @small2cats
           </h2>
-          <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Rescued cats, a private GPU link built for a childhood friend, quiet barbell sessions at home, and a 2004 hatchback kept running for 16 years.
+          <p class="max-w-[54ch] text-base leading-relaxed text-[#CED6E4] sm:text-[17px]">
+            Rescued cats, a private GPU link for a friend, home rack iron, and 16 years with one 2004 hatchback.
           </p>
         </div>
 
-        <HumanSection />
+        <HumanSection client:visible />
       </div>
     </section>
 
-    <!-- SECTION 06: WORK TOGETHER & CONTACT -->
-    <section id="contact" class="scroll-mt-24 bg-[#0B0E14]/70 py-16 sm:py-24">
-      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:gap-10 sm:px-6">
-        <div class="max-w-3xl space-y-3">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
-            06 · Work Together
+    <StoryBridge
+      accent="sky"
+      variant="center"
+      handoff="Ready to build trading, treasury, or AI-assisted software that holds up? Let's talk."
+    />
+
+    <!-- BEAT 8: THE CLIMAX -->
+    <section id="contact" class="scroll-mt-24 relative story-wash-climax py-12 sm:py-16">
+      <div class="mx-auto flex max-w-4xl flex-col items-center gap-7 px-4 text-center sm:px-6">
+        <div class="space-y-3" data-reveal>
+          <span class="font-mono text-[13px] font-semibold tracking-wider text-amber-400 uppercase">
+            07 · Work Together
           </span>
-          <h2 class="font-display text-3xl font-extrabold tracking-tight text-[#ECF0F8] sm:text-4xl">
-            Open to Product Leadership &amp; Select Advisory
+          <h2 class="font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold leading-[1.08] tracking-tight text-[#F3F6FC]">
+            Ready to Ship Something That Holds Up at Market Open?
           </h2>
-          <p class="text-base leading-relaxed text-[#9BA4B8]">
-            Looking primarily for full-time Product and Platform Leadership roles in trading, derivatives, or bank treasury systems (remote from UTC+5 with EU &amp; US-East overlap), alongside focused advisory and prototyping engagements.
+          <p class="mx-auto max-w-[52ch] text-base leading-relaxed text-[#CED6E4] sm:text-lg">
+            Open to full-time remote Product &amp; Platform Leadership in trading or treasury systems, plus select advisory.
           </p>
         </div>
 
@@ -1036,25 +400,51 @@ import { SITE_CONFIG } from "../config/site";
     </section>
   </main>
 
-  <footer class="border-t border-white/[0.08] bg-[#090B10] py-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#8290A6] sm:flex-row sm:items-center sm:px-6">
+  <!-- Subtle Floating Reach-Out Pill (Appears After Hero, Hides at Contact Climax) -->
+  <aside
+    id="floating-cta"
+    data-visible="false"
+    aria-label="Quick contact shortcuts"
+    class="fixed right-4 bottom-4 z-40 hidden items-center gap-2 rounded-full border border-white/15 bg-[#0B0F18]/90 px-3.5 py-2 shadow-[0_12px_36px_rgba(0,0,0,0.65)] backdrop-blur-md sm:flex"
+  >
+    <span class="font-mono text-xs font-semibold text-[#CED6E4]">Umer</span>
+    <a
+      href={`mailto:${SITE_CONFIG.email}`}
+      class="rounded-full bg-amber-500 px-3 py-1 font-mono text-[11px] font-bold text-slate-950 transition hover:bg-amber-400"
+    >
+      Email
+    </a>
+    <a
+      href={SITE_CONFIG.linkedinUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 font-mono text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/25"
+    >
+      LinkedIn
+    </a>
+  </aside>
+
+  <footer class="relative z-10 border-t border-white/[0.08] bg-[#07090E] py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-[13px] text-[#8B99B0] sm:flex-row sm:items-center sm:px-6">
       <div class="font-mono">
         Built by {SITE_CONFIG.name} &middot; Karachi, PK (UTC+5 &middot; EU &amp; US-East Overlap)
       </div>
-      <div class="flex flex-wrap items-center gap-4 font-mono">
-        <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#ECF0F8]">
+      <div class="flex flex-wrap items-center gap-5 font-mono">
+        <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#F3F6FC]">
           GitHub
         </a>
-        <a href={SITE_CONFIG.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#ECF0F8]">
+        <a href={SITE_CONFIG.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[#F3F6FC]">
           LinkedIn
         </a>
-        <a href={`mailto:${SITE_CONFIG.email}`} class="hover:text-[#ECF0F8]">
+        <a href={`mailto:${SITE_CONFIG.email}`} class="hover:text-[#F3F6FC]">
           {SITE_CONFIG.email}
-        </a>
-        <a href="/llms.txt" class="hover:text-[#ECF0F8]">
-          llms.txt
         </a>
       </div>
     </div>
   </footer>
 </Layout>
+
+<script>
+  import { initStoryMotion } from "../scripts/storyMotion";
+  initStoryMotion();
+</script>

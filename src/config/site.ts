@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   linkedinUrl: "https://www.linkedin.com/in/ufb",
   title: "Umer Farooq Baig — Product Lead, Trading & Treasury Systems",
   description:
-    "Product Lead (IBA Finance) with 7+ years in bank treasury (HBL Infinity, Symphony) and equities/options OMS/EMS, plus live Rust/WASM tools.",
+    "Product Lead (IBA Finance) with ~5 yrs bank treasury (HBL Infinity, Symphony) and 2+ yrs equities/options OMS/EMS, plus live Rust/WASM tools.",
   ogImage: "/og-card.png",
   apps: {
     greeks: "/apps/greeks/",
