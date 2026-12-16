@@ -34,7 +34,7 @@ const GUIDED_STEPS: GuidedStep[] = [
   },
   {
     id: "margin",
-    label: "3. Reg T vs. TIMS",
+    label: "3. Reg T vs. TIMS-Style",
     greeks: "scenario",
     payoff: "margin",
     mobileTab: "payoff",
@@ -54,41 +54,6 @@ const MOBILE_TABS: {
   { id: "surface", label: "Vol Surface", app: "greeks", param: "surface" },
 ];
 
-const SPEED_BARS = [
-  {
-    id: "single-bsm",
-    label: "Single BSM IV + 11 Greeks",
-    nativeText: "833 ns",
-    browserText: "3.18 µs",
-    nativePct: 16,
-    browserPct: 48,
-  },
-  {
-    id: "chain-500",
-    label: "500-Contract BSM Chain",
-    nativeText: "137 µs (8T)",
-    browserText: "929 µs (1T)",
-    nativePct: 26,
-    browserPct: 68,
-  },
-  {
-    id: "ic-sweep",
-    label: "4-Leg IC Expiration Sweep",
-    nativeText: "68 ns",
-    browserText: "9.89 µs",
-    nativePct: 8,
-    browserPct: 38,
-  },
-  {
-    id: "ic-full",
-    label: "Full 4-Leg IC Report + Margin",
-    nativeText: "2.32 ms",
-    browserText: "3.87 ms",
-    nativePct: 58,
-    browserPct: 92,
-  },
-];
-
 export const LiveTradingDesk: React.FC = () => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const greeksDesktopRef = useRef<HTMLIFrameElement | null>(null);
@@ -97,6 +62,10 @@ export const LiveTradingDesk: React.FC = () => {
   const payoffMobileRef = useRef<HTMLIFrameElement | null>(null);
 
   const [hydrated, setHydrated] = useState(false);
+  const [greeksLoaded, setGreeksLoaded] = useState(false);
+  const [payoffLoaded, setPayoffLoaded] = useState(false);
+  const [mobilePayoffLoaded, setMobilePayoffLoaded] = useState(false);
+  const [mobileGreeksLoaded, setMobileGreeksLoaded] = useState(false);
   const [mobileInteractive, setMobileInteractive] = useState(false);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
@@ -183,9 +152,17 @@ export const LiveTradingDesk: React.FC = () => {
   };
 
   const currentMobile = MOBILE_TABS.find((t) => t.id === mobileTab) ?? MOBILE_TABS[0];
+  const featuredBenchmarks = PROFILE_DATA.benchmarks.rows.filter((r) => r.featured);
 
   return (
     <div ref={containerRef} className="flex min-w-0 flex-col gap-5">
+      {/* Unambiguous Reference Prototype Disclaimer Chip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-500/20 bg-[#0B0F18]/90 px-4 py-2 font-mono text-[13px] text-[#CED6E4]">
+        <span>
+          <strong className="text-sky-300">Reference Prototypes · Synthetic Inputs</strong> (Not a Production Risk Engine)
+        </span>
+      </div>
+
       {/* Guided Exploration Bar + Discreet Full-Terminal Launch */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0B0F18]/85 px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Guided live lab scenarios">
@@ -195,9 +172,10 @@ export const LiveTradingDesk: React.FC = () => {
               <button
                 key={step.id}
                 type="button"
+                aria-pressed={selected}
                 onClick={() => applyGuide(step)}
                 data-testid={`guide-${step.id}`}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-[13px] font-semibold transition ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-[13px] font-semibold transition ${
                   selected
                     ? "bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/50"
                     : "border border-white/[0.08] bg-[#07090E] text-[#9BA4B8] hover:text-[#F3F6FC]"
@@ -219,13 +197,13 @@ export const LiveTradingDesk: React.FC = () => {
           </span>
           <a
             href={SITE_CONFIG.apps.greeks}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/10 bg-[#07090E] px-2.5 py-1 text-[#CED6E4] transition hover:border-emerald-400/50 hover:text-emerald-300"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-white/10 bg-[#07090E] px-3 py-1.5 text-[#CED6E4] transition hover:border-emerald-400/50 hover:text-emerald-300"
           >
             Full Greeks <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
           <a
             href={SITE_CONFIG.apps.payoff}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/10 bg-[#07090E] px-2.5 py-1 text-[#CED6E4] transition hover:border-sky-400/50 hover:text-sky-300"
+            className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-white/10 bg-[#07090E] px-3 py-1.5 text-[#CED6E4] transition hover:border-sky-400/50 hover:text-sky-300"
           >
             Full Payoff <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
@@ -242,9 +220,9 @@ export const LiveTradingDesk: React.FC = () => {
               <span className="font-display text-sm font-bold text-[#F3F6FC]">
                 Options Greeks Engine
               </span>
-              <span className="font-mono text-[11px] text-emerald-400">v1.0.3</span>
+              <span className="font-mono text-[13px] text-emerald-400">v1.0.3</span>
             </div>
-            <div className="flex flex-wrap items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Options Greeks views">
               {(
                 [
                   { id: "chain", label: "Chain" },
@@ -256,8 +234,10 @@ export const LiveTradingDesk: React.FC = () => {
                 <button
                   key={v.id}
                   type="button"
+                  role="tab"
+                  aria-selected={greeksView === v.id}
                   onClick={() => switchGreeksDesktop(v.id)}
-                  className={`rounded-md px-2 py-1 font-mono text-[11px] transition ${
+                  className={`min-h-[36px] rounded-md px-2.5 py-1 font-mono text-[13px] transition ${
                     greeksView === v.id
                       ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40"
                       : "text-[#8B99B0] hover:text-[#F3F6FC]"
@@ -269,36 +249,49 @@ export const LiveTradingDesk: React.FC = () => {
             </div>
           </div>
 
-          <div className="relative h-[420px] w-full bg-[#07090D]">
-            {hydrated && isDesktop ? (
+          <div className="relative h-[395px] w-full bg-[#07090D]">
+            {/* Keep preview visible until iframe onLoad eliminates black flash */}
+            {(!hydrated || !greeksLoaded) && (
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#07090D] p-6 text-center">
+                <img
+                  src="/assets/projects/greeks_desk_preview.webp"
+                  width={1600}
+                  height={1000}
+                  alt="Options Greeks Engine Preview"
+                  className="mb-3 max-h-[340px] w-auto rounded-lg border border-white/10 object-contain opacity-80"
+                />
+                {hydrated && isDesktop ? (
+                  <span className="rounded-lg border border-emerald-400/35 bg-[#0B0F18]/90 px-3 py-1.5 font-mono text-xs font-medium text-emerald-300">
+                    Loading Rust + WASM terminal…
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setHydrated(true)}
+                    className="min-h-[40px] rounded-lg bg-emerald-500 px-4 py-2 font-mono text-xs font-semibold text-slate-950"
+                  >
+                    Load Interactive WASM Terminal
+                  </button>
+                )}
+              </div>
+            )}
+            {hydrated && isDesktop && (
               <iframe
                 ref={greeksDesktopRef}
                 title="Live Options Greeks Engine Terminal"
                 src={`${SITE_CONFIG.apps.greeks}?widget=chain&embed=1`}
-                onLoad={() =>
+                onLoad={() => {
+                  setGreeksLoaded(true);
                   greeksDesktopRef.current?.contentWindow?.postMessage(
                     { type: "host:set-widget", widget: greeksView },
                     "*"
-                  )
-                }
-                className="h-full w-full border-0"
+                  );
+                }}
+                className={`h-full w-full border-0 transition-opacity duration-300 ${
+                  greeksLoaded ? "opacity-100" : "opacity-0"
+                }`}
                 loading="lazy"
               />
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-                <img
-                  src="/assets/projects/greeks_desk_preview.webp"
-                  alt="Options Greeks Engine Preview"
-                  className="mb-3 max-h-[370px] rounded-lg border border-white/10 object-contain opacity-75"
-                />
-                <button
-                  type="button"
-                  onClick={() => setHydrated(true)}
-                  className="rounded-lg bg-emerald-500 px-4 py-2 font-mono text-xs font-semibold text-slate-950"
-                >
-                  Load Interactive WASM Terminal
-                </button>
-              </div>
             )}
           </div>
         </div>
@@ -311,9 +304,9 @@ export const LiveTradingDesk: React.FC = () => {
               <span className="font-display text-sm font-bold text-[#F3F6FC]">
                 Options Payoff Studio
               </span>
-              <span className="font-mono text-[11px] text-sky-400">v1.1.1</span>
+              <span className="font-mono text-[13px] text-sky-400">v1.1.1</span>
             </div>
-            <div className="flex flex-wrap items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Options Payoff views">
               {(
                 [
                   { id: "payoff-chart", label: "Curve" },
@@ -325,8 +318,10 @@ export const LiveTradingDesk: React.FC = () => {
                 <button
                   key={w.id}
                   type="button"
+                  role="tab"
+                  aria-selected={payoffWidget === w.id}
                   onClick={() => switchPayoffDesktop(w.id)}
-                  className={`rounded-md px-2 py-1 font-mono text-[11px] transition ${
+                  className={`min-h-[36px] rounded-md px-2.5 py-1 font-mono text-[13px] transition ${
                     payoffWidget === w.id
                       ? "bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/40"
                       : "text-[#8B99B0] hover:text-[#F3F6FC]"
@@ -338,36 +333,48 @@ export const LiveTradingDesk: React.FC = () => {
             </div>
           </div>
 
-          <div className="relative h-[420px] w-full bg-[#07090D]">
-            {hydrated && isDesktop ? (
+          <div className="relative h-[395px] w-full bg-[#07090D]">
+            {(!hydrated || !payoffLoaded) && (
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#07090D] p-6 text-center">
+                <img
+                  src="/assets/projects/payoff_desk_preview.webp"
+                  width={2880}
+                  height={1840}
+                  alt="Options Payoff Studio Preview"
+                  className="mb-3 max-h-[340px] w-auto rounded-lg border border-white/10 object-contain opacity-80"
+                />
+                {hydrated && isDesktop ? (
+                  <span className="rounded-lg border border-sky-400/35 bg-[#0B0F18]/90 px-3 py-1.5 font-mono text-xs font-medium text-sky-300">
+                    Loading Rust + WASM terminal…
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setHydrated(true)}
+                    className="min-h-[40px] rounded-lg bg-sky-500 px-4 py-2 font-mono text-xs font-semibold text-slate-950"
+                  >
+                    Load Interactive WASM Terminal
+                  </button>
+                )}
+              </div>
+            )}
+            {hydrated && isDesktop && (
               <iframe
                 ref={payoffDesktopRef}
                 title="Live Options Payoff Studio Terminal"
                 src={`${SITE_CONFIG.apps.payoff}?widget=payoff-chart&embed=1`}
-                onLoad={() =>
+                onLoad={() => {
+                  setPayoffLoaded(true);
                   payoffDesktopRef.current?.contentWindow?.postMessage(
                     { type: "host:set-widget", widget: payoffWidget },
                     "*"
-                  )
-                }
-                className="h-full w-full border-0"
+                  );
+                }}
+                className={`h-full w-full border-0 transition-opacity duration-300 ${
+                  payoffLoaded ? "opacity-100" : "opacity-0"
+                }`}
                 loading="lazy"
               />
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center p-6 text-center">
-                <img
-                  src="/assets/projects/payoff_desk_preview.webp"
-                  alt="Options Payoff Studio Preview"
-                  className="mb-3 max-h-[370px] rounded-lg border border-white/10 object-contain opacity-75"
-                />
-                <button
-                  type="button"
-                  onClick={() => setHydrated(true)}
-                  className="rounded-lg bg-sky-500 px-4 py-2 font-mono text-xs font-semibold text-slate-950"
-                >
-                  Load Interactive WASM Terminal
-                </button>
-              </div>
             )}
           </div>
         </div>
@@ -375,13 +382,19 @@ export const LiveTradingDesk: React.FC = () => {
 
       {/* Mobile & Tablet Clean Tabbed Frame (<1024px) */}
       <div className="overflow-hidden rounded-2xl border border-white/[0.10] bg-[#0B0F18]/90 lg:hidden">
-        <div className="grid grid-cols-2 gap-1.5 border-b border-white/[0.08] bg-[#090C14] p-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:px-3">
+        <div
+          role="tablist"
+          aria-label="Mobile trading terminal views"
+          className="grid grid-cols-2 gap-1.5 border-b border-white/[0.08] bg-[#090C14] p-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2 sm:px-3"
+        >
           {MOBILE_TABS.map((tab) => {
             const active = tab.id === mobileTab;
             return (
               <button
                 key={tab.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => switchMobileTab(tab.id)}
                 className={`inline-flex min-h-[40px] min-w-0 items-center justify-center rounded-lg px-3 py-1.5 font-mono text-xs font-medium transition ${
                   active
@@ -397,14 +410,14 @@ export const LiveTradingDesk: React.FC = () => {
 
         {mobileInteractive && (
           <div className="mb-2 flex min-w-0 items-center justify-between gap-2 rounded-lg border border-white/[0.08] bg-[#090C14] px-3 py-2 lg:hidden">
-            <span className="min-w-0 font-mono text-[11px] font-medium text-emerald-300">
+            <span className="min-w-0 font-mono text-xs font-medium text-emerald-300">
               Live Desk Unlocked
             </span>
             <button
               type="button"
               onClick={() => setMobileInteractive(false)}
               data-testid="lab-lock-btn"
-              className="inline-flex min-h-[34px] shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#0E131D] px-3 py-1.5 font-mono text-[11px] font-semibold text-[#F3F6FC] transition hover:border-amber-400/50 hover:text-amber-300"
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center rounded-lg border border-white/20 bg-[#0E131D] px-3 py-1.5 font-mono text-xs font-semibold text-[#F3F6FC] transition hover:border-amber-400/50 hover:text-amber-300"
             >
               Exit Interaction
             </button>
@@ -433,19 +446,42 @@ export const LiveTradingDesk: React.FC = () => {
             <div
               className={`absolute inset-0 ${mobileInteractive ? "" : "pointer-events-none lg:pointer-events-auto"}`}
             >
+              {((currentMobile.app === "payoff" && !mobilePayoffLoaded) ||
+                (currentMobile.app === "greeks" && !mobileGreeksLoaded)) && (
+                <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#07090D] p-5 text-center">
+                  <img
+                    src={
+                      currentMobile.app === "greeks"
+                        ? "/assets/projects/greeks_desk_preview.webp"
+                        : "/assets/projects/payoff_desk_preview.webp"
+                    }
+                    width={currentMobile.app === "greeks" ? 1600 : 2880}
+                    height={currentMobile.app === "greeks" ? 1000 : 1840}
+                    alt="Interactive Rust/WASM Trading Preview"
+                    className="mb-3 max-h-[290px] w-auto rounded-lg border border-white/10 object-contain opacity-80"
+                  />
+                  <span className="rounded-lg border border-sky-400/35 bg-[#0B0F18]/90 px-3 py-1.5 font-mono text-xs font-medium text-sky-300">
+                    Loading Rust + WASM terminal…
+                  </span>
+                </div>
+              )}
+
               {mountedMobileApps.payoff && (
                 <iframe
                   ref={payoffMobileRef}
                   title="Interactive Options Payoff Studio"
                   src={`${SITE_CONFIG.apps.payoff}?widget=payoff-chart&embed=1`}
                   onLoad={() => {
+                    setMobilePayoffLoaded(true);
                     payoffMobileRef.current?.contentWindow?.postMessage(
                       { type: "host:set-widget", widget: latestMobileParamRef.current.payoff },
                       "*"
                     );
                   }}
                   className={
-                    currentMobile.app === "payoff" ? "block h-full w-full border-0" : "hidden"
+                    currentMobile.app === "payoff"
+                      ? `block h-full w-full border-0 transition-opacity duration-300 ${mobilePayoffLoaded ? "opacity-100" : "opacity-0"}`
+                      : "hidden"
                   }
                   loading="lazy"
                 />
@@ -456,13 +492,16 @@ export const LiveTradingDesk: React.FC = () => {
                   title="Interactive Options Greeks Engine"
                   src={`${SITE_CONFIG.apps.greeks}?widget=chain&embed=1`}
                   onLoad={() => {
+                    setMobileGreeksLoaded(true);
                     greeksMobileRef.current?.contentWindow?.postMessage(
                       { type: "host:set-widget", widget: latestMobileParamRef.current.greeks },
                       "*"
                     );
                   }}
                   className={
-                    currentMobile.app === "greeks" ? "block h-full w-full border-0" : "hidden"
+                    currentMobile.app === "greeks"
+                      ? `block h-full w-full border-0 transition-opacity duration-300 ${mobileGreeksLoaded ? "opacity-100" : "opacity-0"}`
+                      : "hidden"
                   }
                   loading="lazy"
                 />
@@ -472,8 +511,10 @@ export const LiveTradingDesk: React.FC = () => {
             <div className="flex h-full flex-col items-center justify-center p-5 text-center">
               <img
                 src="/assets/projects/payoff_desk_preview.webp"
+                width={2880}
+                height={1840}
                 alt="Interactive Rust/WASM Trading Preview"
-                className="mb-4 max-h-[290px] rounded-lg border border-white/10 object-contain opacity-80"
+                className="mb-4 max-h-[290px] w-auto rounded-lg border border-white/10 object-contain opacity-80"
               />
               <button
                 type="button"
@@ -487,77 +528,77 @@ export const LiveTradingDesk: React.FC = () => {
         </div>
       </div>
 
-      {/* Sleek Visual Speed Bar Chart (Native Rust p50 vs Chrome 159 WASM) */}
+      {/* Honest Two-Tier 1T Native vs 1T Chrome WASM Benchmark Grid */}
       <div className="rounded-2xl border border-white/[0.08] bg-[#0B0F18]/80 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-2.5">
           <div className="flex flex-wrap items-center gap-4 font-mono text-[13px]">
             <span className="font-semibold tracking-wider text-sky-400 uppercase">
-              LATENCY COMPARISON
-            </span>
-            <span className="flex items-center gap-1.5 text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Native Rust
-            </span>
-            <span className="flex items-center gap-1.5 text-sky-300">
-              <span className="h-2 w-2 rounded-full bg-sky-400" /> Browser WASM
+              REPRODUCIBLE BENCHMARKS · 1T NATIVE RUST VS 1T CHROME WASM
             </span>
           </div>
-          <span className="font-mono text-[13px] text-[#8B99B0]">Linux i7-1165G7</span>
+          <span className="font-mono text-[13px] text-[#8B99B0]">Linux x86_64 · i7-1165G7</span>
         </div>
 
-        <div className="mt-3.5 grid gap-3 md:grid-cols-2">
-          {SPEED_BARS.map((bar) => (
-            <div key={bar.id} className="space-y-2 rounded-xl border border-white/[0.06] bg-[#07090E] p-3">
-              <div className="font-display text-sm font-semibold text-[#F3F6FC]">{bar.label}</div>
+        <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredBenchmarks.map((row) => (
+            <div key={row.id} className="space-y-2 rounded-xl border border-white/[0.06] bg-[#07090E] p-3">
+              <div className="font-display text-sm font-semibold text-[#F3F6FC]">{row.label}</div>
               <div className="space-y-1.5 font-mono text-[13px] tabular-nums">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-14 shrink-0 text-[#8B99B0]">Native</span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                    <div className="h-full rounded-full bg-emerald-400" style={{ width: `${bar.nativePct}%` }} />
-                  </div>
-                  <span className="w-24 shrink-0 text-right font-bold text-emerald-400">{bar.nativeText}</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-[#9BA4B8]">Native p50</span>
+                  <span className="font-bold text-emerald-400">{row.nativeP50}</span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="w-14 shrink-0 text-[#8B99B0]">WASM</span>
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                    <div className="h-full rounded-full bg-sky-400" style={{ width: `${bar.browserPct}%` }} />
-                  </div>
-                  <span className="w-24 shrink-0 text-right font-bold text-sky-300">{bar.browserText}</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1 border-t border-white/[0.05]">
+                  <span className="text-[#9BA4B8]">WASM avg</span>
+                  <span className="font-bold text-sky-300">{row.browserAvg}</span>
                 </div>
               </div>
             </div>
           ))}
         </div>
+
+        <p className="mt-3 font-mono text-[13px] leading-relaxed text-[#9BA4B8]">
+          Native Rust p50 (Criterion, 0 B alloc) excludes JSON; 1T Chrome 159 WASM averages include JS↔WASM JSON (500-chain hits 137 µs on 8T Rayon).
+        </p>
       </div>
 
-      {/* Collapsible Full Two-Tier Benchmark Suite (All 7 Metrics + JSON Links) */}
+      {/* Collapsible Full Two-Tier Benchmark Suite (All 7 Metrics, §5.4 Safeguard & JSON Links) */}
       <details className="spec-drawer rounded-2xl border border-white/[0.08] bg-[#0B0F18]/75 px-5 py-3.5 text-sm text-[#CED6E4]">
         <summary className="flex items-center justify-between gap-3 font-mono text-[13px] font-semibold text-sky-300">
-          <span>+ Full benchmark suite (7 metrics) &amp; GitHub JSON</span>
+          <span>+ Full benchmark suite (7 metrics), §5.4 safeguard &amp; GitHub JSON</span>
           <span className="drawer-plus font-mono text-base text-[#8B99B0]" aria-hidden="true">
             +
           </span>
         </summary>
-        <div className="mt-4 space-y-4 border-t border-white/[0.08] pt-4 text-xs leading-relaxed text-[#9BA4B8]">
+        <div className="mt-4 space-y-4 border-t border-white/[0.08] pt-4 text-[13px] leading-relaxed text-[#9BA4B8]">
           <p>{PROFILE_DATA.benchmarks.environment}</p>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PROFILE_DATA.benchmarks.rows.map((row) => (
               <div key={row.id} className="rounded-xl border border-white/[0.07] bg-[#07090E] p-3">
-                <div className="font-mono text-[11px] font-semibold text-[#F3F6FC]">{row.label}</div>
+                <div className="font-mono text-xs font-semibold text-[#F3F6FC]">{row.label}</div>
                 <div className="mt-2 flex items-baseline justify-between font-mono tabular-nums">
-                  <span className="text-[#8B99B0]">Native p50</span>
-                  <span className="font-bold text-emerald-400">{row.nativeP50}</span>
+                  <span className="text-xs text-[#8B99B0]">Native p50</span>
+                  <span className="text-xs font-bold text-emerald-400">{row.nativeP50}</span>
                 </div>
                 <div className="mt-0.5 flex items-baseline justify-between font-mono tabular-nums">
-                  <span className="text-[#8B99B0]">Browser WASM</span>
-                  <span className="font-bold text-sky-300">{row.browserAvg}</span>
+                  <span className="text-xs text-[#8B99B0]">Browser WASM</span>
+                  <span className="text-xs font-bold text-sky-300">{row.browserAvg}</span>
                 </div>
-                <p className="mt-2 border-t border-white/[0.06] pt-1.5 text-[11px] text-[#8B99B0]">
+                <p className="mt-2 border-t border-white/[0.06] pt-1.5 text-xs text-[#8B99B0]">
                   {row.nativeNote} · {row.browserNote} · {row.detail}
                 </p>
               </div>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-xs">
+            <a
+              href={PROFILE_DATA.benchmarks.safeguardUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-amber-300 hover:underline"
+            >
+              Spec §5.4 Display-vs.-Risk IV Safeguard ↗
+            </a>
             <a
               href="https://github.com/small2cats/options-greeks-engine/blob/main/docs/PERFORMANCE_BENCHMARKS.md"
               target="_blank"

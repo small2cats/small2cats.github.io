@@ -1,89 +1,337 @@
 {
-  "schemaVersion": "2026-12-16",
+  "schemaVersion": "1.0",
+  "lastUpdated": "2026-12-16",
   "person": {
     "name": "Umer Farooq Baig",
     "handle": "small2cats",
-    "role": "Product Lead — Institutional Trading & Treasury Platforms",
-    "education": "Bachelor of Science in Accounting & Finance, Institute of Business Administration (IBA), Karachi",
+    "canonicalTitle": "Product Lead — Institutional Trading & Treasury Platforms",
+    "currentEmployer": "Logiciel Services",
+    "education": "BS Accounting & Finance, Institute of Business Administration (IBA), Karachi (June 2019, CGPA 3.52)",
     "location": "Karachi, Pakistan",
-    "timezone": "UTC+5 (EU & US-East Overlap)",
+    "timezone": "UTC+5 (EU Daytime & US-East Morning Overlap)",
     "email": "umer.f@outlook.com",
     "linkedin": "https://www.linkedin.com/in/ufb",
     "github": "https://github.com/small2cats",
     "website": "https://small2cats.github.io",
+    "resumeUrl": "https://small2cats.github.io/resume.pdf",
     "availability": {
-      "primary": "Full-Time Remote Product & Platform Leadership (Equities/Options OMS/EMS or Treasury)",
-      "secondary": "Focused Advisory & Quantitative / QA Prototyping"
-    }
+      "primary": "Full-time Product Lead / Senior Product Owner roles (remote worldwide or open to global relocation) across institutional trading, equities/options OMS/EMS, and bank treasury",
+      "secondary": "Select advisory, product specifications, and quantitative/QA prototyping"
+    },
+    "provenanceNote": "Employer metrics are anonymized and self-measured; all public repositories are clean-room personal implementations with zero proprietary code or data."
   },
   "career": [
     {
-      "period": "2024–Present",
+      "period": "Oct 2025 – Present",
       "role": "Product Owner",
-      "domain": "Institutional Equities & Options Execution Platform",
+      "organization": "Logiciel Services",
       "location": "Remote (UTC+5)",
-      "scope": [
-        "Order lifecycle, algo behavior, risk checks, margin rules, and market-data flows across equities/options OMS/EMS",
-        "~9,000 granular frontend story acceptance criteria + 26 separate backend FR specs (Risk Engine, Admin, Market Data, Order Engine, synthetic-order algos)",
-        "Direct production feature and bugfix code contributions alongside a 6-developer squad",
-        "SkiaSharp L2 GPU canvas turnaround: 2.4 ms avg / 5 ms p95 tick arrival to canvas draw completion (excl. 60 Hz 16.7 ms scan-out) vs. 250 ms retained-grid backlog",
-        "Automated Claude QA certification loop: 170+ headless UI scripts, 16 lifecycle governance hooks, 13-tool Jira/Confluence MCP bridge, ~20% unattended overnight, -60% QA-caught feature defect rate over ~1 month",
-        "Options Greeks parity specs enforcing display-vs.-risk isolation (§5.4 safeguard)"
+      "headline": "Equities/options OMS/EMS · 2.4 ms L2 GPU canvas & -60% UAT defects",
+      "summary": [
+        "Owns product specifications for order lifecycle, server-side synthetic-order algos, risk checks, margin rules, and market-data flows across a 6-developer squad while contributing direct production fixes and prototypes.",
+        "Championed immediate-mode SkiaSharp 2D GPU canvas rendering (2.4 ms avg / 5 ms p95 draw completion) and an automated Claude QA certification loop (170+ UI checks, -60% UAT/PO-caught defects/feature over ~1 month)."
+      ],
+      "highlights": [
+        "Authored ~9,000 granular acceptance criteria across frontend user stories, plus 26 separate backend FR specs covering Risk Engine, Admin, Market Data, Order Engine, and server-side synthetic-order algorithms.",
+        "Isolated retained-grid UI-thread saturation under 250 ms L2 burst cadences, championed SkiaSharp 2D GPU canvas rendering, and achieved 2.4 ms avg / 5 ms p95 tick arrival to canvas draw completion (excl. 16.7 ms 60 Hz scan-out).",
+        "Built an automated Claude QA certification workflow (170+ headless UI scripts, 13-tool Jira/Confluence MCP bridge, 16 lifecycle hooks) over ~1 month (~20% unattended overnight), cutting UAT/PO-caught defects per delivered feature by 60%.",
+        "Authored clean-room Rust/WASM reference prototypes validating 11-Greek parity and display-vs.-risk isolation (§5.4 safeguard)."
       ]
     },
     {
-      "period": "2024",
-      "role": "Project Manager",
-      "organization": "United Bank Limited (UBL) — Treasury Technology",
-      "location": "Karachi, Pakistan",
-      "scope": [
-        "Stabilized SmartStream Corona institutional reconciliation operations within 1 month",
-        "Fixed-income and Investor Portfolio Securities (IPS) account digitization"
+      "period": "Jul 2024 – Sep 2025",
+      "role": "Manager – Projects & Business Analysis (Product Owner)",
+      "organization": "Jami Partners",
+      "location": "Karachi, PK / Remote",
+      "headline": "Equities/derivatives OMS · 600+ users, 75% MVP in 12 mo, +45% QA",
+      "summary": [
+        "Served as Product Owner, Business Analyst, and interim Project Manager defining end-to-end front-end and back-end specs (order entry, OMS, risk dashboards, WORM compliance/audit hooks, synthetic orders).",
+        "Aligned C-level product roadmap for phased rollout to 600+ institutional users, led an 8-person dev/QA team delivering 75% of MVP in 12 months, and lifted QA coverage 45% via market-structure training."
+      ],
+      "highlights": [
+        "Defined and prioritized core front-end modules (order entry, position management, order capture, risk dashboards, allocations, reporting) and back-end services (OMS, risk controls, compliance hooks, synthetic orders engine).",
+        "Specified compliance and audit requirements including immutable activity logs and WORM/audit-trail hooks.",
+        "Built the product roadmap and secured C-level alignment supporting phased rollout to 600+ institutional users.",
+        "Led an 8-person engineering/QA team delivering 75% of MVP within 12 months under tight resource constraints; ran market-structure training and test-case standardization lifting QA coverage by 45%."
       ]
     },
     {
-      "period": "2019–2024",
-      "role": "Project Manager & Product Manager",
-      "organization": "Habib Bank Limited (HBL) — Treasury & Global Markets",
+      "period": "Apr 2024 – Jul 2024",
+      "role": "Project Manager — Treasury",
+      "organization": "United Bank Limited (UBL)",
+      "location": "Karachi, PK",
+      "headline": "SmartStream Corona reconciliation stabilized in 1 mo · fixed-income & IPS",
+      "summary": [
+        "Re-scoped critical SmartStream Corona institutional reconciliation integrations and restored delivery momentum within 1 month, stabilizing rollout onto a 6-month target.",
+        "Managed treasury technology portfolio focused on fixed-income and Investor Portfolio Securities (IPS) account digitization."
+      ],
+      "highlights": [
+        "Oversaw SmartStream Corona reconciliation integration to reduce manual post-trade reconciliations and improve operational accuracy.",
+        "Re-scoped blocked integrations within 1 month of taking ownership, restoring schedule predictability onto a 6-month target.",
+        "Drove fixed-income and Investor Portfolio Securities (IPS) account digitization across treasury operations."
+      ]
+    },
+    {
+      "period": "Dec 2020 – Apr 2024",
+      "role": "Project Manager — Treasury & Global Markets",
+      "organization": "Habib Bank Limited (HBL)",
       "location": "Pakistan & UAE",
-      "scope": [
-        "Led 30+ treasury initiatives across FX, Fixed Income, Equities, Derivatives, Sales, and ALM",
-        "HBL Infinity® (https://www.hbl.com/business/treasury-and-global-markets/hbl-infinity): Pakistan's first and still the only digital corporate/institutional FX portal (PK & UAE, Refinitiv ETS)",
-        "HBL Symphony® (https://www.hbl.com/business/treasury-and-global-markets/hbl-symphony): Pakistan's first and still the only online government-securities trading platform (T-Bills/PIBs/Floaters, SBP auctions)",
-        "Web-based ALM blotter eliminating regulatory breach risk and Refinitiv DataScope automation saving 35% manual reporting hours",
-        "Cut HBL Islamic digital car-finance approval turnaround by 99% (weeks to same-day); Spot Award recipient"
+      "headline": "30+ treasury initiatives · HBL Infinity®, Symphony®, ALM & -35% reporting",
+      "summary": [
+        "Led 30+ treasury initiatives across FX, Fixed Income, Equities, Derivatives, Sales, and ALM—delivering HBL Infinity® (Pakistan's first live-executable PKR corporate FX portal, PK & UAE) and HBL Symphony® (in-house online GoP fixed-income & SBP auction portal).",
+        "Shipped a real-time LCY/FCY ALM blotter strengthening regulatory breach controls and led a core treasury upgrade (Finastra Fusion Opics / Refinitiv DataScope) cutting manual reporting hours by 35%."
+      ],
+      "highlights": [
+        "Delivered HBL Infinity® (Refinitiv ETS+, PK & UAE), Pakistan's first digital corporate and institutional FX portal providing live executable PKR pricing across spot, forwards, and swaps.",
+        "Delivered HBL Symphony®, HBL's proprietary online government-securities trading portal for T-Bills/PIBs/Floaters, liquidity funding trades, and direct SBP auction bidding.",
+        "Spearheaded a web-based ALM blotter providing real-time LCY & FCY liquidity tracking and regulatory breach controls.",
+        "Directed a core treasury system upgrade (Finastra Fusion Opics, Opics Risk Plus, Refinitiv Deal Tracker & DataScope real-time reporting), cutting manual reporting hours by 35% across front, middle, and back offices."
+      ]
+    },
+    {
+      "period": "Jun 2019 – Nov 2020",
+      "role": "Product Manager — Islamic Banking",
+      "organization": "Habib Bank Limited (HBL)",
+      "location": "Karachi, PK",
+      "headline": "Digital Islamic car finance (-99% TAT), HBL Prestige & Spot Award",
+      "summary": [
+        "Owned Islamic retail finance lines, launching a digital car-finance flow that reduced approval turnaround from weeks to same-day (~99% reduction) and cutting turnaround on an existing consumer product by 40%.",
+        "Designed Shariah-compliant agri-finance and commodity-linked structured products, supported HBL Prestige – Islamic (HNW mobile app), and earned an HBL Spot Award."
+      ],
+      "highlights": [
+        "Launched a digital Islamic car-finance product compressing approval turnaround from weeks to same-day (~99% turnaround reduction).",
+        "Streamlined an existing consumer finance line, cutting approval turnaround time by 40%.",
+        "Designed Shariah-compliant agri-finance and commodity-linked structured investment/financing products.",
+        "Supported creation of HBL Prestige – Islamic (dedicated HNW mobile app and proposition); awarded an HBL Spot Award for identifying a high-value product segment."
       ]
     }
   ],
+  "claimsAndEvidence": [
+    {
+      "claim": "2.4 ms avg / 5 ms p95 L2 GPU canvas draw completion",
+      "scope": "In-process tick arrival to SkiaSharp 2D GPU draw completion; excludes 16.7 ms monitor scan-out at 60 Hz",
+      "provenance": "Self-measured on production-architecture desktop build (Logiciel Services); client platform name anonymized",
+      "sourceUrl": "https://small2cats.github.io/#l2-proof"
+    },
+    {
+      "claim": "-60% UAT/PO-caught defects per delivered feature",
+      "scope": "~1-month before/after rollout on a lean 6-developer squad without dedicated QA; measures pre-release UAT/PO defects (not production incidents)",
+      "provenance": "Self-measured internal delivery metric; clean-room pattern repos published under GPLv3",
+      "sourceUrl": "https://github.com/small2cats/claude-harness-os"
+    },
+    {
+      "claim": "600+ institutional users & 75% MVP in 12 months",
+      "scope": "Equities & derivatives trading platform phased rollout (8-person dev/QA team, +45% QA coverage)",
+      "provenance": "Self-reported delivery scope from Jami Partners tenure (Jul 2024 – Sep 2025)",
+      "sourceUrl": "https://www.linkedin.com/in/ufb"
+    },
+    {
+      "claim": "30+ treasury initiatives including HBL Infinity® & HBL Symphony®",
+      "scope": "FX, Fixed Income, Equities, Derivatives, Sales, and ALM across Pakistan and UAE (Dec 2020 – Apr 2024); Islamic retail banking (Jun 2019 – Nov 2020)",
+      "provenance": "HBL corporate disclosures confirm HBL Infinity® (live executable PKR FX portal) and HBL Symphony® (in-house fixed-income & SBP auction portal)",
+      "sourceUrl": "https://www.linkedin.com/in/ufb"
+    },
+    {
+      "claim": "Options Greeks Engine & Payoff Studio benchmarks",
+      "scope": "Native Rust p50 (Criterion, x86_64 Linux, excl. JSON) vs single-thread Chrome 159 WASM averages (i7-1165G7, incl. JS<->WASM JSON boundary)",
+      "provenance": "Public reproducible benchmark harnesses and tracked BENCHMARK_RESULTS.json on GitHub",
+      "sourceUrl": "https://github.com/small2cats/options-greeks-engine/blob/main/BENCHMARK_RESULTS.json"
+    }
+  ],
   "benchmarks": {
-    "nativeEnvironment": "x86_64 Linux, 8 threads, Rust --release opt-level=3 lto=thin codegen-units=1, Criterion & CountingAllocator",
-    "browserEnvironment": "Google Chrome 159.0.8154.58 on i7-1165G7 (single-thread JS<->WASM JSON boundary included)",
+    "environment": "Native Rust p50 via Criterion & CountingAllocator (x86_64 Linux, --release opt-level=3, lto='thin', codegen-units=1, excluding JSON serialization) vs. single-thread Chrome 159.0.8154.58 Browser WASM on i7-1165G7 (including full JS<->WASM JSON boundary overhead). Single-threaded native figures are compared directly against single-threaded browser WASM.",
+    "safeguardUrl": "https://github.com/small2cats/options-greeks-engine/blob/main/docs/BUSINESS_AND_PRODUCT_SPEC.md#54-production-risk--decision-safety-safeguard",
     "measurements": [
-      { "operation": "Single BSM IV + 11 Greeks", "nativeP50": "833 ns (0 B alloc)", "browserWasmAvg": "3.18 µs (314k/s)" },
-      { "operation": "Warm Option Tick (ChainBook)", "nativeP50": "692 ns (0 B alloc)", "browserWasmAvg": "2.11 µs (473k ticks/s)" },
-      { "operation": "500-Contract BSM Chain", "nativeP50": "137 µs (8T) / 521 µs (1T)", "browserWasmAvg": "929 µs (< 1 ms, 1T)" },
-      { "operation": "1,000-Contract Sticky Spot Tick", "nativeP50": "185.4 µs (0 B alloc)", "browserWasmAvg": "1.34 ms (744/s)" },
-      { "operation": "2-Leg Straddle Expiration Sweep", "nativeP50": "47 ns (0 B alloc)", "browserWasmAvg": "6.72 µs (148.7k/s)" },
-      { "operation": "4-Leg Iron Condor Sweep Only", "nativeP50": "68 ns (0 B alloc)", "browserWasmAvg": "9.89 µs (101.1k/s)" },
-      { "operation": "Full 4-Leg IC Analysis Report (Greeks, Reg T Cboe Rule 10.3 & OCC TIMS, venue, T+0)", "nativeP50": "2.32 ms (430.5/s)", "browserWasmAvg": "3.87 ms (258.6/s)" }
+      {
+        "operation": "Single BSM IV + 11 Greeks",
+        "nativeP50": "833 ns (1T) (0 B alloc · mean 896 ns · excl. JSON)",
+        "browserWasmAvg": "3.18 µs (1T) (314k/s · incl. JS<->WASM JSON)"
+      },
+      {
+        "operation": "Warm Option Tick (ChainBook)",
+        "nativeP50": "692 ns (1T) (0 B alloc · 1.34M ticks/s)",
+        "browserWasmAvg": "2.11 µs (1T) (473k ticks/s (WasmChainBook))"
+      },
+      {
+        "operation": "500-Contract BSM Chain",
+        "nativeP50": "521 µs (1T) (0 B alloc seq · 137 µs w/ 8T Rayon)",
+        "browserWasmAvg": "929 µs (1T) (< 1 ms · incl. JS<->WASM JSON)"
+      },
+      {
+        "operation": "1,000-Contract Sticky Spot Tick",
+        "nativeP50": "185.4 µs (0 B alloc (on_underlying_tick))",
+        "browserWasmAvg": "1.34 ms (1T) (744/s · incl. JSON return)"
+      },
+      {
+        "operation": "2-Leg Straddle Sweep Only",
+        "nativeP50": "47 ns (1T) (0 B alloc · 20.8M sweeps/s (sweep step only))",
+        "browserWasmAvg": "6.72 µs (1T) (148.7k/s · incl. JSON marshaling)"
+      },
+      {
+        "operation": "4-Leg IC Expiration Sweep Only",
+        "nativeP50": "68 ns (1T) (0 B alloc · sweep step only (excl. margin/T+0))",
+        "browserWasmAvg": "9.89 µs (1T) (101.1k/s · incl. JSON marshaling)"
+      },
+      {
+        "operation": "Full 4-Leg IC Analysis Report",
+        "nativeP50": "2.32 ms (430.5 complete reports/s)",
+        "browserWasmAvg": "3.87 ms (1T) (258.6 complete reports/s · incl. JSON)"
+      }
     ]
   },
-  "openSourceSummary": "13 original GNU tools and 2 upstream forks (GPLv3 / GPLv2 / AGPLv3)",
+  "openSourceSummary": "13 original GPL-licensed tools and 2 upstream forks (GPLv3 / GPLv2 / AGPLv3)",
   "repositories": [
-    { "name": "options-greeks-engine", "type": "original", "version": "v1.0.3", "license": "GPLv3", "url": "https://github.com/small2cats/options-greeks-engine", "liveDemo": "https://small2cats.github.io/apps/greeks/" },
-    { "name": "options-payoff-studio", "type": "original", "version": "v1.1.1", "license": "GPLv3", "url": "https://github.com/small2cats/options-payoff-studio", "liveDemo": "https://small2cats.github.io/apps/payoff/" },
-    { "name": "claude-harness-os", "type": "original", "version": "v1.0.0", "license": "GPLv3", "url": "https://github.com/small2cats/claude-harness-os" },
-    { "name": "atlassian-mcp-bridge", "type": "original", "version": "v1.0.0", "license": "GPLv3", "url": "https://github.com/small2cats/atlassian-mcp-bridge" },
-    { "name": "watch-companion", "type": "original", "version": "v0.3.4", "license": "GPLv3", "url": "https://github.com/small2cats/watch-companion" },
-    { "name": "xiaomi-watchface-toolkit", "type": "original", "version": "v1.0.0", "license": "GPLv3", "url": "https://github.com/small2cats/xiaomi-watchface-toolkit" },
-    { "name": "mt8163-headunit-toolkit", "type": "original", "version": "v1.0.0", "license": "GPLv2/GPLv3", "url": "https://github.com/small2cats/mt8163-headunit-toolkit" },
-    { "name": "sunshine-multiseat-guard", "type": "original", "version": "v1.0.0", "license": "GPLv3", "url": "https://github.com/small2cats/sunshine-multiseat-guard" },
-    { "name": "voiceprint-gate", "type": "original", "version": "v1.0.0", "license": "GPLv3", "stack": "C LADSPA + Python/ONNX", "url": "https://github.com/small2cats/voiceprint-gate" },
-    { "name": "solarshift-live", "type": "original", "version": "v1.0.0", "license": "GPLv3", "url": "https://github.com/small2cats/solarshift-live" },
-    { "name": "zong-pill", "type": "original", "version": "v1.0.2", "license": "GPLv3", "url": "https://github.com/small2cats/zong-pill" },
-    { "name": "tv-p2p-quiet", "type": "original", "version": "v1.0.0", "license": "GPLv3", "url": "https://github.com/small2cats/tv-p2p-quiet" },
-    { "name": "agy-sync-distill", "type": "original", "version": "v1.0.0", "license": "GPLv3", "url": "https://github.com/small2cats/agy-sync-distill" },
-    { "name": "StradaOS", "type": "upstream-fork", "version": "v2.50.0-custom", "license": "GPLv3", "url": "https://github.com/small2cats/StradaOS" },
-    { "name": "Gadgetbridge", "type": "upstream-fork", "version": "v2026.11.1-xiaomi-bridge", "license": "AGPLv3", "url": "https://github.com/small2cats/Gadgetbridge" }
+    {
+      "name": "options-greeks-engine",
+      "displayName": "Options Greeks Engine",
+      "type": "original",
+      "tier": "flagship",
+      "version": "v1.0.3",
+      "license": "GPLv3",
+      "stack": "Rust · WASM · C/C#/Python FFI",
+      "url": "https://github.com/small2cats/options-greeks-engine",
+      "liveDemo": "https://small2cats.github.io/apps/greeks/"
+    },
+    {
+      "name": "options-payoff-studio",
+      "displayName": "Options Payoff Studio",
+      "type": "original",
+      "tier": "flagship",
+      "version": "v1.1.1",
+      "license": "GPLv3",
+      "stack": "Rust · WASM · C/C#/Python FFI",
+      "url": "https://github.com/small2cats/options-payoff-studio",
+      "liveDemo": "https://small2cats.github.io/apps/payoff/"
+    },
+    {
+      "name": "claude-harness-os",
+      "displayName": "Claude Harness OS",
+      "type": "original",
+      "tier": "flagship",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "Node.js >= 20 · Zero-Dep ESM",
+      "url": "https://github.com/small2cats/claude-harness-os"
+    },
+    {
+      "name": "atlassian-mcp-bridge",
+      "displayName": "Atlassian MCP Bridge",
+      "type": "original",
+      "tier": "flagship",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "Node.js STDIO MCP · Jira & Confluence",
+      "url": "https://github.com/small2cats/atlassian-mcp-bridge"
+    },
+    {
+      "name": "watch-companion",
+      "displayName": "Watch Companion",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v0.3.4",
+      "license": "GPLv3",
+      "stack": "Kotlin · Compose · Health Connect",
+      "url": "https://github.com/small2cats/watch-companion"
+    },
+    {
+      "name": "xiaomi-watchface-toolkit",
+      "displayName": "Xiaomi Watchface Toolkit",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "Python · EasyFace Binary Fixer",
+      "url": "https://github.com/small2cats/xiaomi-watchface-toolkit"
+    },
+    {
+      "name": "solarshift-live",
+      "displayName": "SolarShift Live",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "KDE Plasma 6 · GLSL Shaders",
+      "url": "https://github.com/small2cats/solarshift-live"
+    },
+    {
+      "name": "zong-pill",
+      "displayName": "Zong Pill",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.2",
+      "license": "GPLv3",
+      "stack": "Kotlin · Android Quick Settings",
+      "url": "https://github.com/small2cats/zong-pill"
+    },
+    {
+      "name": "mt8163-headunit-toolkit",
+      "displayName": "MT8163 Headunit Toolkit",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.0",
+      "license": "GPLv2 / GPLv3",
+      "stack": "ARM Linux Kernel · I2C DSP",
+      "url": "https://github.com/small2cats/mt8163-headunit-toolkit"
+    },
+    {
+      "name": "sunshine-multiseat-guard",
+      "displayName": "Sunshine Multi-Seat Guard",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "C LD_PRELOAD · udev · Ryzen CCX",
+      "url": "https://github.com/small2cats/sunshine-multiseat-guard"
+    },
+    {
+      "name": "voiceprint-gate",
+      "displayName": "Voiceprint Gate",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "C LADSPA Plugin · Python / ONNX",
+      "url": "https://github.com/small2cats/voiceprint-gate"
+    },
+    {
+      "name": "tv-p2p-quiet",
+      "displayName": "TV P2P Quiet",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "Kotlin · Rootless Android TV",
+      "url": "https://github.com/small2cats/tv-p2p-quiet"
+    },
+    {
+      "name": "agy-sync-distill",
+      "displayName": "AGY Sync & Distill",
+      "type": "original",
+      "tier": "personal-hardware",
+      "version": "v1.0.0",
+      "license": "GPLv3",
+      "stack": "Python · SQLite FTS5 WAL",
+      "url": "https://github.com/small2cats/agy-sync-distill"
+    },
+    {
+      "name": "StradaOS",
+      "displayName": "StradaOS (Custom Fork)",
+      "type": "upstream-fork",
+      "tier": "personal-hardware",
+      "version": "v2.50.0-custom",
+      "license": "GPLv3",
+      "stack": "Android Automotive Cockpit UI",
+      "url": "https://github.com/small2cats/StradaOS"
+    },
+    {
+      "name": "Gadgetbridge",
+      "displayName": "Gadgetbridge (Xiaomi Bridge Fork)",
+      "type": "upstream-fork",
+      "tier": "personal-hardware",
+      "version": "v2026.11.1-xiaomi-bridge",
+      "license": "AGPLv3",
+      "stack": "Java / Kotlin · Bluetooth SPP",
+      "url": "https://github.com/small2cats/Gadgetbridge"
+    }
   ]
 }

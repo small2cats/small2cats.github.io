@@ -3,11 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Options Payoff Studio — Institutional Multi-Leg Risk, Margin &amp; Routing Terminal</title>
+    <meta name="theme-color" content="#070A12" />
+    <title>Options Payoff Studio — Clean-Room Rust + WASM Prototype</title>
+    <meta name="description" content="Clean-room GPLv3 Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and Reg T (Cboe Rule 10.3) and TIMS-style portfolio margin stress calculator using synthetic inputs." />
+    <link rel="canonical" href="https://small2cats.github.io/apps/payoff/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://small2cats.github.io/apps/payoff/" />
+    <meta property="og:title" content="Options Payoff Studio — Clean-Room Rust + WASM Prototype" />
+    <meta
+      property="og:description"
+      content="Clean-room GPLv3 Rust and WebAssembly multi-leg options payoff analyzer, pre-expiry T+0 curves, and Reg T / TIMS-style portfolio margin stress calculator."
+    />
+    <meta property="og:image" content="https://small2cats.github.io/og-card.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Options Payoff Studio — Clean-Room Rust + WASM Prototype" />
+    <meta
+      name="twitter:description"
+      content="Clean-room GPLv3 Rust and WebAssembly multi-leg options payoff analyzer, T+0 curves, and Reg T / TIMS-style margin prototype."
+    />
+    <meta name="twitter:image" content="https://small2cats.github.io/og-card.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Options Payoff Studio",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web, Linux",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "url": "https://small2cats.github.io/apps/payoff/",
+        "codeRepository": "https://github.com/small2cats/options-payoff-studio",
+        "author": {
+          "@type": "Person",
+          "name": "Umer Farooq Baig",
+          "url": "https://small2cats.github.io/"
+        },
+        "description": "Clean-room GPLv3 Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and Reg T (Cboe Rule 10.3) and TIMS-style portfolio margin stress calculator."
+      }
+    </script>
+
     <script type="module" crossorigin src="./assets/index-BPLKi4ln.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-ClQEyxTM.css">
   </head>
   <body class="bg-[#070A12] text-[#E2E8F0] antialiased selection:bg-cyan-500/30">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 48px auto; padding: 24px; font-family: system-ui, sans-serif; line-height: 1.6; color: #E2E8F0;">
+        <h1>Options Payoff Studio (v1.1.1 · GPLv3 Clean-Room Prototype)</h1>
+        <p>
+          <strong>Disclaimer:</strong> Interactive browser reference prototype operating strictly on synthetic demonstration inputs—not a production clearing or broker margin engine and not connected to live market feeds or order routing.
+        </p>
+        <p>
+          Compiled from clean-room Rust (<code>payoff-core</code>) into WebAssembly and C/C++/C#/Python FFI bindings, Options Payoff Studio evaluates exact piecewise-linear multi-leg expiration kink sweeps, pre-expiry T+0 theoretical curves, Reg T (Cboe Rule 10.3) strategy-based margin, TIMS-style stress grids, and multi-venue spread routing compliance, synced two-way with Options Greeks Engine.
+        </p>
+        <p>
+          <strong>Measured Benchmarks (Native vs. 1T Chrome 159 WASM incl. JS&lt;-&gt;WASM JSON):</strong> 4-leg Iron Condor expiration sweep step only measures <code>68 ns</code> native / <code>9.89 µs</code> browser WASM; full 4-leg IC analysis report (Greeks + margin + routing + T+0) measures <code>2.32 ms</code> native / <code>3.87 ms</code> browser WASM.
+        </p>
+        <p>
+          <a href="https://github.com/small2cats/options-payoff-studio" style="color: #38BDF8;">Source &amp; Benchmarks on GitHub</a> ·
+          <a href="https://small2cats.github.io/" style="color: #34D399;">Back to Umer Farooq Baig Portfolio</a>
+        </p>
+      </main>
+    </noscript>
   </body>
 </html>

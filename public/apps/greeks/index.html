@@ -3,11 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Options Greeks Engine — Institutional Analytics &amp; Tick Terminal</title>
+    <meta name="theme-color" content="#070A12" />
+    <title>Options Greeks Engine — Clean-Room Rust + WASM Prototype</title>
+    <meta name="description" content="Clean-room GPLv3 Rust and WebAssembly options pricing, implied volatility solver, SVI volatility surface, and 11-Greek analytics prototype using synthetic inputs." />
+    <link rel="canonical" href="https://small2cats.github.io/apps/greeks/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://small2cats.github.io/apps/greeks/" />
+    <meta property="og:title" content="Options Greeks Engine — Clean-Room Rust + WASM Prototype" />
+    <meta
+      property="og:description"
+      content="Clean-room GPLv3 Rust and WebAssembly options pricing, IV solver, SVI volatility surface, and 11-Greek analytics prototype using synthetic inputs."
+    />
+    <meta property="og:image" content="https://small2cats.github.io/og-card.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Options Greeks Engine — Clean-Room Rust + WASM Prototype" />
+    <meta
+      name="twitter:description"
+      content="Clean-room GPLv3 Rust and WebAssembly options pricing, IV solver, SVI surface, and 11-Greek prototype using synthetic inputs."
+    />
+    <meta name="twitter:image" content="https://small2cats.github.io/og-card.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Options Greeks Engine",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web, Linux",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "url": "https://small2cats.github.io/apps/greeks/",
+        "codeRepository": "https://github.com/small2cats/options-greeks-engine",
+        "author": {
+          "@type": "Person",
+          "name": "Umer Farooq Baig",
+          "url": "https://small2cats.github.io/"
+        },
+        "description": "Clean-room GPLv3 client-side Rust and WebAssembly options pricing, implied volatility solver, Gatheral SVI volatility surface, and 11-Greek analytics prototype."
+      }
+    </script>
+
     <script type="module" crossorigin src="./assets/index-BaVCOwOp.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-v4mhp64b.css">
   </head>
   <body class="bg-[#070A12] text-[#E2E8F0] antialiased selection:bg-cyan-500/30">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 48px auto; padding: 24px; font-family: system-ui, sans-serif; line-height: 1.6; color: #E2E8F0;">
+        <h1>Options Greeks Engine (v1.0.3 · GPLv3 Clean-Room Prototype)</h1>
+        <p>
+          <strong>Disclaimer:</strong> Interactive browser reference prototype operating strictly on synthetic demonstration inputs—not a production broker risk engine and not connected to live market feeds or order routing.
+        </p>
+        <p>
+          Compiled from clean-room Rust (<code>greeks-core</code>) into WebAssembly and C/C++/C#/Python FFI bindings, Options Greeks Engine models Black-Scholes-Merton, Leisen-Reimer, Cox-Ross-Rubinstein, and Bjerksund-Stensland 2002 valuations, an implied-volatility solver, Gatheral SVI volatility surfaces, discrete ex-dividend early exercise detection, and 1st–3rd order Greeks (11 metrics) with display-vs.-risk parity isolation (§5.4 safeguard).
+        </p>
+        <p>
+          <strong>Measured Benchmarks (1T Native vs. 1T Chrome 159 WASM incl. JS&lt;-&gt;WASM JSON):</strong> Single BSM IV + 11 Greeks measures <code>833 ns</code> native p50 / <code>3.18 µs</code> browser WASM; 500-contract BSM chain measures <code>521 µs</code> (1T native) / <code>929 µs</code> (1T browser WASM).
+        </p>
+        <p>
+          <a href="https://github.com/small2cats/options-greeks-engine" style="color: #34D399;">Source &amp; Benchmarks on GitHub</a> ·
+          <a href="https://small2cats.github.io/" style="color: #38BDF8;">Back to Umer Farooq Baig Portfolio</a>
+        </p>
+      </main>
+    </noscript>
   </body>
 </html>

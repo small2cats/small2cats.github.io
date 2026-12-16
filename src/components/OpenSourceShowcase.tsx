@@ -17,7 +17,7 @@ const CHAPTERS: ReelChapter[] = [
     label: "01 Options WASM",
     startSec: 0.4,
     title: "Options Greeks Engine & Payoff Studio",
-    blurb: "Zero-allocation Rust pricing, SVI volatility surface, and Reg T / OCC TIMS margin shocks running natively in the browser.",
+    blurb: "Zero-allocation Rust pricing, SVI volatility surface, and Reg T / TIMS-style margin shocks running natively in the browser.",
     links: [
       { label: "options-greeks-engine ↗", url: "https://github.com/small2cats/options-greeks-engine", accent: "text-emerald-400" },
       { label: "options-payoff-studio ↗", url: "https://github.com/small2cats/options-payoff-studio", accent: "text-sky-400" },
@@ -28,7 +28,7 @@ const CHAPTERS: ReelChapter[] = [
     label: "02 Harness & MCP",
     startSec: 3.6,
     title: "Claude Harness OS & Atlassian MCP Bridge",
-    blurb: "Sixteen external governance hooks and a 13-tool Jira/Confluence MCP server born out of turning around a zero-QA squad.",
+    blurb: "Sixteen external governance hooks and a 13-tool Jira/Confluence MCP server built as clean-room GPLv3 tooling.",
     links: [
       { label: "claude-harness-os ↗", url: "https://github.com/small2cats/claude-harness-os", accent: "text-amber-300" },
       { label: "atlassian-mcp-bridge ↗", url: "https://github.com/small2cats/atlassian-mcp-bridge", accent: "text-sky-400" },
@@ -76,10 +76,31 @@ export const OpenSourceShowcase: React.FC = () => {
   const solarCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const [activeChapter, setActiveChapter] = useState<string>("options");
-  const [videoPlaying, setVideoPlaying] = useState<boolean>(true);
+  const [videoPlaying, setVideoPlaying] = useState<boolean>(false);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
   const [hour, setHour] = useState<number>(17.5); // Golden hour default
   const [hardwareTab, setHardwareTab] = useState<HardwareTab>("watch");
   const [clockStr, setClockStr] = useState<string>("10:42");
+
+  const flagshipRepos = PROFILE_DATA.repos.filter((r) => r.category === "flagship");
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      setReducedMotion(mq.matches);
+      const vid = videoRef.current;
+      if (!vid) return;
+      if (mq.matches) {
+        vid.pause();
+        setVideoPlaying(false);
+      } else {
+        setVideoPlaying(!vid.paused);
+      }
+    };
+    syncMotion();
+    mq.addEventListener("change", syncMotion);
+    return () => mq.removeEventListener("change", syncMotion);
+  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -199,9 +220,14 @@ export const OpenSourceShowcase: React.FC = () => {
     if (vid) {
       try {
         vid.currentTime = chapter.startSec;
-        vid.dataset.userPaused = "false";
-        vid.play().catch(() => {});
-        setVideoPlaying(true);
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          vid.dataset.userPaused = "false";
+          vid.play().catch(() => {});
+          setVideoPlaying(true);
+        } else {
+          vid.pause();
+          setVideoPlaying(false);
+        }
       } catch {
         // Ignore seek errors before metadata ready
       }
@@ -232,19 +258,63 @@ export const OpenSourceShowcase: React.FC = () => {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      {/* Tier 1: Curated Career-Relevant Flagship Grid (Before Reel & Hardware Tools) */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-stage>
+        {flagshipRepos.map((repo) => (
+          <article
+            key={repo.slug}
+            className="flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#0B0F18]/90 p-3.5 transition hover:border-emerald-400/35"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 font-mono text-[13px]">
+                <span className="text-emerald-400">{repo.license}</span>
+                <span className="text-[#8B99B0]">{repo.version}</span>
+              </div>
+              <h3 className="mt-1.5 font-display text-base font-bold text-[#F3F6FC]">{repo.name}</h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-[#CED6E4]">{repo.summary}</p>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-3 border-t border-white/[0.06] pt-2.5 font-mono text-[13px]">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-400 hover:underline">
+                {repo.slug} ↗
+              </a>
+              {repo.liveUrl && (
+                <a href={repo.liveUrl} className="font-semibold text-sky-400 hover:underline">
+                  Live App →
+                </a>
+              )}
+              {repo.extraLink && (
+                <a href={repo.extraLink.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 hover:underline">
+                  {repo.extraLink.label} ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Divider separating career-relevant tools from personal hardware/Linux showcase */}
+      <div className="flex items-center gap-3 pt-1">
+        <span className="font-mono text-[13px] font-semibold tracking-wider text-[#9BA4B8] uppercase">
+          PERSONAL HARDWARE, LINUX &amp; VISUAL REEL
+        </span>
+        <div className="h-px flex-1 bg-white/[0.08]" aria-hidden="true" />
+      </div>
+
       {/* Cinema Centerpiece Video + Interactive Chapter Jump Pills */}
-      <figure className="mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-white/[0.10] bg-[#0B0F18]/90 shadow-[0_32px_90px_rgba(0,0,0,0.7)]" data-stage>
+      <figure className="mx-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-white/[0.10] bg-[#0B0F18]/90 shadow-[0_32px_90px_rgba(0,0,0,0.7)]" data-stage>
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#07090E]">
           <video
             ref={videoRef}
-            autoPlay
+            autoPlay={!reducedMotion}
             muted
             loop
             playsInline
             preload="metadata"
             poster="/media/oss-reel-poster.webp"
             data-auto-pause
-            aria-label="Open-source software product showcase reel"
+            onPlay={() => setVideoPlaying(true)}
+            onPause={() => setVideoPlaying(false)}
+            aria-label="GPL-licensed open-source software product showcase reel"
             className="h-full w-full object-cover"
           >
             <source src="/media/oss-reel.webm" type="video/webm" />
@@ -253,7 +323,7 @@ export const OpenSourceShowcase: React.FC = () => {
         </div>
 
         {/* Chapter Jump Bar */}
-        <div className="border-t border-white/[0.08] bg-[#090C14] p-4 sm:p-5">
+        <div className="border-t border-white/[0.08] bg-[#090C14] p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Jump to video chapter">
               {CHAPTERS.map((chap) => {
@@ -262,9 +332,10 @@ export const OpenSourceShowcase: React.FC = () => {
                   <button
                     key={chap.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => jumpToChapter(chap)}
                     data-testid={`oss-chap-${chap.id}`}
-                    className={`min-h-[36px] rounded-xl px-2.5 py-1.5 font-mono text-[13px] font-semibold transition ${
+                    className={`min-h-[40px] rounded-xl px-3 py-1.5 font-mono text-[13px] font-semibold transition ${
                       active
                         ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
                         : "border border-white/[0.08] bg-[#0E131D] text-[#9BA4B8] hover:text-[#F3F6FC]"
@@ -279,7 +350,7 @@ export const OpenSourceShowcase: React.FC = () => {
               type="button"
               onClick={toggleVideo}
               aria-label={videoPlaying ? "Pause showcase reel" : "Play showcase reel"}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-white/15 bg-[#07090E] px-3 py-1.5 font-mono text-[13px] font-medium text-[#F3F6FC] transition hover:border-emerald-400/50"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/15 bg-[#07090E] px-3 py-1.5 font-mono text-[13px] font-medium text-[#F3F6FC] transition hover:border-emerald-400/50"
             >
               {videoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               <span>{videoPlaying ? "Pause" : "Play"}</span>
@@ -306,13 +377,21 @@ export const OpenSourceShowcase: React.FC = () => {
             </div>
           </figcaption>
         </div>
-        <span className="sr-only">{PROFILE_DATA.ossReelTranscript}</span>
+        <details className="spec-drawer border-t border-white/[0.07] bg-[#07090E] px-4 py-2.5 text-[13px] text-[#CED6E4] sm:px-5">
+          <summary className="flex items-center justify-between gap-2 font-mono text-[13px] font-medium text-[#9BA4B8] hover:text-[#F3F6FC]">
+            <span>Read reel transcript</span>
+            <span className="drawer-plus font-mono text-sm text-[#8B99B0]" aria-hidden="true">
+              +
+            </span>
+          </summary>
+          <p className="mt-2 leading-relaxed text-[#CED6E4]">{PROFILE_DATA.ossReelTranscript}</p>
+        </details>
       </figure>
 
       {/* Two Interactive Mini-Labs Side-by-Side */}
       <div className="grid min-w-0 gap-6 lg:grid-cols-2">
         {/* Mini-Lab 1: SolarShift Live Sky Preview */}
-        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B0F18]/85 p-5">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B0F18]/85 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span className="font-mono text-[13px] font-semibold tracking-wider text-sky-400 uppercase">
@@ -332,7 +411,7 @@ export const OpenSourceShowcase: React.FC = () => {
             </a>
           </div>
 
-          <div className="relative mt-3 h-[160px] w-full overflow-hidden rounded-xl border border-white/[0.08]">
+          <div className="relative mt-3 h-[140px] w-full overflow-hidden rounded-xl border border-white/[0.08]">
             <canvas
               ref={solarCanvasRef}
               aria-label="Interactive SolarShift Live solar elevation sky preview"
@@ -365,12 +444,12 @@ export const OpenSourceShowcase: React.FC = () => {
         </div>
 
         {/* Mini-Lab 2: Hardware & Everyday Tools Switcher */}
-        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B0F18]/85 p-5">
+        <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0B0F18]/85 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[13px] font-semibold tracking-wider text-emerald-400 uppercase">
               HARDWARE TOOLS
             </span>
-            <div className="flex flex-wrap gap-1" role="group" aria-label="Hardware and personal projects">
+            <div className="flex flex-wrap gap-1" role="tablist" aria-label="Hardware and personal projects">
               {(
                 [
                   { id: "watch", label: "Watch" },
@@ -382,8 +461,10 @@ export const OpenSourceShowcase: React.FC = () => {
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={hardwareTab === tab.id}
                   onClick={() => setHardwareTab(tab.id)}
-                  className={`rounded-lg px-2.5 py-1 font-mono text-[13px] font-semibold transition ${
+                  className={`min-h-[40px] rounded-lg px-2.5 py-1.5 font-mono text-[13px] font-semibold transition ${
                     hardwareTab === tab.id
                       ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
                       : "text-[#8B99B0] hover:text-[#F3F6FC]"
@@ -395,23 +476,27 @@ export const OpenSourceShowcase: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-3 flex min-h-[160px] items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090E] p-3">
+          <div className="mt-3 flex min-h-[140px] items-center justify-center overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090E] p-3">
             {hardwareTab === "watch" && (
               <div className="relative grid w-full grid-cols-3 items-center gap-3">
                 <img
                   src="/assets/projects/wc_today.webp"
+                  width={1080}
+                  height={2400}
                   alt="Watch Companion Today dashboard"
                   loading="lazy"
-                  className="mx-auto max-h-36 rounded-lg border border-white/10 object-contain"
+                  className="mx-auto max-h-36 w-auto rounded-lg border border-white/10 object-contain"
                 />
                 <div className="relative col-span-2">
                   <img
                     src="/assets/projects/showcase_faces.webp"
+                    width={1880}
+                    height={606}
                     alt="Custom OLED watchface pack"
                     loading="lazy"
                     className="mx-auto max-h-36 w-full rounded-lg border border-white/10 object-contain"
                   />
-                  <span className="absolute right-2 bottom-2 rounded bg-[#07090E]/90 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300 tabular-nums">
+                  <span className="absolute right-2 bottom-2 rounded bg-[#07090E]/90 px-2 py-0.5 font-mono text-[13px] font-bold text-emerald-300 tabular-nums">
                     LIVE {clockStr}
                   </span>
                 </div>
@@ -421,6 +506,8 @@ export const OpenSourceShowcase: React.FC = () => {
             {hardwareTab === "santro" && (
               <img
                 src="/assets/projects/strada-cockpit.webp"
+                width={1536}
+                height={900}
                 alt="Custom StradaOS cockpit dashboard on 2004 Santro headunit"
                 loading="lazy"
                 className="max-h-40 w-full rounded-lg object-cover"
@@ -430,9 +517,11 @@ export const OpenSourceShowcase: React.FC = () => {
             {hardwareTab === "zong" && (
               <img
                 src="/assets/projects/zong_main.webp"
+                width={1080}
+                height={2400}
                 alt="Zong Pill minimal Android carrier widget"
                 loading="lazy"
-                className="mx-auto max-h-40 rounded-lg border border-white/10 object-contain"
+                className="mx-auto max-h-40 w-auto rounded-lg border border-white/10 object-contain"
               />
             )}
 
@@ -442,7 +531,7 @@ export const OpenSourceShowcase: React.FC = () => {
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-500/10">
                     <Volume2 className="h-7 w-7 text-emerald-400" />
                   </div>
-                  <span className="font-mono text-[11px] text-emerald-300">C LADSPA + ONNX Gate</span>
+                  <span className="font-mono text-xs text-emerald-300">C LADSPA + ONNX Gate</span>
                 </div>
                 <svg viewBox="0 0 120 40" className="h-10 w-28" aria-hidden="true">
                   <path d="M 6 20 Q 60 2, 114 20" fill="none" stroke="#F59E0B" strokeWidth="2" strokeDasharray="4 4" />
@@ -501,7 +590,7 @@ export const OpenSourceShowcase: React.FC = () => {
       {/* Collapsible Full 15-Repo Semantic Catalog (For Deep Readers & Text-Only LLMs) */}
       <details className="spec-drawer rounded-2xl border border-white/[0.08] bg-[#0B0F18]/75 px-5 py-3.5 text-sm text-[#CED6E4]">
         <summary className="flex items-center justify-between gap-3 font-mono text-[13px] font-semibold text-emerald-300">
-          <span>+ Complete GNU catalog (13 original tools + 2 upstream forks)</span>
+          <span>+ Complete GPL-licensed catalog (13 original tools + 2 upstream forks)</span>
           <span className="drawer-plus font-mono text-base text-[#8B99B0]" aria-hidden="true">
             +
           </span>
@@ -510,15 +599,15 @@ export const OpenSourceShowcase: React.FC = () => {
           {PROFILE_DATA.repos.map((repo) => (
             <div key={repo.slug} className="flex flex-col justify-between rounded-xl border border-white/[0.07] bg-[#07090E] p-3.5">
               <div>
-                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                <div className="flex items-center justify-between gap-2 font-mono text-xs">
                   <span className="text-emerald-400">{repo.license}</span>
                   <span className="text-[#8B99B0]">{repo.version}</span>
                 </div>
                 <div className="mt-1 font-display text-sm font-bold text-[#F3F6FC]">{repo.name}</div>
-                <div className="mt-0.5 font-mono text-[11px] text-[#8B99B0]">{repo.stack}</div>
-                <p className="mt-2 text-xs leading-relaxed text-[#CED6E4]">{repo.summary}</p>
+                <div className="mt-0.5 font-mono text-xs text-[#8B99B0]">{repo.stack}</div>
+                <p className="mt-2 text-[13px] leading-relaxed text-[#CED6E4]">{repo.summary}</p>
               </div>
-              <div className="mt-3 flex flex-wrap gap-3 font-mono text-[11px]">
+              <div className="mt-3 flex flex-wrap gap-3 font-mono text-xs">
                 <a href={repo.url} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline">
                   {repo.slug} ↗
                 </a>

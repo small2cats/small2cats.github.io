@@ -18,6 +18,7 @@ const {
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.siteUrl).toString();
 const ogImageUrl = new URL(SITE_CONFIG.ogImage, SITE_CONFIG.siteUrl).toString();
+const buildDateIso = new Date().toISOString();
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -28,7 +29,7 @@ const structuredData = {
       url: SITE_CONFIG.siteUrl,
       name: title,
       description,
-      dateModified: "2026-12-16T08:30:00+05:00",
+      dateModified: buildDateIso,
       mainEntity: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
     },
     {
@@ -36,7 +37,11 @@ const structuredData = {
       "@id": `${SITE_CONFIG.siteUrl}/#person`,
       name: SITE_CONFIG.name,
       alternateName: SITE_CONFIG.handle,
-      jobTitle: "Product Lead — Institutional Trading & Treasury Platforms",
+      jobTitle: PROFILE_DATA.person.canonicalTitle,
+      worksFor: {
+        "@type": "Organization",
+        name: PROFILE_DATA.person.currentEmployer,
+      },
       url: SITE_CONFIG.siteUrl,
       email: `mailto:${SITE_CONFIG.email}`,
       image: ogImageUrl,
@@ -46,7 +51,7 @@ const structuredData = {
       },
       alumniOf: {
         "@type": "CollegeOrUniversity",
-        name: "Institute of Business Administration (IBA), Karachi",
+        name: PROFILE_DATA.person.education.institution,
       },
       sameAs: [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl],
       knowsAbout: [
@@ -61,7 +66,7 @@ const structuredData = {
         "Automated AI Product Delivery and QA Certification",
       ],
       description:
-        "Product Lead trained in Accounting & Finance (IBA Karachi) with ~5 years delivering bank treasury portals (HBL Infinity, HBL Symphony, UBL) and 2+ years owning equities/options OMS/EMS specs, prototyping in code, and building automated QA certification loops.",
+        "Product Lead trained in Accounting & Finance (IBA Karachi) with 7+ years delivering bank treasury portals (HBL Infinity, HBL Symphony, UBL) and institutional equities/options OMS/EMS platforms (Logiciel Services, Jami Partners).",
     },
     {
       "@type": "SoftwareApplication",
@@ -73,7 +78,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/options-greeks-engine`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Spec-driven client-side Rust and WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek analytics terminal.",
+        "Clean-room client-side Rust and WebAssembly options pricing, implied volatility solver, volatility surface, and 11-Greek analytics prototype.",
     },
     {
       "@type": "SoftwareApplication",
@@ -85,7 +90,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/options-payoff-studio`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Spec-driven Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and Reg T (Cboe Rule 10.3) and OCC TIMS margin calculator.",
+        "Clean-room Rust and WebAssembly multi-leg options payoff analyzer, scenario matrix, and Reg T (Cboe Rule 10.3) and TIMS-style portfolio margin stress calculator.",
     },
     {
       "@type": "SoftwareSourceCode",
@@ -98,7 +103,7 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/claude-harness-os`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Zero-dependency cross-platform control plane for Claude Code featuring 16 lifecycle governance hooks, context-budget monitoring, and a 45+ production agent failure-mode field guide.",
+        "Clean-room zero-dependency Node.js control plane for Claude Code featuring 16 lifecycle governance hooks, context-budget monitoring, and a 45+ production agent failure-mode field guide.",
     },
     {
       "@type": "SoftwareSourceCode",
@@ -111,27 +116,27 @@ const structuredData = {
       codeRepository: `${SITE_CONFIG.githubUrl}/atlassian-mcp-bridge`,
       author: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
       description:
-        "Lightweight local STDIO Node.js MCP server for Jira and Confluence with 13 tools, attachment CLI, bidirectional ADF/Markdown conversion, truncation protection, staleness checks, and read-back verification.",
+        "Clean-room local STDIO Node.js MCP server for Jira and Confluence with 13 tools, attachment CLI, bidirectional ADF/Markdown conversion, truncation refusal, staleness checks, and read-back verification.",
     },
     {
       "@type": "VideoObject",
-      name: "Automated Night-Shift QA Certification Loop",
+      name: "Automated Pre-Release QA Certification Loop",
       description: PROFILE_DATA.caseStudies.qaCertification.videoTranscript,
       transcript: PROFILE_DATA.caseStudies.qaCertification.videoTranscript,
       thumbnailUrl: `${SITE_CONFIG.siteUrl}/media/qa-harness-poster.webp`,
       contentUrl: `${SITE_CONFIG.siteUrl}/media/qa-harness-loop.mp4`,
-      uploadDate: "2026-12-16T08:00:00+05:00",
+      uploadDate: PROFILE_DATA.videoUploadDate,
       duration: "PT9S",
       creator: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
     },
     {
       "@type": "VideoObject",
-      name: "GNU Open-Source Product Showcase Reel",
+      name: "GPL-Licensed Open-Source Product Showcase Reel",
       description: PROFILE_DATA.ossReelTranscript,
       transcript: PROFILE_DATA.ossReelTranscript,
       thumbnailUrl: `${SITE_CONFIG.siteUrl}/media/oss-reel-poster.webp`,
       contentUrl: `${SITE_CONFIG.siteUrl}/media/oss-reel.mp4`,
-      uploadDate: "2026-12-16T08:00:00+05:00",
+      uploadDate: PROFILE_DATA.videoUploadDate,
       duration: "PT14S",
       creator: { "@id": `${SITE_CONFIG.siteUrl}/#person` },
     },
@@ -159,7 +164,7 @@ const structuredData = {
     <meta property="og:image" content={ogImageUrl} />
     <meta
       property="og:image:alt"
-      content="Umer Farooq Baig — Product Lead for Institutional Trading & Treasury Systems, showing HBL Infinity and Symphony, -60% feature defects, 2.4 ms SkiaSharp L2 rendering, and live Rust/WASM tools"
+      content="Umer Farooq Baig — Product Lead for Institutional Trading & Treasury Platforms, showing HBL Infinity and Symphony, -60% UAT feature defects, 2.4 ms SkiaSharp L2 canvas, and live Rust/WASM prototypes"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -171,7 +176,8 @@ const structuredData = {
     <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="text/markdown" title="Full Profile & Technical Dossier" href="/llms-full.txt" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="alternate" type="text/plain" title="Full Profile & Technical Dossier" href="/llms-full.txt" />
     <link rel="alternate" type="text/plain" title="LLMs Summary" href="/llms.txt" />
     <link rel="alternate" type="application/json" title="Structured Profile Data" href="/profile.json" />
 

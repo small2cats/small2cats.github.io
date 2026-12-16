@@ -12,17 +12,26 @@ interface Leg {
 interface StrategyPreset {
   id: StrategyId;
   label: string;
-  creditOrDebit: number;
   legs: Leg[];
   vol: number;
+}
+
+interface DerivedPresetMath {
+  creditOrDebit: number;
+  initialValue: number;
   breakevens: number[];
 }
+
+const MIN_SPOT = 560;
+const MAX_SPOT = 610;
+const SAMPLES = 90;
+const REF_SPOT = 585;
+const REF_T = 14 / 365;
 
 const PRESETS: Record<StrategyId, StrategyPreset> = {
   condor: {
     id: "condor",
     label: "Iron Condor",
-    creditOrDebit: 1.85,
     vol: 0.19,
     legs: [
       { type: "P", strike: 570, qty: 1 },
@@ -30,29 +39,24 @@ const PRESETS: Record<StrategyId, StrategyPreset> = {
       { type: "C", strike: 595, qty: -1 },
       { type: "C", strike: 600, qty: 1 },
     ],
-    breakevens: [573.15, 596.85],
   },
   straddle: {
     id: "straddle",
     label: "Long Straddle",
-    creditOrDebit: -6.2,
     vol: 0.22,
     legs: [
       { type: "P", strike: 585, qty: 1 },
       { type: "C", strike: 585, qty: 1 },
     ],
-    breakevens: [578.8, 591.2],
   },
   "bull-call": {
     id: "bull-call",
     label: "Bull Call",
-    creditOrDebit: -3.4,
     vol: 0.2,
     legs: [
       { type: "C", strike: 580, qty: 1 },
       { type: "C", strike: 592, qty: -1 },
     ],
-    breakevens: [583.4],
   },
 };
 
@@ -89,10 +93,48 @@ function bsmLeg(spot: number, strike: number, t: number, vol: number, isCall: bo
   return { price, delta, gamma, theta };
 }
 
+function derivePresetMath(preset: StrategyPreset): DerivedPresetMath {
+  let modelInitialCost = 0;
+  for (const leg of preset.legs) {
+    modelInitialCost += leg.qty * bsmLeg(REF_SPOT, leg.strike, REF_T, preset.vol, leg.type === "C").price;
+  }
+  const creditOrDebit = -modelInitialCost; // positive = net credit, negative = net debit
+
+  const expPnlAt = (s: number) => {
+    let pnl = creditOrDebit;
+    for (const leg of preset.legs) {
+      const intrinsic = leg.type === "C" ? Math.max(0, s - leg.strike) : Math.max(0, leg.strike - s);
+      pnl += leg.qty * intrinsic;
+    }
+    return pnl * 100;
+  };
+
+  // Exact piecewise-linear expiration breakeven solver over [MIN_SPOT - 20, MAX_SPOT + 20]
+  const breakevens: number[] = [];
+  let prevS = MIN_SPOT - 20;
+  let prevV = expPnlAt(prevS);
+  for (let s = prevS + 0.25; s <= MAX_SPOT + 20; s += 0.25) {
+    const v = expPnlAt(s);
+    if (prevV * v <= 0 && prevV !== v) {
+      const be = prevS + ((s - prevS) * -prevV) / (v - prevV);
+      if (be >= MIN_SPOT && be <= MAX_SPOT) breakevens.push(be);
+    }
+    prevS = s;
+    prevV = v;
+  }
+  return { creditOrDebit, initialValue: modelInitialCost * 100, breakevens };
+}
+
+const DERIVED_MATH: Record<StrategyId, DerivedPresetMath> = {
+  condor: derivePresetMath(PRESETS.condor),
+  straddle: derivePresetMath(PRESETS.straddle),
+  "bull-call": derivePresetMath(PRESETS["bull-call"]),
+};
+
 function evalStrategy(preset: StrategyPreset, spot: number, t: number) {
-  let expirationPnl = preset.creditOrDebit * 100;
+  const derived = DERIVED_MATH[preset.id];
+  let expirationPnl = derived.creditOrDebit * 100;
   let t0Value = 0;
-  let initialValue = 0;
   let delta = 0;
   let gamma = 0;
   let theta = 0;
@@ -103,9 +145,7 @@ function evalStrategy(preset: StrategyPreset, spot: number, t: number) {
     expirationPnl += leg.qty * intrinsic * 100;
 
     const now = bsmLeg(spot, leg.strike, t, preset.vol, isCall);
-    const ref = bsmLeg(585, leg.strike, t, preset.vol, isCall);
     t0Value += leg.qty * now.price * 100;
-    initialValue += leg.qty * ref.price * 100;
     delta += leg.qty * now.delta * 100;
     gamma += leg.qty * now.gamma * 100;
     theta += leg.qty * now.theta * 100;
@@ -113,24 +153,20 @@ function evalStrategy(preset: StrategyPreset, spot: number, t: number) {
 
   return {
     expirationPnl,
-    t0Pnl: t0Value - initialValue,
+    t0Pnl: t0Value - derived.initialValue,
     delta,
     gamma,
     theta,
   };
 }
 
-const MIN_SPOT = 560;
-const MAX_SPOT = 610;
-const SAMPLES = 90;
-
 export const HeroInteractiveCanvas: React.FC = () => {
   const [strategy, setStrategy] = useState<StrategyId>("condor");
-  const [spot, setSpot] = useState<number>(585);
+  const [spot, setSpot] = useState<number>(REF_SPOT);
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const spotRef = useRef<number>(585);
+  const spotRef = useRef<number>(REF_SPOT);
   const targetExpRef = useRef<number[]>([]);
   const targetT0Ref = useRef<number[]>([]);
   const currExpRef = useRef<number[]>([]);
@@ -138,7 +174,13 @@ export const HeroInteractiveCanvas: React.FC = () => {
   const presetRef = useRef<StrategyPreset>(PRESETS.condor);
 
   const preset = PRESETS[strategy];
-  const metrics = useMemo(() => evalStrategy(preset, spot, 14 / 365), [preset, spot]);
+  const derived = DERIVED_MATH[strategy];
+  const metrics = useMemo(() => evalStrategy(preset, spot, REF_T), [preset, spot]);
+
+  const entryLabel =
+    derived.creditOrDebit >= 0
+      ? `Entry +$${derived.creditOrDebit.toFixed(2)} cr`
+      : `Entry -$${Math.abs(derived.creditOrDebit).toFixed(2)} dr`;
 
   useEffect(() => {
     spotRef.current = spot;
@@ -150,7 +192,7 @@ export const HeroInteractiveCanvas: React.FC = () => {
     const nextT0: number[] = [];
     for (let i = 0; i <= SAMPLES; i++) {
       const s = MIN_SPOT + ((MAX_SPOT - MIN_SPOT) * i) / SAMPLES;
-      const val = evalStrategy(preset, s, 14 / 365);
+      const val = evalStrategy(preset, s, REF_T);
       nextExp.push(val.expirationPnl);
       nextT0.push(val.t0Pnl);
     }
@@ -202,7 +244,7 @@ export const HeroInteractiveCanvas: React.FC = () => {
 
       const padL = 18;
       const padR = 18;
-      const padT = 20;
+      const padT = 22;
       const padB = 34;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
@@ -227,7 +269,7 @@ export const HeroInteractiveCanvas: React.FC = () => {
         return { x: toX(s), expY: toY(expVal), t0Y: toY(cT0[i]) };
       });
 
-      // Subtle depth shimmer bars at bottom edge
+      // Subtle illustrative depth shimmer bars at bottom edge
       const pulsePhase = reducedMotion ? 0 : tick * 0.045;
       const barCount = 20;
       for (let b = 0; b < barCount; b++) {
@@ -285,8 +327,9 @@ export const HeroInteractiveCanvas: React.FC = () => {
         ctx.restore();
       }
 
-      // Glowing breakeven diamonds on zero line
-      for (const be of presetRef.current.breakevens) {
+      // Glowing model-derived breakeven diamonds on zero line
+      const breakevens = DERIVED_MATH[presetRef.current.id].breakevens;
+      for (const be of breakevens) {
         const bx = toX(be);
         ctx.save();
         ctx.translate(bx, zeroY);
@@ -300,7 +343,7 @@ export const HeroInteractiveCanvas: React.FC = () => {
 
       // Interactive cursor at current spot
       const liveSpot = spotRef.current;
-      const liveVal = evalStrategy(presetRef.current, liveSpot, 14 / 365);
+      const liveVal = evalStrategy(presetRef.current, liveSpot, REF_T);
       const sx = toX(liveSpot);
       const curY = toY(liveVal.t0Pnl);
 
@@ -323,7 +366,7 @@ export const HeroInteractiveCanvas: React.FC = () => {
 
       // Floating live glass pill on canvas
       const pillText = `Spot $${liveSpot.toFixed(1)} · ${liveVal.t0Pnl >= 0 ? "+" : "-"}$${Math.abs(liveVal.t0Pnl).toFixed(0)}`;
-      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.font = 'bold 12px "JetBrains Mono", monospace';
       const tw = ctx.measureText(pillText).width + 16;
       const px = Math.max(padL + 4, Math.min(w - padR - tw - 4, sx - tw / 2));
       const py = Math.max(padT + 2, curY - 30 < padT + 4 ? curY + 12 : curY - 30);
@@ -332,17 +375,17 @@ export const HeroInteractiveCanvas: React.FC = () => {
       ctx.strokeStyle = "rgba(245, 158, 11, 0.5)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(px, py, tw, 22, 7);
+      ctx.roundRect(px, py, tw, 24, 7);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = "#FDE68A";
-      ctx.fillText(pillText, px + 8, py + 14.5);
+      ctx.fillText(pillText, px + 8, py + 16);
 
       // Axis labels
       ctx.fillStyle = "#8B99B0";
-      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.font = '12px "JetBrains Mono", monospace';
       ctx.fillText("$560", padL, h - 4);
-      ctx.fillText("$610", w - padR - 28, h - 4);
+      ctx.fillText("$610", w - padR - 32, h - 4);
 
       ctx.restore();
     };
@@ -390,21 +433,28 @@ export const HeroInteractiveCanvas: React.FC = () => {
 
       <div className="relative overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0B0F18]/95 p-4 shadow-[0_30px_80px_rgba(0,0,0,0.75)] backdrop-blur sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" />
             <span className="font-mono text-[13px] font-semibold tracking-wider text-[#F3F6FC] uppercase">
-              LIVE PAYOFF &amp; DEPTH
+              BSM PAYOFF DEMO
+            </span>
+            <span
+              data-testid="hero-model-entry"
+              className="rounded-md border border-sky-400/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[13px] font-semibold text-sky-300 tabular-nums"
+            >
+              {entryLabel}
             </span>
           </div>
-          <div className="flex flex-wrap gap-1" role="group" aria-label="Options strategy selector">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Options strategy selector">
             {(Object.keys(PRESETS) as StrategyId[]).map((id) => {
               const active = strategy === id;
               return (
                 <button
                   key={id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setStrategy(id)}
-                  className={`rounded-md px-2.5 py-1 font-mono text-[13px] font-medium transition ${
+                  className={`min-h-[40px] rounded-lg px-2.5 py-1.5 font-mono text-[13px] font-medium transition ${
                     active
                       ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
                       : "text-[#8B99B0] hover:text-[#F3F6FC]"
@@ -431,14 +481,14 @@ export const HeroInteractiveCanvas: React.FC = () => {
             }}
             onPointerUp={() => setIsDragging(false)}
             onPointerCancel={() => setIsDragging(false)}
-            aria-label="Live interactive options payoff and depth preview chart; drag horizontally to scrub spot price"
+            aria-label="Interactive Black-Scholes options payoff demo chart; drag horizontally to scrub spot price"
             className="block h-full w-full cursor-ew-resize touch-none"
           />
-          <div className="pointer-events-none absolute top-2.5 right-3 flex items-center gap-3 font-mono text-[10px] text-[#8B99B0]">
-            <span className="flex items-center gap-1">
+          <div className="pointer-events-none absolute top-2.5 right-3 flex items-center gap-3 font-mono text-[13px] text-[#9BA4B8]">
+            <span className="flex items-center gap-1.5">
               <span className="h-0.5 w-3 bg-sky-400" /> T+0
             </span>
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1.5">
               <span className="h-0.5 w-3 bg-[#9BA4B8]" /> Expiry
             </span>
           </div>
@@ -466,9 +516,12 @@ export const HeroInteractiveCanvas: React.FC = () => {
         </div>
 
         {/* Live Numeric Readout */}
-        <div className="mt-3 grid grid-cols-2 gap-2 font-mono text-[13px] sm:grid-cols-4">
+        <output
+          aria-live="polite"
+          className="mt-3 grid grid-cols-2 gap-2 font-mono text-[13px] sm:grid-cols-4"
+        >
           <div className="rounded-lg border border-white/[0.06] bg-[#07090E] px-2.5 py-2">
-            <div className="text-[11px] text-[#8B99B0] uppercase">T+0 P&amp;L</div>
+            <div className="text-[13px] text-[#8B99B0] uppercase">T+0 P&amp;L</div>
             <div
               data-testid="hero-live-pnl"
               className={`mt-0.5 font-bold tabular-nums ${
@@ -479,23 +532,23 @@ export const HeroInteractiveCanvas: React.FC = () => {
             </div>
           </div>
           <div className="rounded-lg border border-white/[0.06] bg-[#07090E] px-2.5 py-2">
-            <div className="text-[11px] text-[#8B99B0] uppercase">Delta</div>
+            <div className="text-[13px] text-[#8B99B0] uppercase">Delta</div>
             <div className="mt-0.5 font-bold text-[#F3F6FC] tabular-nums">{metrics.delta.toFixed(1)}</div>
           </div>
           <div className="rounded-lg border border-white/[0.06] bg-[#07090E] px-2.5 py-2">
-            <div className="text-[11px] text-[#8B99B0] uppercase">Gamma</div>
+            <div className="text-[13px] text-[#8B99B0] uppercase">Gamma</div>
             <div className="mt-0.5 font-bold text-sky-400 tabular-nums">{metrics.gamma.toFixed(2)}</div>
           </div>
           <div className="rounded-lg border border-white/[0.06] bg-[#07090E] px-2.5 py-2">
-            <div className="text-[11px] text-[#8B99B0] uppercase">Theta / d</div>
+            <div className="text-[13px] text-[#8B99B0] uppercase">Theta / d</div>
             <div className="mt-0.5 font-bold text-emerald-300 tabular-nums">
               {metrics.theta >= 0 ? "+" : ""}${metrics.theta.toFixed(1)}
             </div>
           </div>
-        </div>
+        </output>
 
-        <figcaption className="mt-2.5 text-center font-mono text-[13px] text-[#8B99B0]">
-          Drag chart or slider · full WASM lab below
+        <figcaption className="mt-2.5 text-center font-mono text-[13px] text-[#9BA4B8]">
+          Illustrative Black-Scholes demo (14 DTE, synthetic inputs · no live feed). Drag chart or slider.
         </figcaption>
       </div>
     </figure>

@@ -29,8 +29,8 @@ export const L2OrderbookRace: React.FC = () => {
   const [feedMode, setFeedMode] = useState<FeedMode>("burst");
   const [leftQueue, setLeftQueue] = useState<number>(0);
   const [leftReplayStale, setLeftReplayStale] = useState<boolean>(false);
-  const [leftOrderStatus, setLeftOrderStatus] = useState<string>("Ready");
-  const [rightOrderStatus, setRightOrderStatus] = useState<string>("Ready (< 2 ms)");
+  const [leftOrderStatus, setLeftOrderStatus] = useState<string>("Ready (simulated)");
+  const [rightOrderStatus, setRightOrderStatus] = useState<string>("Ready (simulated)");
 
   const leftCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const rightCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -53,7 +53,7 @@ export const L2OrderbookRace: React.FC = () => {
     let lastSimStep = performance.now();
     let uiMetricSyncAt = 0;
 
-    // Frame-time oscilloscope ring buffers (ms)
+    // Conceptual frame-profile ring buffers
     const leftOsc = Array.from({ length: 42 }, () => 185);
     const rightOsc = Array.from({ length: 42 }, () => 2.4);
     let leftFlashUntil = 0;
@@ -62,7 +62,6 @@ export const L2OrderbookRace: React.FC = () => {
     const drawOrderbook = (
       canvas: HTMLCanvasElement | null,
       book: BookRow[],
-      seq: number,
       isRight: boolean,
       frozen: boolean,
       staleReplay: boolean,
@@ -98,17 +97,17 @@ export const L2OrderbookRace: React.FC = () => {
       const colAskSzX = w * 0.81;
 
       ctx.fillStyle = "#8B99B0";
-      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.font = '11px "JetBrains Mono", monospace';
       ctx.textAlign = "right";
-      ctx.fillText("BID SZ", colBidSzX, 16);
-      ctx.fillText("BID", colBidPxX, 16);
+      ctx.fillText("BID SZ", colBidSzX, 17);
+      ctx.fillText("BID", colBidPxX, 17);
       ctx.textAlign = "left";
-      ctx.fillText("ASK", colAskPxX, 16);
-      ctx.fillText("ASK SZ", colAskSzX, 16);
+      ctx.fillText("ASK", colAskPxX, 17);
+      ctx.fillText("ASK SZ", colAskSzX, 17);
 
-      const oscHeight = 42;
-      const footerHeight = 20;
-      const topPad = 24;
+      const oscHeight = 44;
+      const footerHeight = 22;
+      const topPad = 25;
       const bookHeight = h - topPad - oscHeight - footerHeight;
       const rowH = bookHeight / 5;
 
@@ -135,20 +134,20 @@ export const L2OrderbookRace: React.FC = () => {
         ctx.font = `${w < 340 ? 11 : 12}px "JetBrains Mono", monospace`;
         ctx.textAlign = "right";
         ctx.fillStyle = "#CED6E4";
-        ctx.fillText(String(r.bidQty), colBidSzX, y + rowH * 0.65);
+        ctx.fillText(String(r.bidQty), colBidSzX, y + rowH * 0.66);
 
         ctx.fillStyle = isRight ? "#34D399" : "#FBBF24";
-        ctx.fillText(r.bidPx.toFixed(2), colBidPxX, y + rowH * 0.65);
+        ctx.fillText(r.bidPx.toFixed(2), colBidPxX, y + rowH * 0.66);
 
         ctx.textAlign = "left";
         ctx.fillStyle = isRight ? "#38BDF8" : "#F87171";
-        ctx.fillText(r.askPx.toFixed(2), colAskPxX, y + rowH * 0.65);
+        ctx.fillText(r.askPx.toFixed(2), colAskPxX, y + rowH * 0.66);
 
         ctx.fillStyle = "#CED6E4";
-        ctx.fillText(String(r.askQty), colAskSzX, y + rowH * 0.65);
+        ctx.fillText(String(r.askQty), colAskSzX, y + rowH * 0.66);
       });
 
-      // 38px Live Frame-Time Oscilloscope Trace
+      // Conceptual Frame-Profile Trace
       const oscTop = h - footerHeight - oscHeight;
       ctx.fillStyle = "rgba(255,255,255,0.025)";
       ctx.fillRect(0, oscTop, w, oscHeight);
@@ -159,9 +158,13 @@ export const L2OrderbookRace: React.FC = () => {
       ctx.stroke();
 
       ctx.textAlign = "left";
-      ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillStyle = "#8B99B0";
-      ctx.fillText(isRight ? "DRAW TRACE (2.4 ms avg)" : "UI THREAD FRAME TIME (ms)", 10, oscTop + 12);
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillStyle = "#9BA4B8";
+      ctx.fillText(
+        isRight ? "CONCEPTUAL GPU DRAW PROFILE" : "SIMULATED UI FRAME STALL",
+        10,
+        oscTop + 13
+      );
 
       const maxMs = 320;
       ctx.strokeStyle = isRight ? "#10B981" : "#F59E0B";
@@ -170,7 +173,7 @@ export const L2OrderbookRace: React.FC = () => {
       osc.forEach((msVal, i) => {
         const ox = 10 + (i / (osc.length - 1)) * (w - 20);
         const clamped = Math.min(maxMs, Math.max(1.5, msVal));
-        const oy = oscTop + oscHeight - 5 - (clamped / maxMs) * (oscHeight - 18);
+        const oy = oscTop + oscHeight - 5 - (clamped / maxMs) * (oscHeight - 19);
         if (i === 0) ctx.moveTo(ox, oy);
         else ctx.lineTo(ox, oy);
       });
@@ -190,35 +193,35 @@ export const L2OrderbookRace: React.FC = () => {
       if (frozen) {
         ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
         ctx.fillRect(0, topPad, w, bookHeight);
-        ctx.fillStyle = "rgba(7, 9, 14, 0.85)";
+        ctx.fillStyle = "rgba(7, 9, 14, 0.88)";
         ctx.fillRect(w * 0.12, topPad + bookHeight * 0.34, w * 0.76, 32);
         ctx.textAlign = "center";
         ctx.fillStyle = "#FBBF24";
         ctx.font = 'bold 11px "JetBrains Mono", monospace';
-        ctx.fillText("UI THREAD FROZEN (+450 ms)", w * 0.5, topPad + bookHeight * 0.34 + 20);
+        ctx.fillText("SIMULATED UI STALL (+450 ms)", w * 0.5, topPad + bookHeight * 0.34 + 20);
       } else if (!isRight && staleReplay) {
         ctx.fillStyle = "rgba(239, 68, 68, 0.14)";
         ctx.fillRect(0, topPad, w, bookHeight);
-        ctx.fillStyle = "rgba(127, 29, 29, 0.86)";
+        ctx.fillStyle = "rgba(127, 29, 29, 0.88)";
         ctx.fillRect(w * 0.1, topPad + bookHeight * 0.34, w * 0.8, 30);
         ctx.textAlign = "center";
         ctx.fillStyle = "#FCA5A5";
         ctx.font = 'bold 11px "JetBrains Mono", monospace';
-        ctx.fillText("STALE BUFFER REPLAYING", w * 0.5, topPad + bookHeight * 0.34 + 19);
+        ctx.fillText("STALE BUFFER REPLAYING (SIM)", w * 0.5, topPad + bookHeight * 0.34 + 19);
       }
 
-      // Bottom telemetry strip
+      // Bottom conceptual state strip
       ctx.textAlign = "left";
       ctx.fillStyle = "rgba(255,255,255,0.05)";
       ctx.fillRect(0, h - footerHeight, w, footerHeight);
-      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.font = '11px "JetBrains Mono", monospace';
       ctx.fillStyle = isRight ? "#34D399" : staleReplay ? "#FCA5A5" : "#FBBF24";
       const footer = isRight
-        ? `Seq #${seq} · 2.4 ms avg / 5 ms p95 · Queue 0`
+        ? "Simulated immediate-mode · zero queue backlog"
         : staleReplay
-          ? `FEED CUT · Replaying stale tick #${seq}`
-          : `Seq #${seq} · Visual-tree layout lagging`;
-      ctx.fillText(footer, 10, h - 6);
+          ? "FEED CUT · Replaying queued ticks (sim)"
+          : "Simulated lag · retained visual-tree queue";
+      ctx.fillText(footer, 10, h - 7);
 
       ctx.restore();
     };
@@ -253,7 +256,10 @@ export const L2OrderbookRace: React.FC = () => {
       if (!isFrozen && now - lastLeftDraw >= leftInterval) {
         lastLeftDraw = now;
         leftFlashUntil = now + 220;
-        const spike = mode === "burst" ? 180 + Math.abs(Math.sin(now * 0.013)) * 125 : 42 + Math.abs(Math.cos(now * 0.01)) * 45;
+        const spike =
+          mode === "burst"
+            ? 180 + Math.abs(Math.sin(now * 0.013)) * 125
+            : 42 + Math.abs(Math.cos(now * 0.01)) * 45;
         leftOsc.push(mode === "cut" && leftQueuedTicks === 0 ? 4 : spike);
         if (leftOsc.length > 42) leftOsc.shift();
         if (mode !== "cut") {
@@ -269,7 +275,6 @@ export const L2OrderbookRace: React.FC = () => {
       drawOrderbook(
         leftCanvasRef.current,
         generateBook(584.5 + Math.sin(leftTickShown * 0.08) * 0.65, leftTickShown),
-        leftTickShown,
         false,
         isFrozen,
         staleReplaying,
@@ -280,7 +285,6 @@ export const L2OrderbookRace: React.FC = () => {
       drawOrderbook(
         rightCanvasRef.current,
         generateBook(mid, tickSeq),
-        tickSeq,
         true,
         false,
         false,
@@ -306,29 +310,38 @@ export const L2OrderbookRace: React.FC = () => {
 
   const triggerOrderTest = () => {
     rightPulseAtRef.current = performance.now();
-    setRightOrderStatus("FILLED immediately (1.9 ms)");
+    setRightOrderStatus("Immediate input response (simulated)");
     if (feedMode === "burst" || leftQueue > 10) {
       leftFreezeUntilRef.current = performance.now() + 450;
-      setLeftOrderStatus("UI Frozen... stalled +450 ms");
+      setLeftOrderStatus("Simulated UI stall (+450 ms)");
       window.setTimeout(() => {
-        setLeftOrderStatus("Delayed ack (+450 ms lag)");
+        setLeftOrderStatus("Delayed response (+450 ms sim)");
       }, 460);
     } else {
-      setLeftOrderStatus("Acked (~85 ms layout)");
+      setLeftOrderStatus("Simulated layout delay (~85 ms)");
     }
   };
 
   const { l2Rendering } = PROFILE_DATA.caseStudies;
 
   return (
-    <div className="flex min-w-0 flex-col gap-5">
+    <div className="flex min-w-0 flex-col gap-4">
+      {/* Unambiguous Conceptual Illustration Chip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/20 bg-[#0B0F18]/90 px-4 py-2 font-mono text-[13px] text-[#CED6E4]">
+        <span>
+          <strong className="text-emerald-300">Interactive Illustration</strong> · Conceptual model of measured behavior (not live telemetry)
+        </span>
+        <span className="text-[#9BA4B8]">Production build target: 2.4 ms avg / 5 ms p95</span>
+      </div>
+
       {/* Interactive Simulator Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0E131D]/85 px-4 py-3">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="L2 feed simulation controls">
           <button
             type="button"
+            aria-pressed={feedMode === "burst"}
             onClick={() => setFeedMode("burst")}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[13px] font-semibold transition ${
+            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[13px] font-semibold transition ${
               feedMode === "burst"
                 ? "bg-amber-500 text-slate-950 shadow-[0_0_20px_rgba(245,158,11,0.25)]"
                 : "border border-white/10 bg-[#07090E] text-[#9BA4B8] hover:text-[#F3F6FC]"
@@ -338,8 +351,9 @@ export const L2OrderbookRace: React.FC = () => {
           </button>
           <button
             type="button"
+            aria-pressed={feedMode === "normal"}
             onClick={() => setFeedMode("normal")}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[13px] font-semibold transition ${
+            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[13px] font-semibold transition ${
               feedMode === "normal"
                 ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
                 : "border border-white/10 bg-[#07090E] text-[#9BA4B8] hover:text-[#F3F6FC]"
@@ -349,8 +363,9 @@ export const L2OrderbookRace: React.FC = () => {
           </button>
           <button
             type="button"
+            aria-pressed={feedMode === "cut"}
             onClick={() => setFeedMode("cut")}
-            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[13px] font-semibold transition ${
+            className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[13px] font-semibold transition ${
               feedMode === "cut"
                 ? "bg-rose-500/25 text-rose-200 ring-1 ring-rose-400/50"
                 : "border border-white/10 bg-[#07090E] text-[#9BA4B8] hover:text-[#F3F6FC]"
@@ -364,9 +379,9 @@ export const L2OrderbookRace: React.FC = () => {
           type="button"
           onClick={triggerOrderTest}
           data-testid="l2-place-order-btn"
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-2 font-mono text-[13px] font-bold text-emerald-300 transition hover:bg-emerald-500/25"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/15 px-4 py-2 font-mono text-[13px] font-bold text-emerald-300 transition hover:bg-emerald-500/25"
         >
-          <MousePointerClick className="h-3.5 w-3.5" /> Place Order
+          <MousePointerClick className="h-3.5 w-3.5" /> Test Order Click
         </button>
       </div>
 
@@ -376,8 +391,8 @@ export const L2OrderbookRace: React.FC = () => {
         <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-amber-500/25 bg-[#0C1019]/90">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-2.5">
             <div>
-              <span className="font-mono text-xs font-bold tracking-wider text-amber-400 uppercase">
-                BEFORE · RETAINED UI GRID
+              <span className="font-mono text-[13px] font-bold tracking-wider text-amber-400 uppercase">
+                BEFORE · RETAINED UI GRID (SIM)
               </span>
               <div className="font-display text-base font-bold text-[#F3F6FC]">
                 Visual-Tree Saturation
@@ -385,6 +400,7 @@ export const L2OrderbookRace: React.FC = () => {
             </div>
             <span
               data-testid="l2-left-queue"
+              aria-live="polite"
               className="rounded-lg border border-amber-400/35 bg-amber-500/10 px-2.5 py-1 font-mono text-[13px] font-bold text-amber-300 tabular-nums"
             >
               {leftReplayStale ? `Replaying (${leftQueue})` : `Queue: +${leftQueue}`}
@@ -393,13 +409,15 @@ export const L2OrderbookRace: React.FC = () => {
           <div className="h-[225px] w-full bg-[#07090E]">
             <canvas
               ref={leftCanvasRef}
-              aria-label="Before simulation: retained UI grid accumulating L2 backlog"
+              aria-label="Conceptual illustration of retained UI grid accumulating L2 backlog"
               className="block h-full w-full"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-[#0A0E17] px-4 py-2.5 font-mono text-[13px]">
-            <span className="text-[#8B99B0]">Click Latency:</span>
-            <span className="font-semibold text-amber-300">{leftOrderStatus}</span>
+            <span className="text-[#8B99B0]">Click Response:</span>
+            <span aria-live="polite" className="font-semibold text-amber-300">
+              {leftOrderStatus}
+            </span>
           </div>
         </div>
 
@@ -407,37 +425,39 @@ export const L2OrderbookRace: React.FC = () => {
         <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-emerald-500/35 bg-[#0C1019]/90 shadow-[0_0_45px_rgba(16,185,129,0.09)]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-2.5">
             <div>
-              <span className="font-mono text-xs font-bold tracking-wider text-emerald-400 uppercase">
-                AFTER · SKIASHARP 2D GPU
+              <span className="font-mono text-[13px] font-bold tracking-wider text-emerald-400 uppercase">
+                AFTER · SKIASHARP 2D GPU (SIM)
               </span>
               <div className="font-display text-base font-bold text-[#F3F6FC]">
                 Immediate-Mode Snapshot
               </div>
             </div>
             <span className="rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-[13px] font-bold text-emerald-300 tabular-nums">
-              2.4 ms avg · 5 ms p95
+              Measured: 2.4 ms avg · 5 ms p95
             </span>
           </div>
           <div className="h-[225px] w-full bg-[#07090E]">
             <canvas
               ref={rightCanvasRef}
-              aria-label="After simulation: SkiaSharp GPU canvas drawing with zero backlog"
+              aria-label="Conceptual illustration of SkiaSharp GPU canvas drawing with zero backlog"
               className="block h-full w-full"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-[#0A0E17] px-4 py-2.5 font-mono text-[13px]">
-            <span className="text-[#8B99B0]">Click Latency:</span>
-            <span className="font-semibold text-emerald-400">{rightOrderStatus}</span>
+            <span className="text-[#8B99B0]">Click Response:</span>
+            <span aria-live="polite" className="font-semibold text-emerald-400">
+              {rightOrderStatus}
+            </span>
           </div>
         </div>
 
         <figcaption className="sr-only">{l2Rendering.transcript}</figcaption>
       </figure>
 
-      {/* Understated Collapsible Dossier for Deep Readers & Text-Only LLMs */}
+      {/* Collapsible Full 5-Part Case Study & Measurement Boundary */}
       <details className="spec-drawer rounded-2xl border border-white/[0.08] bg-[#0B0F18]/75 px-5 py-3.5 text-sm text-[#CED6E4]">
         <summary className="flex items-center justify-between gap-3 font-mono text-[13px] font-semibold text-emerald-300">
-          <span>+ Full case study &amp; §5.4 safeguard</span>
+          <span>+ Full 5-part case study &amp; measurement boundary</span>
           <span className="drawer-plus font-mono text-base text-[#8B99B0]" aria-hidden="true">
             +
           </span>
@@ -446,23 +466,15 @@ export const L2OrderbookRace: React.FC = () => {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {l2Rendering.parts.map((part) => (
               <div key={part.step} className="rounded-xl border border-white/[0.07] bg-[#07090E] p-3">
-                <div className="font-mono text-[11px] font-semibold text-emerald-400 uppercase">
+                <div className="font-mono text-xs font-semibold text-emerald-400 uppercase">
                   {part.step}
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#CED6E4]">{part.text}</p>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#CED6E4]">{part.text}</p>
               </div>
             ))}
           </div>
-          <p className="text-xs leading-relaxed text-[#9BA4B8]">
-            <strong className="text-[#F3F6FC]">Measurement boundary:</strong> {l2Rendering.measurementBoundary}{" "}
-            <a
-              href={l2Rendering.safeguardUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-sky-400 hover:underline"
-            >
-              Spec §5.4 Decision-Safety Safeguard ↗
-            </a>
+          <p className="text-[13px] leading-relaxed text-[#9BA4B8]">
+            <strong className="text-[#F3F6FC]">Measurement boundary:</strong> {l2Rendering.measurementBoundary}
           </p>
         </div>
       </details>

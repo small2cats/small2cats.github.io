@@ -1,15 +1,19 @@
+import { PROFILE_DATA } from "../data/profile";
+
 export const SITE_CONFIG = {
-  siteUrl: "https://small2cats.github.io",
-  name: "Umer Farooq Baig",
-  handle: "small2cats",
-  email: "umer.f@outlook.com",
-  location: "Karachi, Pakistan",
-  githubUrl: "https://github.com/small2cats",
-  linkedinUrl: "https://www.linkedin.com/in/ufb",
-  title: "Umer Farooq Baig — Product Lead, Trading & Treasury Systems",
-  description:
-    "Product Lead (IBA Finance) with ~5 yrs bank treasury (HBL Infinity, Symphony) and 2+ yrs equities/options OMS/EMS, plus live Rust/WASM tools.",
-  ogImage: "/og-card.png",
+  siteUrl: PROFILE_DATA.person.siteUrl,
+  name: PROFILE_DATA.person.name,
+  monogram: PROFILE_DATA.person.monogram,
+  handle: PROFILE_DATA.person.handle,
+  email: PROFILE_DATA.person.email,
+  location: PROFILE_DATA.person.location,
+  timezone: PROFILE_DATA.person.timezone,
+  githubUrl: PROFILE_DATA.person.githubUrl,
+  linkedinUrl: PROFILE_DATA.person.linkedinUrl,
+  resumeUrl: PROFILE_DATA.person.resumeUrl,
+  title: PROFILE_DATA.person.siteTitle,
+  description: PROFILE_DATA.person.siteDescription,
+  ogImage: PROFILE_DATA.person.ogImage,
   apps: {
     greeks: "/apps/greeks/",
     payoff: "/apps/payoff/",

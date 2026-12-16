@@ -3,14 +3,13 @@
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
 [![Live Site](https://img.shields.io/badge/Live-small2cats.github.io-10B981.svg)](https://small2cats.github.io)
 
-Personal website and live WebAssembly trading lab for **Umer Farooq Baig** (`@small2cats`), hosted at **[https://small2cats.github.io](https://small2cats.github.io)**.
+Personal website, résumé (`/resume.pdf`), and live WebAssembly options reference lab for **Umer Farooq Baig** (`@small2cats`), hosted at **[https://small2cats.github.io](https://small2cats.github.io)**.
 
 ## What's Inside
 
-- **Interactive Scroll Narrative:** Continuous eight-beat story connecting live payoff & depth exploration in the hero, playable L2 orderbook lag vs. **SkiaSharp 2D GPU canvas** (`2.4 ms avg / 5 ms p95`), animated **night-shift QA certification** (`-60%` defects across a 6-developer squad), and live Rust + WebAssembly trading desks.
-- **Motion Showcase & Hardware Playgrounds:** Custom Remotion product showcase reels (`oss-reel.mp4`, `qa-harness-loop.mp4`), interactive SolarShift Live sky preview, 13 original GNU tools and 2 upstream forks, scannable career timeline (`2019–Present` across HBL Infinity®, HBL Symphony®, UBL, and institutional OMS/EMS), and life outside work (`cats.webp`, `2004 Santro`, home rack iron, private gaming link).
-- **Live Client-Side Trading Lab:** Embedded [Options Greeks Engine](https://github.com/small2cats/options-greeks-engine) (`v1.0.3`) and [Options Payoff Studio](https://github.com/small2cats/options-payoff-studio) (`v1.1.1`) running 100% client-side in Rust + WebAssembly with two-way live `BroadcastChannel` sync, Reg T (Cboe Rule 10.3) & OCC TIMS margin rules, and two-tier verified benchmarks at [`/apps/greeks/`](https://small2cats.github.io/apps/greeks/) and [`/apps/payoff/`](https://small2cats.github.io/apps/payoff/).
-- **Machine-Readable Discovery:** Self-hosted variable fonts, `llms.txt`, `llms-full.txt`, `profile.json`, `sitemap.xml`, WCAG visual transcripts, and Schema.org JSON-LD (`Person`, `SoftwareApplication`, `VideoObject`).
+- **Interactive Portfolio Narrative:** Eight-beat story covering Black-Scholes options payoff exploration in the hero, an interactive L2 rendering case study (**SkiaSharp 2D GPU canvas**, `2.4 ms avg / 5 ms p95` tick arrival to draw completion), an **automated QA certification loop** (`-60%` UAT/PO-caught defects/feature across a lean 6-developer squad), live Rust + WebAssembly prototypes, chronological career timeline (`Jun 2019 – Present` across HBL Infinity®, HBL Symphony®, UBL, Jami Partners, and Logiciel Services), 13 original GPL-licensed tools and 2 upstream forks, and personal life off the screens (`cats.webp`, `2004 Santro`, private GPU link).
+- **Live Client-Side Reference Prototypes:** Embedded [Options Greeks Engine](https://github.com/small2cats/options-greeks-engine) (`v1.0.3`) and [Options Payoff Studio](https://github.com/small2cats/options-payoff-studio) (`v1.1.1`) running 100% client-side in Rust + WebAssembly with two-way live `BroadcastChannel` sync, Reg T (Cboe Rule 10.3) & TIMS-style portfolio margin stress calculations, and single-thread vs. WASM benchmarks at [`/apps/greeks/`](https://small2cats.github.io/apps/greeks/) and [`/apps/payoff/`](https://small2cats.github.io/apps/payoff/).
+- **Single-Source Machine & Print Discovery:** Canonical data in [`src/data/profile-data.json`](./src/data/profile-data.json) drives Astro HTML, Schema.org JSON-LD (`Person`, `ProfilePage`, `SoftwareApplication`, `VideoObject`), and [`scripts/generate-machine-files.mjs`](./scripts/generate-machine-files.mjs) (generating `llms.txt`, `llms-full.txt`, `profile.json`, and `sitemap.xml` on every build), alongside downloadable [`resume.pdf`](https://small2cats.github.io/resume.pdf).
 
 ## Local Development
 
@@ -19,7 +18,7 @@ pnpm install
 pnpm dev
 ```
 
-Production build check:
+Production build check (regenerates machine files, type-checks Astro/React, and builds static output):
 
 ```bash
 pnpm build
@@ -30,6 +29,7 @@ pnpm build
 - Email: `umer.f@outlook.com`
 - LinkedIn: [linkedin.com/in/ufb](https://www.linkedin.com/in/ufb)
 - GitHub: [github.com/small2cats](https://github.com/small2cats)
+- Résumé: [small2cats.github.io/resume.pdf](https://small2cats.github.io/resume.pdf)
 
 ## License
 

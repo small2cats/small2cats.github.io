@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowUpRight, Check, ChevronDown, Copy, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Copy, FileDown, Mail, Send } from "lucide-react";
 import { SITE_CONFIG } from "../config/site";
 
 const LinkedInIcon: React.FC<{ className?: string }> = ({ className = "h-5 w-5" }) => (
@@ -54,7 +54,7 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col items-center gap-8 text-center" data-stage>
+    <div className="flex w-full flex-col items-center gap-6 text-center" data-stage>
       {/* Co-Equal Primary Actions: Email + LinkedIn */}
       <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col items-center gap-2">
@@ -98,8 +98,28 @@ export const ContactSection: React.FC = () => {
             <ArrowUpRight className="h-4 w-4 text-sky-300" />
           </a>
           <span className="font-mono text-[13px] text-[#9BA4B8]">
-            Remote (UTC+5) · EU &amp; US-East
+            Remote worldwide &amp; open to global relocation · UTC+5
           </span>
+        </div>
+      </div>
+
+      {/* Download Résumé PDF + Live Clipboard Announcement */}
+      <div className="flex flex-col items-center gap-2">
+        <a
+          href={SITE_CONFIG.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="climax-resume"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/12 px-5 py-2 font-mono text-[13px] font-semibold text-emerald-300 transition hover:border-emerald-400/75 hover:bg-emerald-500/20"
+        >
+          <FileDown className="h-4 w-4" /> Download Résumé (PDF)
+        </a>
+        <div aria-live="polite" className="min-h-[1.25rem] font-mono text-xs text-emerald-300">
+          {copiedEmail
+            ? `Copied ${SITE_CONFIG.email} to clipboard.`
+            : copiedNote
+              ? "Copied formatted note and email to clipboard."
+              : ""}
         </div>
       </div>
 
@@ -120,13 +140,14 @@ export const ContactSection: React.FC = () => {
           <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-white/[0.10] bg-[#0B0F18]/95 p-5 text-left shadow-2xl">
             <div>
               <span className="font-mono text-xs text-[#9BA4B8]">Topic</span>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Contact topic">
                 {TOPICS.map((t) => (
                   <button
                     key={t}
                     type="button"
+                    aria-pressed={topic === t}
                     onClick={() => setTopic(t)}
-                    className={`min-h-[36px] rounded-lg px-3 py-1 font-mono text-xs transition ${
+                    className={`min-h-[40px] rounded-lg px-3 py-1.5 font-mono text-xs transition ${
                       topic === t
                         ? "bg-amber-500 font-semibold text-slate-950"
                         : "border border-white/[0.08] bg-[#07090E] text-[#9BA4B8] hover:text-[#F3F6FC]"

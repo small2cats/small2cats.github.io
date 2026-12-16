@@ -2,11 +2,11 @@
 import { SITE_CONFIG } from "../config/site";
 
 const NAV_LINKS = [
-  { href: "#l2-proof", label: "The Proof" },
-  { href: "#live-lab", label: "Live Desk" },
+  { href: "#l2-proof", label: "Case Studies" },
+  { href: "#live-lab", label: "Live Lab" },
+  { href: "#experience", label: "Experience" },
   { href: "#open-source", label: "Open Source" },
-  { href: "#experience", label: "Track Record" },
-  { href: "#human", label: "Human" },
+  { href: "#human", label: "About" },
 ];
 ---
 
@@ -17,12 +17,12 @@ const NAV_LINKS = [
       href="#top"
       class="flex min-h-[44px] items-center gap-2.5 text-sm font-semibold tracking-tight text-[#ECF0F8] transition hover:text-amber-400"
     >
-      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-[#10141E] font-mono text-xs font-bold text-emerald-400">
-        UB
+      <span class="flex h-8 min-w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-[#10141E] px-1.5 font-mono text-xs font-bold text-emerald-400">
+        {SITE_CONFIG.monogram}
       </span>
       <span class="font-display text-sm font-bold whitespace-nowrap sm:text-base">
-        <span class="hidden sm:inline">Umer Farooq Baig</span>
-        <span class="sm:hidden">Umer Baig</span>
+        <span class="hidden min-[360px]:inline">Umer Farooq Baig</span>
+        <span class="min-[360px]:hidden">Umer F. Baig</span>
       </span>
     </a>
 
@@ -38,6 +38,14 @@ const NAV_LINKS = [
     </nav>
 
     <div class="flex items-center gap-2">
+      <a
+        href={SITE_CONFIG.resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden min-h-[40px] items-center whitespace-nowrap rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-3 py-2 font-mono text-xs font-semibold text-emerald-300 transition hover:border-emerald-400/70 hover:bg-emerald-500/20 sm:inline-flex"
+      >
+        Résumé
+      </a>
       <a
         href={SITE_CONFIG.githubUrl}
         target="_blank"
@@ -64,7 +72,7 @@ const NAV_LINKS = [
         href="#contact"
         class="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-lg border border-white/20 bg-[#10141E] px-3.5 py-2 text-xs font-semibold text-[#ECF0F8] transition hover:border-amber-400/60 hover:text-amber-300 sm:text-sm"
       >
-        Say Hello
+        Contact
       </a>
       <button
         id="mobile-menu-toggle"
@@ -87,7 +95,12 @@ const NAV_LINKS = [
     </div>
   </div>
 
-  <div id="mobile-nav-drawer" class="hidden border-t border-white/[0.08] bg-[#0B0E14] px-4 py-4 lg:hidden">
+  <div
+    id="mobile-nav-drawer"
+    aria-hidden="true"
+    inert
+    class="hidden border-t border-white/[0.08] bg-[#0B0E14] px-4 py-4 lg:hidden"
+  >
     <nav class="flex flex-col gap-1" aria-label="Mobile navigation">
       {NAV_LINKS.map((item) => (
         <a
@@ -98,7 +111,15 @@ const NAV_LINKS = [
           {item.label}
         </a>
       ))}
-      <div class="mt-2 flex items-center gap-3 border-t border-white/[0.08] pt-3">
+      <div class="mt-2 flex flex-wrap items-center gap-2.5 border-t border-white/[0.08] pt-3">
+        <a
+          href={SITE_CONFIG.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 font-mono text-sm font-semibold text-emerald-300"
+        >
+          Résumé
+        </a>
         <a
           href={SITE_CONFIG.githubUrl}
           target="_blank"
@@ -131,6 +152,12 @@ const NAV_LINKS = [
 
     const setOpen = (next) => {
       drawer.classList.toggle("hidden", !next);
+      drawer.setAttribute("aria-hidden", String(!next));
+      if (next) {
+        drawer.removeAttribute("inert");
+      } else {
+        drawer.setAttribute("inert", "");
+      }
       openIcon.classList.toggle("hidden", next);
       closeIcon.classList.toggle("hidden", !next);
       toggleBtn.setAttribute("aria-expanded", String(next));

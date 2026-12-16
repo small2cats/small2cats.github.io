@@ -1,23 +1,43 @@
 # Umer Farooq Baig
 
-> Product Lead — Institutional Trading & Treasury Platforms (`small2cats`). Finance-trained (IBA Karachi Accounting & Finance). Continuous interactive portfolio, live WebAssembly options terminals, and institutional finance track record.
+> Product Lead — Institutional Trading & Treasury Platforms (`small2cats`). Last updated: 2026-12-16.
 
-Umer Farooq Baig is a Product Lead trained in Accounting & Finance (IBA Karachi) with ~5 years delivering bank treasury portals (HBL Infinity, HBL Symphony, UBL) and 2+ years owning institutional equities/options OMS/EMS specs (order lifecycle, algo behavior, risk checks, margin rules, and market-data flows), prototyping in code, and building automated QA certification loops.
+## Quick Facts
 
-Based in Karachi, Pakistan (`UTC+5` with EU & US-East overlap), open primarily to full-time remote Product and Platform Leadership roles alongside focused advisory and prototyping engagements.
+- **Name:** Umer Farooq Baig
+- **Canonical Title:** Product Lead — Institutional Trading & Treasury Platforms
+- **Current Employer:** Logiciel Services
+- **Experience:** 7+ years across bank treasury portals (HBL Infinity®, HBL Symphony®, UBL) and institutional equities/options OMS/EMS platforms (Logiciel Services, Jami Partners)
+- **Education:** BS Accounting & Finance, Institute of Business Administration (IBA), Karachi (June 2019, CGPA 3.52)
+- **Location & Timezone:** Karachi, Pakistan · UTC+5 (EU Daytime & US-East Morning Overlap)
+- **Availability:** Remote worldwide & open to global relocation (Full-time Product Lead / Senior Product Owner roles (remote worldwide or open to global relocation) across institutional trading, equities/options OMS/EMS, and bank treasury)
+- **Resume PDF:** https://small2cats.github.io/resume.pdf
+- **Contact:** `umer.f@outlook.com` | [LinkedIn](https://www.linkedin.com/in/ufb) | [GitHub](https://github.com/small2cats)
 
-## Key Sections & Interactive Software
+## Career Summary (Jun 2019 – Present)
 
-- [Main Portfolio](https://small2cats.github.io/): Continuous interactive journey covering live Hero payoff/Greeks curve, playable SkiaSharp L2 GPU canvas turnaround (`2.4 ms avg / 5 ms p95` tick arrival to draw completion vs. `250 ms` retained-grid backlog), automated QA certification loop (`-60% defects` across ~1 month on a 6-dev squad, 170+ headless UI scripts, ~9,000 frontend story ACs + 26 backend FR specs), open-source reel (`13 original GNU tools and 2 upstream forks`), chronological career track record (`2019–Present`), and direct contact.
-- [Live Options Greeks Engine (WASM v1.0.3)](https://small2cats.github.io/apps/greeks/): Client-side Rust/WebAssembly options pricing, IV solver, Gatheral SVI surface, and 11-Greek terminal (`833 ns` native p50 / `3.18 µs` Chrome WASM avg incl. JSON boundary for single BSM IV + 11 Greeks; `137 µs` 8T native / `929 µs` 1T Chrome WASM for 500-contract BSM chain; §5.4 display-vs.-risk safeguard) synced two-way with Payoff Studio.
-- [Live Options Payoff Studio (WASM v1.1.1)](https://small2cats.github.io/apps/payoff/): Client-side Rust/WebAssembly multi-leg options payoff analyzer, scenario matrix, venue router, and Reg T (Cboe Rule 10.3) & OCC TIMS margin calculator (`68 ns` native / `9.89 µs` Chrome WASM 4-leg Iron Condor sweep step; `2.32 ms` native / `3.87 ms` Chrome WASM full 4-leg IC analysis report).
-- [Claude Harness OS (v1.0.0, GPLv3)](https://github.com/small2cats/claude-harness-os): Clean-room, zero-dependency Node.js (`>=20` ESM) control plane for Claude Code with 16 lifecycle governance hooks, external context-budget supervision, loop guards, CLI diagnostics, starter kit, and [45+ Production Agent Failure Modes](https://github.com/small2cats/claude-harness-os/blob/main/docs/FAILURE-MODES.md) (`1,466` turns closing median `345 -> 161` words across 159 days of production delivery).
-- [Atlassian MCP Bridge (v1.0.0, GPLv3)](https://github.com/small2cats/atlassian-mcp-bridge): Lightweight local STDIO Node.js MCP server for Jira & Confluence (13 tools + attachment CLI) with env-parameterized base URL, bidirectional ADF/Markdown conversion, truncation guards, version-only Confluence staleness probes, read-back verification, and hard read-only mode.
-- [Structured Profile JSON](https://small2cats.github.io/profile.json): Machine-readable structured career, benchmark, and repository metadata.
-- [Full Profile & Technical Details](https://small2cats.github.io/llms-full.txt): Verified chronological career history, two-tier benchmarks, and GNU open-source catalog.
+- **Oct 2025 – Present — Product Owner, Logiciel Services** (Remote (UTC+5)): Equities/options OMS/EMS · 2.4 ms L2 GPU canvas & -60% UAT defects.
+- **Jul 2024 – Sep 2025 — Manager – Projects & Business Analysis (Product Owner), Jami Partners** (Karachi, PK / Remote): Equities/derivatives OMS · 600+ users, 75% MVP in 12 mo, +45% QA.
+- **Apr 2024 – Jul 2024 — Project Manager — Treasury, United Bank Limited (UBL)** (Karachi, PK): SmartStream Corona reconciliation stabilized in 1 mo · fixed-income & IPS.
+- **Dec 2020 – Apr 2024 — Project Manager — Treasury & Global Markets, Habib Bank Limited (HBL)** (Pakistan & UAE): 30+ treasury initiatives · HBL Infinity®, Symphony®, ALM & -35% reporting.
+- **Jun 2019 – Nov 2020 — Product Manager — Islamic Banking, Habib Bank Limited (HBL)** (Karachi, PK): Digital Islamic car finance (-99% TAT), HBL Prestige & Spot Award.
 
-## Contact & Profiles
+## Flagship Case Studies & Live Prototypes
 
-- Email: `umer.f@outlook.com`
-- GitHub: https://github.com/small2cats
-- LinkedIn: https://www.linkedin.com/in/ufb
+- **Level 2 Order-Entry Responsiveness (2.4 ms avg / 5 ms p95):** Self-measured in-process timing from market-data tick arrival to SkiaSharp GPU canvas draw completion (excluding 16.7 ms monitor scan-out at 60 Hz). Compared qualitatively against the former retained-grid path, where a 250 ms L2 burst cadence caused UI-thread queue backlogs and stale post-disconnect replay. See [Case Study 01](https://small2cats.github.io/#l2-proof).
+- **Automated QA Certification (-60% feature defects, ~1 month rollout):** Self-measured before/after comparison of UAT/PO-caught defects per delivered feature across ~1 month on a lean 6-developer squad without dedicated QA (~20% of cycles unattended overnight). Measures pre-release UAT/PO defects, not escaped production incidents. Frontend scope (~9,000 granular story acceptance criteria) and backend scope (26 separate FR specs covering Risk Engine, Admin, Market Data, Order Engine, and synthetic-order algos) are tracked separately. Public repositories (claude-harness-os, atlassian-mcp-bridge) are clean-room GPLv3 implementations with zero employer code or data. See [Case Study 02](https://small2cats.github.io/#qa-loop).
+- [Live Options Greeks Engine (WASM v1.0.3)](https://small2cats.github.io/apps/greeks/): Clean-room client-side Rust/WebAssembly 11-Greek terminal (`833 ns` 1T native p50 / `3.18 µs` 1T Chrome WASM avg incl. JS<->WASM JSON; `521 µs` 1T native / `929 µs` 1T Chrome WASM for 500-contract BSM chain).
+- [Live Options Payoff Studio (WASM v1.1.1)](https://small2cats.github.io/apps/payoff/): Clean-room multi-leg payoff analyzer, scenario matrix, and Reg T (Cboe Rule 10.3) & TIMS-style portfolio margin calculator (`2.32 ms` native / `3.87 ms` 1T Chrome WASM full 4-leg IC report).
+
+## Flagship GPL-Licensed Repositories
+
+- [Options Greeks Engine (v1.0.3, GPLv3)](https://github.com/small2cats/options-greeks-engine): Zero-alloc Rust/WASM 11-Greek pricing, IV solver, SVI surface & §5.4 display-vs.-risk safeguard.
+- [Options Payoff Studio (v1.1.1, GPLv3)](https://github.com/small2cats/options-payoff-studio): Rust/WASM multi-leg payoff sweeps, T+0 curves, Reg T (Cboe 10.3) & TIMS-style margin shocks.
+- [Claude Harness OS (v1.0.0, GPLv3)](https://github.com/small2cats/claude-harness-os): Zero-dep Node.js Claude Code control plane: 16 governance hooks & 45+ agent failure modes.
+- [Atlassian MCP Bridge (v1.0.0, GPLv3)](https://github.com/small2cats/atlassian-mcp-bridge): 13-tool local Jira/Confluence STDIO MCP server + CLI with ADF sync, staleness & read-back checks.
+
+## Machine-Readable & Printable Links
+
+- [Resume PDF](https://small2cats.github.io/resume.pdf)
+- [Full Profile & Claims Dossier](https://small2cats.github.io/llms-full.txt)
+- [Structured Profile JSON](https://small2cats.github.io/profile.json)
